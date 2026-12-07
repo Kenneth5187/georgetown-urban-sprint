@@ -136,6 +136,7 @@ function setLanguage(lang) {
       button.textContent = t.back;
     }
   });
+ renderChallenges();
 }
 
 // 4. LANGUAGE BUTTONS
