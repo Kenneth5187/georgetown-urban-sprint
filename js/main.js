@@ -3204,6 +3204,7 @@ function sriTgFinish(success) {
     `;
   }
 
+console.log("History button:", document.getElementById("sriTgStartChallenge"));
   if (success) {
   document.getElementById("sriTgRestart").style.display = "none";
   document.getElementById("sriTgStartChallenge").style.display = "block";
