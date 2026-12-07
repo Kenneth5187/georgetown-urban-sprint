@@ -122,10 +122,6 @@ function setLanguage(lang) {
     item.textContent = t.landmarkNames[index];
   });
 
-  document.querySelectorAll(".challenge-name").forEach(function(item, index) {
-    item.textContent = t.challengeNames[index];
-  });
-
   document.querySelectorAll(".back-button").forEach(function(button) {
     const page = button.getAttribute("data-page");
 
@@ -140,7 +136,6 @@ function setLanguage(lang) {
     }
   });
 }
-
 
 // 4. LANGUAGE BUTTONS
 document.getElementById("lang-en").addEventListener("click", function() {
