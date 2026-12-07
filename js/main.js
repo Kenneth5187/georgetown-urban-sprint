@@ -2844,9 +2844,22 @@ function renderSriTigerGoatGame() {
           font-weight:bold;
           cursor:pointer;
         ">
-        ${isZH ? "开始历史挑战" : "START HISTORY CHALLENGE"}
-      </button>
         ${isZH ? "重新开始" : "RESTART"}
+      </button>
+
+      <button type="button" id="sriTgStartChallenge"
+        style="
+          display:none;
+          margin:16px auto 0;
+          padding:11px 24px;
+          border:2px solid #c6a45c;
+          border-radius:6px;
+          background:#101c2b;
+          color:#e4c477;
+          font-weight:bold;
+          cursor:pointer;
+        ">
+        ${isZH ? "开始历史挑战" : "START HISTORY CHALLENGE"}
       </button>
     </div>
   `;
