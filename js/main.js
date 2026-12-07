@@ -690,7 +690,6 @@ console.log("Challenge landmark:", currentLandmarkId);
 console.log("Challenge button text:", isZH ? "开始挑战" : "START CHALLENGE");
 
 content.innerHTML = `
-
   <div class="content-card">
     ${instructions}
 
@@ -704,11 +703,17 @@ content.innerHTML = `
         ${isZH ? "开始挑战" : "START CHALLENGE"}
       </button>
 
+      <button
+        type="button"
+        id="btn-how-to-play-back"
+      >
+        ${isZH ? "返回" : "BACK"}
+      </button>
+
     </div>
-    
   </div>
 `;
-
+   
   // RESTORE CLAN JETTIES UNLOCK STATE
   if (currentLandmarkId === "clan-jetties" && clanJettiesUnlocked) {
 
