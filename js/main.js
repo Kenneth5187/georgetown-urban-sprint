@@ -136,7 +136,6 @@ function setLanguage(lang) {
       button.textContent = t.back;
     }
   });
- renderChallenges();
 }
 
 // 4. LANGUAGE BUTTONS
@@ -160,6 +159,7 @@ document.querySelectorAll("[data-page]").forEach(function(button) {
 // 6. INITIAL SETTINGS
 setLanguage("en");
 showPage("home-page");
+renderChallenges();
 
 /* =====================================
    TRAVELOOP
