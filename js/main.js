@@ -3231,3 +3231,21 @@ const normalChallenges = [
     }
   }
 ];
+
+// RENDER NORMAL CHALLENGES
+function renderChallenges() {
+  const list = document.getElementById("challenge-list");
+  const lang = document.body.dataset.language || "en";
+
+  if (!list) return;
+
+  list.innerHTML = normalChallenges.map(function(challenge, index) {
+    return `
+      <button type="button" class="challenge-card"
+        data-challenge="${challenge.id}">
+        <span class="challenge-number">${String(index + 1).padStart(2, "0")}</span>
+        <span class="challenge-name">${challenge[lang]}</span>
+      </button>
+    `;
+  }).join("");
+}
