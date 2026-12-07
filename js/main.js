@@ -1,0 +1,3209 @@
+
+/* =====================================
+   TRAVELOOP
+   PART 1: NAVIGATION + BILINGUAL
+===================================== */
+
+// 1. PAGE NAVIGATION
+const pages = document.querySelectorAll(".page");
+
+function showPage(pageId) {
+  pages.forEach(function(page) {
+    page.style.display = "none";
+  });
+
+  const target = document.getElementById(pageId);
+
+  if (target) {
+    target.style.display = "block";
+  }
+}
+
+
+// 2. LANGUAGE TRANSLATIONS
+const translations = {
+  en: {
+    welcome: "WELCOME PARTICIPANTS",
+    event: "GEORGETOWN URBAN SPRINT",
+    welcomeDesc: "Discover the heritage. Take on the challenges. Experience George Town differently.",
+    landmarks: "LANDMARKS",
+    challenges: "CHALLENGES",
+    landmarkDesc: "Explore the heritage landmarks of George Town.",
+    challengeDesc: "Choose your challenge and complete your mission.",
+    landmarkInfo: "LANDMARK INFORMATION",
+    landmarkWelcome: "Welcome to this landmark station.",
+    rules: "GAME RULES & REGULATIONS",
+    howToPlay: "HOW TO PLAY",
+    backHome: "BACK TO MAIN PAGE",
+    backLandmarks: "BACK TO LANDMARKS",
+    backChallenges: "BACK TO CHALLENGES",
+    back: "BACK",
+    challengeTitle: "CHALLENGE",
+    landmarkNames: [
+      "Acheen Street Mosque",
+      "Fort Cornwallis",
+      "Penang Town Hall",
+      "St. George's Church",
+      "Sri Mahamariamman Temple",
+      "Clan Jetties",
+      "Masjid Kapitan Keling"
+    ],
+    challengeNames: [
+      "Trishaw Rope",
+      "Hidden Message Lebuh F",
+      "Amah's Never-Ending Day",
+      "My Guess, Your Choice",
+      "VST",
+      "Language Genius"
+    ]
+  },
+
+  zh: {
+    welcome: "欢迎参加",
+    event: "乔治市城市冲刺",
+    welcomeDesc: "探索文化遗产，迎接挑战，以不同方式体验乔治市。",
+    landmarks: "文化地标",
+    challenges: "挑战任务",
+    landmarkDesc: "探索乔治市的历史文化地标。",
+    challengeDesc: "选择挑战项目，完成你的任务。",
+    landmarkInfo: "地标介绍",
+    landmarkWelcome: "欢迎来到这个地标挑战站。",
+    rules: "游戏规则与条例",
+    howToPlay: "游戏玩法",
+    backHome: "返回主页",
+    backLandmarks: "返回文化地标",
+    backChallenges: "返回挑战任务",
+    back: "返回",
+    challengeTitle: "挑战任务",
+    landmarkNames: [
+      "亚齐街清真寺",
+      "康华丽斯堡",
+      "槟城市政厅",
+      "圣乔治教堂",
+      "马里安曼印度庙",
+      "姓氏桥",
+      "甲必丹吉宁清真寺"
+    ],
+    challengeNames: [
+      "三轮车与跳绳挑战",
+      "Lebuh F 隐藏讯息",
+      "阿嬷忙碌的一天",
+      "我猜，你选择",
+      "VST 挑战",
+      "语言天才"
+    ]
+  }
+};
+
+
+// 3. CHANGE WEBSITE LANGUAGE
+function setLanguage(lang) {
+  document.body.dataset.language = lang;
+  const t = translations[lang];
+
+  if (!t) return;
+
+  document.documentElement.lang = lang;
+
+  document.querySelector(".welcome-label").textContent = t.welcome;
+  document.querySelector(".event-name").textContent = t.event;
+  document.querySelector(".welcome-description").textContent = t.welcomeDesc;
+
+  document.querySelector("#btn-landmarks .menu-title").textContent = t.landmarks;
+  document.querySelector("#btn-challenges .menu-title").textContent = t.challenges;
+
+  document.querySelector("#btn-landmarks .menu-description").textContent =
+    lang === "en" ? "Discover heritage locations and missions" : "探索文化地标与任务";
+
+  document.querySelector("#btn-challenges .menu-description").textContent =
+    lang === "en" ? "Explore games and complete challenges" : "体验游戏并完成挑战";
+
+  document.querySelector("#landmarks-page .page-heading h2").textContent = t.landmarks;
+  document.querySelector("#landmarks-page .page-heading p").textContent = t.landmarkDesc;
+
+  document.querySelector("#challenges-page .page-heading h2").textContent = t.challenges;
+  document.querySelector("#challenges-page .page-heading p").textContent = t.challengeDesc;
+
+  document.querySelector("#landmark-detail-title").textContent = t.landmarkInfo;
+  document.querySelector("#landmark-detail-description").textContent = t.landmarkWelcome;
+
+  document.querySelector("#btn-game-rules").textContent = t.rules;
+  document.querySelector("#btn-how-to-play").textContent = t.howToPlay;
+
+  document.querySelector("#game-rules-page h2").textContent = t.rules;
+  document.querySelector("#how-to-play-page h2").textContent = t.howToPlay;
+  document.querySelector("#challenge-detail-title").textContent = t.challengeTitle;
+
+  document.querySelectorAll(".landmark-name").forEach(function(item, index) {
+    item.textContent = t.landmarkNames[index];
+  });
+
+  document.querySelectorAll(".challenge-name").forEach(function(item, index) {
+    item.textContent = t.challengeNames[index];
+  });
+
+  document.querySelectorAll(".back-button").forEach(function(button) {
+    const page = button.getAttribute("data-page");
+
+    if (page === "home-page") {
+      button.textContent = t.backHome;
+    } else if (page === "landmarks-page") {
+      button.textContent = t.backLandmarks;
+    } else if (page === "challenges-page") {
+      button.textContent = t.backChallenges;
+    } else {
+      button.textContent = t.back;
+    }
+  });
+}
+
+
+// 4. LANGUAGE BUTTONS
+document.getElementById("lang-en").addEventListener("click", function() {
+  setLanguage("en");
+});
+
+document.getElementById("lang-zh").addEventListener("click", function() {
+  setLanguage("zh");
+});
+
+
+// 5. NAVIGATION BUTTONS
+document.querySelectorAll("[data-page]").forEach(function(button) {
+  button.addEventListener("click", function() {
+    showPage(button.getAttribute("data-page"));
+  });
+});
+
+
+// 6. INITIAL SETTINGS
+setLanguage("en");
+showPage("home-page");
+
+/* =====================================
+   TRAVELOOP
+   PART 2: LANDMARK DETAIL
+===================================== */
+
+let currentLandmarkId = "";
+let clanJettiesUnlocked = false;
+
+// 1. LANDMARK INFORMATION
+const landmarkInfo = {
+
+  "acheen-street-mosque": {
+    en: "Acheen Street Mosque",
+    zh: "亚齐街清真寺"
+  },
+
+  "fort-cornwallis": {
+    en: "Fort Cornwallis",
+    zh: "康华丽斯堡"
+  },
+
+  "penang-town-hall": {
+    en: "Penang Town Hall",
+    zh: "槟城市政厅"
+  },
+
+  "st-georges-church": {
+    en: "St. George's Church",
+    zh: "圣乔治教堂"
+  },
+
+  "sri-mahamariamman-temple": {
+    en: "Sri Mahamariamman Temple",
+    zh: "马里安曼印度庙"
+  },
+
+  "clan-jetties": {
+    en: "Clan Jetties",
+    zh: "姓氏桥"
+  },
+
+  "masjid-kapitan-keling": {
+    en: "Masjid Kapitan Keling",
+    zh: "甲必丹吉宁清真寺"
+  }
+
+};
+
+
+// 2. CURRENT LANDMARK LANGUAGE
+let landmarkLanguage = "en";
+// REFRESH HOW TO PLAY WHEN LANGUAGE CHANGES
+document.getElementById("lang-en").addEventListener("click", function() {
+  if (
+    document.getElementById("how-to-play-page").style.display !== "none" &&
+    currentLandmarkId !== ""
+  ) {
+    showHowToPlay();
+  }
+});
+
+document.getElementById("lang-zh").addEventListener("click", function() {
+  if (
+    document.getElementById("how-to-play-page").style.display !== "none" &&
+    currentLandmarkId !== ""
+  ) {
+    showHowToPlay();
+  }
+});
+
+
+// 3. UPDATE LANDMARK DETAILS
+function updateLandmarkDetail(id) {
+
+  const info = landmarkInfo[id];
+
+  if (!info) return;
+
+  document.getElementById("landmark-name").textContent =
+    info[landmarkLanguage];
+
+  document.getElementById("landmark-detail-description").textContent =
+    landmarkLanguage === "en"
+      ? "Welcome to this landmark station. Please select below to understand the requirements before completing your mission."
+      : "欢迎来到这个地标挑战站。请先选择以下选项，了解相关要求，然后完成你的任务。";
+
+}
+
+
+// 4. CLICK LANDMARK
+document.querySelectorAll(".landmark-card").forEach(function(button) {
+
+  button.addEventListener("click", function() {
+
+    const landmarkId = button.getAttribute("data-landmark");
+
+    currentLandmarkId = landmarkId;
+
+    updateLandmarkDetail(landmarkId);
+
+    showPage("landmark-detail-page");
+
+    // VST SPONSOR INTRO - ST. GEORGE'S CHURCH ONLY
+    if (landmarkId === "st-georges-church") {
+      playVSTSponsorIntro();
+    }
+
+  });
+
+});
+
+
+// 5. SYNC ENGLISH / CHINESE LANGUAGE
+document.getElementById("lang-en").addEventListener("click", function() {
+
+  landmarkLanguage = "en";
+
+  const currentName = document.getElementById("landmark-name").textContent;
+
+  const currentId = Object.keys(landmarkInfo).find(function(id) {
+    return landmarkInfo[id].zh === currentName ||
+           landmarkInfo[id].en === currentName;
+  });
+
+  if (currentId) updateLandmarkDetail(currentId);
+
+});
+
+
+document.getElementById("lang-zh").addEventListener("click", function() {
+
+  landmarkLanguage = "zh";
+
+  const currentName = document.getElementById("landmark-name").textContent;
+
+  const currentId = Object.keys(landmarkInfo).find(function(id) {
+    return landmarkInfo[id].zh === currentName ||
+           landmarkInfo[id].en === currentName;
+  });
+
+  if (currentId) updateLandmarkDetail(currentId);
+
+});
+
+// BACK TO PREVIOUS PAGE
+
+let previousPage = "landmark-detail-page";
+
+function goBackToPreviousPage() {
+  showPage(previousPage);
+}
+
+document.getElementById("btn-back-previous")
+  .addEventListener("click", goBackToPreviousPage);
+
+// OPEN GAME RULES PAGE
+
+document.getElementById("btn-game-rules")
+  .addEventListener("click", function () {
+    showStationRules(currentLandmarkId);
+    showPage("game-rules-page");
+  });
+
+// OPEN HOW TO PLAY PAGE
+
+document.getElementById("btn-how-to-play")
+  .addEventListener("click", function () {
+    showHowToPlay();
+    showPage("how-to-play-page");
+  });
+
+  // LANDMARK DETAIL - BACK TO PREVIOUS PAGE
+
+document.getElementById("btn-back-landmark-detail")
+  .addEventListener("click", function () {
+    showPage("landmarks-page");
+  });
+
+function showStationRules(landmarkId) {
+  // Hide all station rules first
+  document.querySelectorAll(".station-rules").forEach(function (rule) {
+    rule.hidden = true;
+  });
+
+  // Show the selected station's rules
+  const selectedRule = document.getElementById("rules-" + landmarkId);
+
+  if (selectedRule) {
+    selectedRule.hidden = false;
+  }
+}
+
+/* =====================================
+   VST SPONSOR INTRO
+===================================== */
+
+function playVSTSponsorIntro() {
+
+  const oldIntro = document.querySelector(".vst-sponsor-intro");
+
+  if (oldIntro) {
+    oldIntro.remove();
+  }
+
+  const intro = document.createElement("div");
+
+  intro.className = "vst-sponsor-intro";
+
+  intro.innerHTML = `
+    <p>PROUDLY SPONSORED BY</p>
+    <img
+      src="https://drive.google.com/thumbnail?id=1zNbyq4iV4JBBlmYmKrLtN3iZI__HPzV-&sz=w1000"
+      alt="VST Group Logo"
+    >
+  `;
+
+  document.body.appendChild(intro);
+
+  setTimeout(function() {
+    intro.remove();
+  }, 3300);
+}
+
+/* =====================================
+   HOW TO PLAY FUNCTION
+===================================== */
+
+function showHowToPlay() {
+  const page = document.getElementById("how-to-play-page");
+  if (!page) return;
+
+  let content = document.getElementById("how-to-play-content");
+
+  if (!content) {
+    content = document.createElement("div");
+    content.id = "how-to-play-content";
+    page.appendChild(content);
+  }
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  let instructions = "";
+
+  // VST - STATION 04
+  if (currentLandmarkId === "st-georges-church") {
+    instructions = isZH ? `
+      <p>寻找隐藏的 QR Code，阅读趣味知识，并完成挑战，前往下一个站点。</p>
+
+      <h2>第一阶段 – 挑战者轮盘</h2>
+      <p>指定一位队员操作挑战者轮盘。</p>
+      <p>选择 1 至 6 的数字，以决定参与挑战的队员人数。</p>
+
+      <h2>第二阶段 – 神秘挑战</h2>
+      <p>被选中的队员从 10 个神秘任务箱中选择。</p>
+      <p>每个任务箱都会揭晓不同的体力挑战。</p>
+      <p>选择的任务数量取决于抽出的数字。</p>
+
+      <h2>第三阶段 – 任务解锁</h2>
+      <p>系统将揭晓所选的挑战任务。</p>
+      <p>团队必须完成所有指定任务，才能完成游戏。</p>
+    ` : `
+      <p>Find the hidden QR code, read the fun facts, and complete the challenge to proceed to the next station.</p>
+
+      <h2>STAGE 1 – CHALLENGER ROULETTE</h2>
+      <p>Assign 1 person to operate the Challenger Roulette.</p>
+      <p>Select a number from 1 to 6 to determine how many team members will participate.</p>
+
+      <h2>STAGE 2 – MYSTERY CHALLENGE</h2>
+      <p>The selected challengers will choose from 10 mystery challenge boxes.</p>
+      <p>Each box reveals a different physical challenge.</p>
+      <p>The number of challenges to select depends on the number rolled.</p>
+
+      <h2>STAGE 3 – MISSION UNLOCKED</h2>
+      <p>Your selected challenges will be revealed.</p>
+      <p>Your team must complete all assigned challenges to finish the game!</p>
+    `;
+
+// ACHEEN STREET MOSQUE
+} else if (currentLandmarkId === "acheen-street-mosque") {
+  instructions = `
+    <p>${isZH
+      ? "寻找隐藏的 QR Code，阅读趣味知识，并完成挑战，前往下一个站点。"
+      : "Find the hidden QR code, read the fun facts, and complete the challenge to proceed to the next station."}
+    </p>
+
+    <p><strong>${isZH ? "示范视频" : "Sample Video"}</strong></p>
+
+    <div class="video-container">
+      <video controls playsinline preload="metadata" style="width:100%;">
+        <source src="https://www.dropbox.com/scl/fi/upibxl3yofzmrrl51f946/copy_AB2C7DE9-9218-4FCB-97ED-69DB49CAE523.mp4?rlkey=nv62q53lxltt0uqizrxsrn502&st=45ufqajs&raw=1" type="video/mp4">
+        Your browser does not support video playback.
+      </video>
+    </div>
+  `;
+
+// FORT CORNWALLIS
+} else if (currentLandmarkId === "fort-cornwallis") {
+  instructions = `
+    <p>${isZH
+      ? "寻找隐藏的 QR Code，阅读趣味知识，并完成挑战，前往下一个站点。"
+      : "Find the hidden QR code, read the fun facts, and complete the challenge to proceed to the next station."}
+    </p>
+
+    <h2>MISSION: AIRBORNE</h2>
+
+    <p><strong>${isZH ? "示范照片" : "Sample Photo"}</strong></p>
+
+    <div style="width:100%; margin:16px 0; text-align:center;">
+      <img
+        src="https://drive.google.com/thumbnail?id=19rxoRQT4x-imXqcyCDJ0DTSin8TIaUcn&sz=w1000"
+        alt="Fort Cornwallis Mission Airborne Sample Photo"
+        style="width:100%; height:auto; display:block; border-radius:12px;">
+    </div>
+  `;
+
+// PENANG TOWN HALL
+} else if (currentLandmarkId === "penang-town-hall") {
+  instructions = `
+    <p>${isZH
+      ? "寻找隐藏的 QR Code，阅读趣味知识，并完成挑战，前往下一个站点。"
+      : "Find the hidden QR code, read the fun facts, and complete the challenge to proceed to the next station."}
+    </p>
+
+    <h2>${isZH ? "示范视频" : "Sample Video"}</h2>
+
+    <div class="video-container" style="width:100%; height:300px;">
+      <iframe src="https://drive.google.com/file/d/13mlUfA78oH8Ot5Vl-hXZpp4s8lipFMgw/preview"
+        width="100%"
+        height="100%"
+        frameborder="0"
+        allow="autoplay; fullscreen"
+        allowfullscreen>
+      </iframe>
+    </div>
+  `;
+
+  // MASJID KAPITAN KELING
+  } else if (currentLandmarkId === "masjid-kapitan-keling") {
+    instructions = `
+      <p>${isZH
+        ? "寻找隐藏的 QR Code，阅读趣味知识，并完成挑战，前往下一个站点。"
+        : "Find the hidden QR code, read the fun facts, and complete the challenge to proceed to the next station."}
+      </p>
+
+      <p><strong>${isZH ? "示范照片" : "Sample Photos"}</strong></p>
+
+      <div style="display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; margin:20px 0;">
+
+        <img
+          src="https://drive.google.com/thumbnail?id=1q3wStPQR9odmDN8Roc8E4xWWhzsbbDyE&sz=w1000"
+          alt="Masjid Kapitan Keling Sample Photo 2"
+          style="width:100%; height:auto; display:block; border-radius:12px;">
+
+        <img
+          src="https://drive.google.com/thumbnail?id=1o-n68XnV35Qa6qytbCFP3sUTBiwqwPPu&sz=w1000"
+          alt="Masjid Kapitan Keling Sample Photo 3"
+          style="width:100%; height:auto; display:block; border-radius:12px;">
+
+        <img
+          src="https://drive.google.com/thumbnail?id=1DIqjfJxjYJpcv2wQm7MjuR3nNiRXrwhG&sz=w1000"
+          alt="Masjid Kapitan Keling Sample Photo 1"
+          style="width:100%; height:auto; display:block; border-radius:12px;grid-column:1 / -1; justify-self:center; width:50%;">
+
+      </div>
+    `;
+
+// SRI MAHAMARIAMMAN TEMPLE
+} else if (currentLandmarkId === "sri-mahamariamman-temple") {
+  instructions = `
+    <p>
+      Find the hidden QR code, read the fun facts, and complete the challenge to proceed to the next station.
+    </p>
+
+    <div id="sri-tg-game-container"></div>
+  `;
+
+// CLAN JETTIES
+} else if (currentLandmarkId === "clan-jetties") {
+  instructions = `
+    <p>${isZH
+      ? "寻找隐藏的 QR Code，阅读趣味知识，并完成挑战，前往下一个站点。"
+      : "Find the hidden QR code, read the fun facts, and complete the challenge to proceed to the next station."}
+    </p>
+
+    <p><strong>${isZH ? "示范照片" : "Sample Photo"}</strong></p>
+
+    <div style="width:100%; margin:16px 0; text-align:center;">
+      <img
+        src="https://drive.google.com/thumbnail?id=1q6nnQEHE1ELvfN4gFu9ObdWC8juAoyhO&sz=w1000"
+        alt="Clan Jetties Sample Photo"
+        style="width:100%; height:auto; display:block; border-radius:12px;">
+    </div>
+
+    <hr style="border:0; border-top:1px solid #d4af37; margin:25px 0;">
+
+    <div style="text-align:center;">
+
+      <h3 id="clan-lock-icon" style="font-size:42px; margin-bottom:8px;">
+        🔒
+      </h3>
+
+      <h3>
+        ${isZH ? "解锁姓氏桥挑战" : "UNLOCK CLAN JETTIES CHALLENGE"}
+      </h3>
+
+      <p>
+        ${isZH
+          ? "破解密码，解锁最终挑战！"
+          : "Crack the code to unlock the final challenge!"}
+      </p>
+
+      <input
+        type="text"
+        id="clan-password-input"
+        placeholder="${isZH ? "输入解密后的密码" : "Enter the decoded password"}"
+        autocomplete="off"
+        style="width:100%; max-width:400px; box-sizing:border-box; padding:14px; margin:12px 0; border:1px solid #d4af37; border-radius:8px; background:#101d35; color:#ffffff; text-align:center; font-size:16px;">
+
+      <button
+        type="button"
+        id="clan-check-password"
+        style="display:block; margin:10px auto; background:#101d35 !important; color:#d4af37 !important; border:1px solid #d4af37; padding:13px 25px; border-radius:8px; cursor:pointer; font-weight:bold;">
+        ${isZH ? "确认密码" : "UNLOCK"}
+      </button>
+
+      <div id="clan-password-feedback" aria-live="polite"></div>
+
+      <div id="clan-start-challenge-area"></div>
+
+    </div>
+  `;
+
+ // Restore previously unlocked state
+  if (clanJettiesUnlocked) {
+    // The unlock state will be restored after the page is rendered.
+  }
+  // Password lock interaction
+  setTimeout(function() {
+
+    const input = document.getElementById("clan-password-input");
+    const checkButton = document.getElementById("clan-check-password");
+    const feedback = document.getElementById("clan-password-feedback");
+    const lockIcon = document.getElementById("clan-lock-icon");
+    const startArea = document.getElementById("clan-start-challenge-area");
+
+    if (!input || !checkButton || !feedback || !lockIcon || !startArea) return;
+
+    function checkClanPassword() {
+
+      const answer = input.value.trim().toUpperCase().replace(/\s+/g, " ");
+
+      if (answer === "SEVEN CLAN JETTY") {
+        clanJettiesUnlocked = true;
+
+        lockIcon.textContent = "🔓";
+
+        feedback.innerHTML = `
+          <p style="color:#2ecc71; font-weight:bold;">
+            ${isZH ? "密码正确！挑战已解锁！" : "CORRECT! CHALLENGE UNLOCKED!"}
+          </p>
+        `;
+
+        input.disabled = true;
+        checkButton.disabled = true;
+        checkButton.style.display = "none";
+
+        const existingButton = document.getElementById("btn-start-challenge");
+
+        if (existingButton) {
+          existingButton.textContent = isZH ? "开始挑战" : "START CHALLENGE";
+          existingButton.style.display = "inline-block";
+          existingButton.style.color = "#d4af37";
+          existingButton.style.fontSize = "16px";
+          existingButton.style.fontWeight = "bold";
+        }
+
+      } else {
+
+        feedback.innerHTML = `
+          <p style="color:#e74c3c; font-weight:bold;">
+            ${isZH ? "密码错误，请再试一次！" : "INCORRECT PASSWORD. PLEASE TRY AGAIN!"}
+          </p>
+        `;
+
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    checkButton.addEventListener("click", checkClanPassword);
+
+    input.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        checkClanPassword();
+      }
+    });
+
+  }, 0);
+
+  } else {
+    instructions = isZH
+      ? `<p>寻找隐藏的 QR Code，阅读趣味知识，并完成挑战，前往下一个站点。</p>`
+      : `<p>Find the hidden QR code, read the fun facts, and complete the challenge to proceed to the next station.</p>`;
+  }
+
+content.innerHTML = `
+  <div class="content-card">
+    ${instructions}
+
+    <div class="how-to-play-buttons">
+
+      <button
+        type="button"
+        id="btn-start-challenge"
+        style="${["clan-jetties", "sri-mahamariamman-temple"].includes(currentLandmarkId) ? "display:none;" : ""}"
+        ${isZH ? "开始挑战" : "START CHALLENGE"}
+      </button>
+
+      <button type="button" id="btn-how-to-play-back">
+        ${isZH ? "返回" : "BACK"}
+      </button>
+
+    </div>
+  </div>
+`;
+
+  // RESTORE CLAN JETTIES UNLOCK STATE
+  if (currentLandmarkId === "clan-jetties" && clanJettiesUnlocked) {
+
+    const lockIcon = document.getElementById("clan-lock-icon");
+    const input = document.getElementById("clan-password-input");
+    const checkButton = document.getElementById("clan-check-password");
+    const feedback = document.getElementById("clan-password-feedback");
+    const startButton = document.getElementById("btn-start-challenge");
+
+    if (lockIcon) lockIcon.textContent = "🔓";
+    if (input) input.disabled = true;
+    if (checkButton) checkButton.style.display = "none";
+
+    if (feedback) {
+      feedback.innerHTML = `
+        <p style="color:#2ecc71; font-weight:bold;">
+          ${isZH ? "密码正确！挑战已解锁！" : "CORRECT! CHALLENGE UNLOCKED!"}
+        </p>
+      `;
+    }
+
+    if (startButton) {
+      startButton.style.display = "inline-block";
+      startButton.textContent = isZH ? "开始挑战" : "START CHALLENGE";
+    }
+  }
+
+    // RENDER SRI MAHAMARIAMMAN TIGER & GOAT GAME
+  if (currentLandmarkId === "sri-mahamariamman-temple") {
+    renderSriTigerGoatGame();
+  }
+
+  document.getElementById("btn-start-challenge")
+    .addEventListener("click", function () {
+
+      if (currentLandmarkId === "st-georges-church") {
+        startVSTMissionGame();
+
+      } else if (currentLandmarkId === "acheen-street-mosque") {
+        startAcheenQuiz();
+
+      } else if (currentLandmarkId === "penang-town-hall") {
+        startPenangTownHallQuiz();
+
+      } else if (currentLandmarkId === "clan-jetties") {
+        showClanJettiesQuiz();
+
+      } else if (currentLandmarkId === "fort-cornwallis") {
+        startFortCornwallisQuiz();
+
+      } else if (currentLandmarkId === "masjid-kapitan-keling") {
+        startMasjidKapitanKelingQuiz();
+
+      } else {
+        console.log("Challenge not yet configured:", currentLandmarkId);
+      }
+
+    });
+
+  document.getElementById("btn-how-to-play-back")
+    .addEventListener("click", function () {
+      showPage("landmark-detail-page");
+    });
+}
+
+/* =====================================
+   SRI MAHAMARIAMMAN TEMPLE - TIGER & GOAT GAME
+===================================== */
+
+/* =========================================
+   SRI MAHAMARIAMMAN TEMPLE
+   NEW TIGER & GOAT SURVIVAL CHALLENGE
+   Independent version - 2 minutes
+========================================= */
+
+window.sriTgState = null;
+
+function sriTgIsMainDiagonal(index) {
+  const r = Math.floor(index / 5);
+  const c = index % 5;
+  return r === c || r + c === 4;
+}
+
+function sriTgAdjacent(a, b) {
+  const ar = Math.floor(a / 5);
+  const ac = a % 5;
+  const br = Math.floor(b / 5);
+  const bc = b % 5;
+
+  const dr = Math.abs(ar - br);
+  const dc = Math.abs(ac - bc);
+
+  if (dr > 1 || dc > 1 || (dr === 0 && dc === 0)) {
+    return false;
+  }
+
+  // Diagonal connections are allowed only
+  // when either point is on a main diagonal.
+  if (dr === 1 && dc === 1) {
+    return sriTgIsMainDiagonal(a) || sriTgIsMainDiagonal(b);
+  }
+
+  return true;
+}
+
+function sriTgOccupied(index) {
+  const s = window.sriTgState;
+
+  return s.tiger === index || s.goats.includes(index);
+}
+
+function sriTgNeighbours(index) {
+  const result = [];
+
+  for (let i = 0; i < 25; i++) {
+    if (sriTgAdjacent(index, i)) {
+      result.push(i);
+    }
+  }
+
+  return result;
+}
+
+function renderSriTigerGoatGame() {
+  const container = document.getElementById("sri-tg-game-container");
+  if (!container) return;
+
+  if (window.sriTgState) {
+    clearInterval(window.sriTgState.timer);
+    clearTimeout(window.sriTgState.aiTimer);
+  }
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  container.innerHTML = `
+    <div style="
+      margin-top:20px;
+      padding:16px;
+      background:#101c2b;
+      border:1px solid #c6a45c;
+      border-radius:12px;
+      color:#fff;
+      text-align:center;
+    ">
+      <h3 style="color:#e4c477;margin:0 0 8px;">
+        ${isZH ? "老虎与山羊：生存挑战" : "TIGER & GOAT: SURVIVAL CHALLENGE"}
+      </h3>
+
+      <div style="font-size:15px;margin-bottom:8px;">
+        ${isZH
+          ? "撑过2分钟，不让老虎吃掉任何一只山羊！"
+          : "Survive for 2 minutes without losing a single goat!"}
+      </div>
+
+      <div id="sriTgTimer" style="
+        font-size:32px;
+        font-weight:bold;
+        color:#e4c477;
+        margin:12px 0;
+      ">02:00</div>
+
+      <div id="sriTgStatus" style="
+        min-height:42px;
+        line-height:1.5;
+        margin-bottom:10px;
+        font-size:14px;
+      ">
+        ${isZH
+          ? "点击棋盘上的空位，放置5只山羊。"
+          : "Click empty points on the board to place all 5 goats."}
+      </div>
+
+      <svg id="sriTgBoard"
+        viewBox="0 0 400 400"
+        style="
+          width:100%;
+          max-width:420px;
+          display:block;
+          margin:0 auto;
+          background:#f4ead5;
+          border-radius:10px;
+          touch-action:manipulation;
+        ">
+      </svg>
+
+      <div style="
+        margin-top:12px;
+        font-size:13px;
+        color:#d8d8d8;
+      ">
+        ${isZH
+          ? "🐐 山羊：玩家控制　🐅 老虎：电脑控制"
+          : "🐐 Goats: Player controlled　🐅 Tiger: Computer controlled"}
+      </div>
+
+      <button type="button" id="sriTgRestart"
+        style="
+          display:none;
+          margin:16px auto 0;
+          padding:11px 24px;
+          border:0;
+          border-radius:6px;
+          background:#c6a45c;
+          color:#101c2b;
+          font-weight:bold;
+          cursor:pointer;
+        ">
+        ${isZH ? "重新开始" : "RESTART"}
+      </button>
+    </div>
+  `;
+
+  document.getElementById("sriTgRestart").addEventListener("click", function() {
+    sriTgReset();
+  });
+
+  sriTgReset();
+}
+
+function sriTgReset() {
+  const s = window.sriTgState;
+
+  if (s) {
+    clearInterval(s.timer);
+    clearTimeout(s.aiTimer);
+  }
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  window.sriTgState = {
+    tiger: 12,
+    goats: [],
+    selectedGoat: null,
+    phase: "placing",
+    timeLeft: 120,
+    timer: null,
+    aiTimer: null,
+    over: false
+  };
+
+  document.getElementById("sriTgRestart").style.display = "none";
+
+  document.getElementById("sriTgStatus").textContent =
+    isZH
+      ? "点击棋盘上的空位，放置5只山羊。"
+      : "Click empty points on the board to place all 5 goats.";
+
+  sriTgDrawBoard();
+}
+
+function sriTgDrawBoard() {
+  const svg = document.getElementById("sriTgBoard");
+  if (!svg) return;
+
+  const s = window.sriTgState;
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  let html = "";
+
+  // Draw connections
+  for (let a = 0; a < 25; a++) {
+    for (let b of sriTgNeighbours(a)) {
+      if (b <= a) continue;
+
+      const x1 = 40 + (a % 5) * 80;
+      const y1 = 40 + Math.floor(a / 5) * 80;
+      const x2 = 40 + (b % 5) * 80;
+      const y2 = 40 + Math.floor(b / 5) * 80;
+
+      html += `
+        <line x1="${x1}" y1="${y1}"
+          x2="${x2}" y2="${y2}"
+          stroke="#776b58" stroke-width="3"/>
+      `;
+    }
+  }
+
+  // Draw points
+  for (let i = 0; i < 25; i++) {
+    const x = 40 + (i % 5) * 80;
+    const y = 40 + Math.floor(i / 5) * 80;
+
+    let fill = "#fffaf0";
+    let stroke = "#776b58";
+    let radius = 9;
+
+    if (s.tiger === i) {
+      fill = "#d69a35";
+      stroke = "#8a5314";
+      radius = 20;
+    } else if (s.goats.includes(i)) {
+      fill = "#ffffff";
+      stroke = "#345c80";
+      radius = 17;
+    } else if (s.selectedGoat === i) {
+      fill = "#f5d66e";
+      stroke = "#a46b00";
+      radius = 14;
+    }
+
+    html += `
+      <circle cx="${x}" cy="${y}" r="${radius}"
+        fill="${fill}" stroke="${stroke}" stroke-width="3"
+        style="cursor:pointer"
+        onclick="sriTgClickPoint(${i})"/>
+    `;
+
+    if (s.tiger === i) {
+      html += `
+        <text x="${x}" y="${y + 8}"
+          text-anchor="middle" font-size="25"
+          style="pointer-events:none">🐅</text>
+      `;
+    } else if (s.goats.includes(i)) {
+      html += `
+        <text x="${x}" y="${y + 7}"
+          text-anchor="middle" font-size="23"
+          style="pointer-events:none">🐐</text>
+      `;
+    }
+  }
+
+  svg.innerHTML = html;
+}
+
+function sriTgClickPoint(index) {
+  const s = window.sriTgState;
+  if (!s || s.over || s.phase === "computer") return;
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  // Goat placement phase
+  if (s.phase === "placing") {
+    if (sriTgOccupied(index)) return;
+
+    s.goats.push(index);
+
+    // Start the 2-minute countdown only when the first goat is placed.
+    if (s.goats.length === 1) {
+      sriTgStartTimer();
+    }
+
+    if (s.goats.length >= 5) {
+      s.phase = "moving";
+    }
+
+    sriTgDrawBoard();
+    sriTgTigerTurn();
+    return;
+  }
+
+  // Goat movement phase
+  if (s.phase === "moving") {
+    if (s.selectedGoat === null) {
+      if (s.goats.includes(index)) {
+        s.selectedGoat = index;
+        sriTgDrawBoard();
+
+        document.getElementById("sriTgStatus").textContent =
+          isZH
+            ? "现在点击相邻的空位移动山羊。"
+            : "Now click an adjacent empty point to move the goat.";
+
+      }
+      return;
+    }
+
+    if (s.goats.includes(index)) {
+      s.selectedGoat = index;
+      sriTgDrawBoard();
+      return;
+    }
+
+    if (
+      sriTgAdjacent(s.selectedGoat, index) &&
+      !sriTgOccupied(index)
+    ) {
+      const goatIndex = s.goats.indexOf(s.selectedGoat);
+      s.goats[goatIndex] = index;
+      s.selectedGoat = null;
+
+      sriTgDrawBoard();
+      sriTgTigerTurn();
+    } else {
+      s.selectedGoat = null;
+      sriTgDrawBoard();
+
+      document.getElementById("sriTgStatus").textContent =
+        isZH
+          ? "只能移动到相邻的空位，请再试一次。"
+          : "Move to an adjacent empty point. Try again.";
+    }
+  }
+}
+
+function sriTgGetTigerCaptures() {
+  const s = window.sriTgState;
+  const captures = [];
+
+  for (const goat of s.goats) {
+    const dr = Math.sign(Math.floor(goat / 5) - Math.floor(s.tiger / 5));
+    const dc = Math.sign((goat % 5) - (s.tiger % 5));
+
+    if (dr === 0 && dc === 0) continue;
+
+    const tigerR = Math.floor(s.tiger / 5);
+    const tigerC = s.tiger % 5;
+    const goatR = Math.floor(goat / 5);
+    const goatC = goat % 5;
+
+    if (
+      Math.abs(goatR - tigerR) > 1 ||
+      Math.abs(goatC - tigerC) > 1 ||
+      !sriTgAdjacent(s.tiger, goat)
+    ) {
+      continue;
+    }
+
+    const landingR = goatR + dr;
+    const landingC = goatC + dc;
+
+    if (
+      landingR < 0 || landingR > 4 ||
+      landingC < 0 || landingC > 4
+    ) {
+      continue;
+    }
+
+    const landing = landingR * 5 + landingC;
+
+    if (
+      !sriTgOccupied(landing) &&
+      sriTgAdjacent(goat, landing)
+    ) {
+      captures.push({
+        goat: goat,
+        landing: landing
+      });
+    }
+  }
+
+  return captures;
+}
+
+function sriTgGetTigerMoves() {
+  const s = window.sriTgState;
+
+  return sriTgNeighbours(s.tiger).filter(function(index) {
+    return !sriTgOccupied(index);
+  });
+}
+
+function sriTgTigerTurn() {
+  const s = window.sriTgState;
+  if (!s || s.over) return;
+
+  s.phase = "computer";
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  document.getElementById("sriTgStatus").textContent =
+    isZH ? "老虎正在行动……" : "The tiger is moving...";
+
+  s.aiTimer = setTimeout(function() {
+    if (s.over) return;
+
+    const captures = sriTgGetTigerCaptures();
+
+    // Any goat captured means immediate failure
+    if (captures.length > 0) {
+      const capture = captures[Math.floor(Math.random() * captures.length)];
+
+      s.tiger = capture.landing;
+
+      sriTgDrawBoard();
+      sriTgFinish(false);
+      return;
+    }
+
+    // Otherwise, tiger makes a normal move
+    const moves = sriTgGetTigerMoves();
+
+    if (moves.length > 0) {
+      s.tiger = moves[Math.floor(Math.random() * moves.length)];
+    }
+
+    s.phase = s.goats.length < 5 ? "placing" : "moving";
+
+    sriTgDrawBoard();
+
+    document.getElementById("sriTgStatus").textContent =
+      s.phase === "placing"
+        ? (isZH
+            ? "继续放置剩余的山羊。"
+            : "Continue placing the remaining goats.")
+        : (isZH
+            ? "移动山羊，继续躲避老虎！"
+            : "Move your goats and keep avoiding the tiger!");
+
+  }, 450);
+}
+
+function sriTgStartTimer() {
+  const s = window.sriTgState;
+
+  s.timer = setInterval(function() {
+    if (s.over) return;
+
+    s.timeLeft--;
+
+    const minutes = Math.floor(s.timeLeft / 60);
+    const seconds = s.timeLeft % 60;
+
+    const timer = document.getElementById("sriTgTimer");
+
+    if (timer) {
+      timer.textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+    }
+
+    if (s.timeLeft <= 0) {
+      s.timeLeft = 0;
+      sriTgFinish(true);
+    }
+  }, 1000);
+}
+
+function sriTgFinish(success) {
+  const s = window.sriTgState;
+  if (!s || s.over) return;
+
+  s.over = true;
+
+  clearInterval(s.timer);
+  clearTimeout(s.aiTimer);
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  const status = document.getElementById("sriTgStatus");
+
+window.showSriMariammanFunFactQuiz = function() {
+  const container = document.getElementById("sri-tg-game-container");
+  if (!container) return;
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  const questions = [
+    {
+      en: "In which year was a small shrine dedicated to Mariamman first established?",
+      zh: "供奉 Mariamman 女神的小神龛最早于哪一年建立？",
+      options: ["1801", "1833", "1980", "1901"],
+      answer: 0,
+      explanation: "A small shrine dedicated to Mariamman was first established in 1801.",
+      explanationZH: "供奉 Mariamman 女神的小神龛最早于 1801 年建立。"
+    },
+    {
+      en: "In which year was the shrine enlarged into a proper temple?",
+      zh: "这座神龛于哪一年扩建成为正式的寺庙？",
+      options: ["1801", "1833", "1883", "1980"],
+      answer: 1,
+      explanation: "The original shrine was enlarged into a proper temple in 1833.",
+      explanationZH: "原有的神龛于 1833 年扩建成为正式的寺庙。"
+    },
+    {
+      en: "What was the temple's present name adopted in 1980?",
+      zh: "寺庙于 1980 年正式采用什么名称？",
+      options: [
+        "Sri Muthu Mariamman Temple",
+        "Sri Mahamariamman Shrine",
+        "Sri Arulmigu Mahamariamman Temple",
+        "Sri Mariamman Heritage Temple"
+      ],
+      answer: 2,
+      explanation: "In 1980, the temple adopted the name Sri Arulmigu Mahamariamman Temple.",
+      explanationZH: "寺庙于 1980 年正式采用 Sri Arulmigu Mahamariamman Temple 这个名称。"
+    },
+    {
+      en: "How many hand-sculpted Hindu deities are featured on the Gopuram?",
+      zh: "寺庙的 Gopuram 入口塔楼上，雕刻了多少尊印度教神祇像？",
+      options: ["28", "38", "48", "58"],
+      answer: 1,
+      explanation: "The Gopuram features 38 hand-sculpted Hindu deities.",
+      explanationZH: "Gopuram 入口塔楼上共有 38 尊手工雕塑的印度教神祇像。"
+    },
+    {
+      en: "During the Navarathri festival, how is the goddess's statue taken on its night procession?",
+      zh: "在 Navarathri 节庆期间，女神神像乘坐什么进行夜间巡游？",
+      options: [
+        "A golden palanquin / 金色轿子",
+        "A decorated elephant / 装饰华丽的大象",
+        "A silver chariot / 银色花车",
+        "A flower boat / 鲜花船"
+      ],
+      answer: 2,
+      explanation: "During the Navarathri festival, the goddess's statue is taken on a silver chariot during the night procession.",
+      explanationZH: "在 Navarathri 节庆期间，女神神像会乘坐银色花车进行夜间巡游。"
+    }
+  ];
+
+  const question = questions[
+    Math.floor(Math.random() * questions.length)
+  ];
+
+  container.innerHTML = `
+    <style>
+      #sri-tg-game-container #sri-tg-quiz-card {
+        background: #101d35 !important;
+        color: #ffffff !important;
+        border: 1px solid #d4af37 !important;
+        border-radius: 12px !important;
+        padding: 20px !important;
+      }
+
+      #sri-tg-game-container #sri-tg-quiz-card h2,
+      #sri-tg-game-container #sri-tg-quiz-card h3 {
+        color: #d4af37 !important;
+        text-align: center !important;
+      }
+
+      #sri-tg-game-container #sri-tg-quiz-card p,
+      #sri-tg-game-container #sri-tg-quiz-card strong {
+        color: #ffffff !important;
+      }
+
+      #sri-tg-game-container #sri-tg-quiz-card button {
+        background: #101d35 !important;
+        color: #d4af37 !important;
+        border: 1px solid #d4af37 !important;
+        border-radius: 8px !important;
+        padding: 14px !important;
+        cursor: pointer !important;
+        font-size: 16px !important;
+        font-weight: bold !important;
+      }
+    </style>
+
+    <div id="sri-tg-quiz-card" class="content-card">
+      <h2>${isZH ? "历史挑战" : "HISTORY CHALLENGE"}</h2>
+
+      <p>${isZH ? question.zh : question.en}</p>
+
+      <div id="sri-tg-quiz-options"
+        style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
+        ${question.options.map((option, index) => `
+          <button type="button"
+            class="sri-tg-quiz-option"
+            data-answer="${index}"
+            style="width:100%; text-align:left;">
+            ${String.fromCharCode(65 + index)}. ${option}
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `;
+
+  const card = document.getElementById("sri-tg-quiz-card");
+
+  const optionButtons = card.querySelectorAll(".sri-tg-quiz-option");
+
+  optionButtons.forEach(button => {
+    button.addEventListener("click", function() {
+
+      const selectedAnswer = Number(this.dataset.answer);
+      const isCorrect = selectedAnswer === question.answer;
+
+      const correctOption = question.options[question.answer];
+      const explanation = isZH
+        ? question.explanationZH
+        : question.explanation;
+
+      card.innerHTML = `
+        <h2>${isCorrect
+          ? (isZH ? "回答正确！" : "CORRECT!")
+          : (isZH ? "答得不对！" : "NOT QUITE!")}</h2>
+
+        ${isCorrect
+          ? `<p>${isZH
+              ? "恭喜团队！你们成功回答了问题！"
+              : "Congratulations! Your team got the answer right!"}</p>`
+          : `<p>${isZH ? "正确答案是：" : "The correct answer is:"}
+              <strong>${correctOption}</strong>
+            </p>`}
+
+        <p>${explanation}</p>
+
+        <div style="width:100%; text-align:center; margin-top:25px;">
+          <button type="button"
+            id="sri-tg-quiz-home"
+            style="padding:14px 28px;">
+            ${isZH ? "返回主页面" : "RETURN TO MAIN PAGE"}
+          </button>
+        </div>
+      `;
+
+      document.getElementById("sri-tg-quiz-home")
+        .addEventListener("click", function() {
+          showPage("home-page");
+        });
+
+    });
+  });
+};
+}
+
+/* =====================================
+   ACHEEN STREET MOSQUE - HISTORY QUIZ
+===================================== */
+
+function startAcheenQuiz() {
+
+  const content = document.getElementById("how-to-play-content");
+  if (!content) return;
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  const questions = [
+    {
+      question: "In which year did Francis Light establish George Town?",
+      questionZH: "Francis Light 是在哪一年建立乔治市的？",
+      options: ["1786", "1791", "1808", "1810"],
+      optionsZH: ["1786年", "1791年", "1808年", "1810年"],
+      answer: 0,
+      explanation: "Francis Light established George Town in 1786.",
+      explanationZH: "Francis Light 于 1786 年建立乔治市。"
+    },
+    {
+      question: "Who was the Arab merchant associated with the early settlement of Acheen Street?",
+      questionZH: "哪位阿拉伯商人与亚齐街早期的发展有关？",
+      options: ["Francis Light", "Tengku Syed Hussain", "Captain Francis", "James Scott"],
+      optionsZH: ["Francis Light", "Tengku Syed Hussain", "Captain Francis", "James Scott"],
+      answer: 1,
+      explanation: "Tengku Syed Hussain was an Arab merchant who settled in Penang around 1791–1792.",
+      explanationZH: "Tengku Syed Hussain 是一位阿拉伯商人，约于 1791 至 1792 年定居槟城。"
+    },
+    {
+      question: "In which year was Acheen Street Mosque built?",
+      questionZH: "亚齐街清真寺建于哪一年？",
+      options: ["1786", "1792", "1808", "1820"],
+      optionsZH: ["1786年", "1792年", "1808年", "1820年"],
+      answer: 2,
+      explanation: "Acheen Street Mosque was built in 1808.",
+      explanationZH: "亚齐街清真寺建于 1808 年。"
+    },
+    {
+      question: "What is the distinctive architectural style of the mosque's minaret?",
+      questionZH: "这座清真寺的宣礼塔有什么独特的建筑风格？",
+      options: ["Chinese-style", "Egyptian-style", "Japanese-style", "European-style"],
+      optionsZH: ["中国风格", "埃及风格", "日本风格", "欧洲风格"],
+      answer: 1,
+      explanation: "The mosque is known for its distinctive Egyptian-style minaret.",
+      explanationZH: "这座清真寺以其独特的埃及式宣礼塔而闻名。"
+    },
+    {
+      question: "Why was the area around Acheen Street known as the 'Second Mecca'?",
+      questionZH: "为什么亚齐街一带被称为「第二麦加」？",
+      options: [
+        "It was a famous trading port.",
+        "It had the largest market in Penang.",
+        "Pilgrims gathered there before travelling to Mecca.",
+        "It was the capital of Penang."
+      ],
+      optionsZH: [
+        "因为这里是著名的贸易港口。",
+        "因为这里拥有槟城最大的市场。",
+        "朝圣者会在这里集合，再启程前往麦加。",
+        "因为这里曾是槟城的首都。"
+      ],
+      answer: 2,
+      explanation: "Muslim pilgrims gathered in this area before travelling by sea to Jeddah and continuing their journey to Mecca.",
+      explanationZH: "过去，穆斯林朝圣者会在这里集合，乘船前往吉达，再继续前往麦加朝圣。"
+    }
+  ];
+
+  // Randomly select one question
+  const selected = questions[
+    Math.floor(Math.random() * questions.length)
+  ];
+
+  const questionText = isZH ? selected.questionZH : selected.question;
+  const options = isZH ? selected.optionsZH : selected.options;
+
+  content.innerHTML = `
+    <div class="content-card">
+
+      <h2>${isZH ? "历史知识挑战" : "HISTORY CHALLENGE"}</h2>
+
+      <p>${questionText}</p>
+
+      <div id="acheen-answer-options">
+        ${options.map((option, index) => `
+          <button
+            type="button"
+            class="answer-option"
+            style="background:#101d35 !important; color:#d4af37 !important; border:1px solid #d4af37; padding:14px; width:100%; border-radius:10px; text-align:left;"
+            data-answer="${index}">
+            ${String.fromCharCode(65 + index)}. ${option}
+          </button>
+        `).join("")}
+      </div>
+
+      <div id="acheen-quiz-result"></div>
+
+    </div>
+  `;
+
+  document.querySelectorAll("#acheen-answer-options button")
+    .forEach(function(button) {
+
+      button.addEventListener("click", function() {
+
+        const chosenAnswer = Number(button.getAttribute("data-answer"));
+        const isCorrect = chosenAnswer === selected.answer;
+
+        const correctOption = isZH
+          ? selected.optionsZH[selected.answer]
+          : selected.options[selected.answer];
+
+        const explanation = isZH
+          ? selected.explanationZH
+          : selected.explanation;
+
+        const result = document.getElementById("acheen-quiz-result");
+
+        document.getElementById("acheen-answer-options").innerHTML = "";
+
+        result.innerHTML = `
+          <h2>${isCorrect
+            ? (isZH ? "答对了！" : "CORRECT!")
+            : (isZH ? "答案错误" : "NOT QUITE!")}</h2>
+
+          ${isCorrect
+            ? `<p>${isZH
+                ? "恭喜团队！你们成功回答了历史问题。"
+                : "Congratulations! Your team got the answer right!"}</p>`
+            : `<p>${isZH ? "正确答案是：" : "The correct answer is:"}
+                <strong>${correctOption}</strong>
+              </p>`}
+
+          <p>${explanation}</p>
+
+          <div style="width:100%; text-align:center; margin-top:25px;">
+            <button
+              type="button"
+              id="btn-acheen-home"
+              style="display:inline-block; background:#101d35 !important; color:#d4af37 !important; border:1px solid #d4af37 !important; padding:14px 28px; border-radius:10px; cursor:pointer; font-weight:bold; text-align:center;">
+              ${isZH ? "返回主页面" : "RETURN TO MAIN PAGE"}
+            </button>
+          </div>
+        `;
+
+        document.getElementById("btn-acheen-home")
+          .addEventListener("click", function() {
+            showPage("home-page");
+          });
+
+      });
+
+    });
+
+}
+
+/* =====================================
+   PART 3 - VST GAME FUNCTIONS
+   STATION 04 - VST PLATINUM SPONSOR CHALLENGE
+===================================== */
+
+function startVSTMissionGame() {
+
+  const container = document.getElementById("challenge-game-container");
+
+  if (!container) {
+    console.error("VST Game: challenge-game-container not found.");
+    return;
+  }
+
+  const lang = (
+    typeof landmarkLanguage !== "undefined"
+      ? landmarkLanguage
+      : document.body.getAttribute("data-language")
+  ) || "en";
+
+  const isZH = lang === "zh";
+
+  const missions = [
+    { en: "5 Pumping", zh: "5 次俯卧撑" },
+    { en: "6 Squats", zh: "6 次深蹲" },
+    { en: "3 Squats", zh: "3 次深蹲" },
+    { en: "10 Pumping", zh: "10 次俯卧撑" },
+    { en: "10 Jumping Jack Attack", zh: "10 次开合跳" },
+    { en: "20 Jumping Jack Attack", zh: "20 次开合跳" },
+    { en: "10 High Knees Hustle", zh: "10 次高抬腿" },
+    { en: "20 High Knees Hustle", zh: "20 次高抬腿" },
+    { en: "15 Pumping", zh: "15 次俯卧撑" },
+    { en: "30 Jumping Jack Attack", zh: "30 次开合跳" }
+  ];
+
+  // ST. GEORGE'S CHURCH FUN FACT QUESTION BANK
+
+  const quizQuestions = [
+    {
+      question: {
+        en: "In which year was St. George's Church completed?",
+        zh: "St. George's Church 于哪一年建成？"
+      },
+      options: [
+        { en: "1816", zh: "1816 年" },
+        { en: "1817", zh: "1817 年" },
+        { en: "1818", zh: "1818 年" },
+        { en: "1820", zh: "1820 年" }
+      ],
+      answer: 2,
+      explanation: {
+        en: "St. George's Church was completed in 1818, after construction began in 1817.",
+        zh: "St. George's Church 于 1817 年开始建造，并在 1818 年竣工。"
+      }
+    },
+    {
+      question: {
+        en: "What memorial was erected in the church grounds in 1886?",
+        zh: "1886 年，教堂范围内建造了什么纪念物？"
+      },
+      options: [
+        { en: "A memorial to Captain Francis Light", zh: "Captain Francis Light 纪念碑" },
+        { en: "A memorial to Queen Victoria", zh: "维多利亚女王纪念碑" },
+        { en: "A memorial to British soldiers", zh: "英国士兵纪念碑" },
+        { en: "A memorial to the church founders", zh: "教堂创办者纪念碑" }
+      ],
+      answer: 0,
+      explanation: {
+        en: "A memorial to Captain Francis Light was erected in 1886 to mark the centenary of Penang's founding.",
+        zh: "1886 年，为纪念槟城开埠一百周年，教堂范围内竖立了 Captain Francis Light 纪念碑。"
+      }
+    },
+    {
+      question: {
+        en: "During World War II, what was St. George's Church used for by the Japanese forces?",
+        zh: "第二次世界大战期间，日军曾将 St. George's Church 用作什么？"
+      },
+      options: [
+        { en: "A military hospital", zh: "军事医院" },
+        { en: "A temporary storehouse", zh: "临时仓库" },
+        { en: "A military headquarters", zh: "军事总部" },
+        { en: "A training centre", zh: "训练中心" }
+      ],
+      answer: 1,
+      explanation: {
+        en: "During World War II, the Japanese forces used the church building as a temporary storehouse.",
+        zh: "第二次世界大战期间，日军曾将教堂建筑用作临时仓库。"
+      }
+    },
+    {
+      question: {
+        en: "Who helped build St. George's Church?",
+        zh: "当初是谁参与建造 St. George's Church？"
+      },
+      options: [
+        { en: "Chinese craftsmen", zh: "华人工匠" },
+        { en: "British soldiers", zh: "英国士兵" },
+        { en: "Indian convict labourers", zh: "印度囚犯劳工" },
+        { en: "Local fishermen", zh: "当地渔民" }
+      ],
+      answer: 2,
+      explanation: {
+        en: "The church was built using Indian convict labour.",
+        zh: "这座教堂当初是由印度囚犯劳工参与建造的。"
+      }
+    },
+    {
+      question: {
+        en: "What is the historical significance of St. George's Church?",
+        zh: "St. George's Church 最重要的历史地位是什么？"
+      },
+      options: [
+        { en: "The oldest Catholic church in Malaysia", zh: "马来西亚最古老的天主教堂" },
+        { en: "The oldest purpose-built Anglican church in Southeast Asia", zh: "东南亚最古老的专门建造的圣公会教堂" },
+        { en: "The first church built in Penang", zh: "槟城第一座教堂" },
+        { en: "The oldest church in Malaysia", zh: "马来西亚最古老的教堂" }
+      ],
+      answer: 1,
+      explanation: {
+        en: "Completed in 1818, St. George's is the oldest purpose-built Anglican church in Southeast Asia.",
+        zh: "St. George's Church 于 1818 年竣工，是东南亚最古老的专门建造的圣公会教堂。"
+      }
+    }
+  ];
+
+  let selectedNumber = 0;
+  let selectedBoxes = [];
+  let rolling = false;
+  let rollInterval = null;
+
+  // DISPLAY GAME PAGE
+
+  showPage("challenge-detail-page");
+
+  // HIDE OLD BACK TO CHALLENGE BUTTON
+const detailPage = document.getElementById("challenge-detail-page");
+
+if (detailPage) {
+  detailPage.querySelectorAll("button, a, [role='button']").forEach(function (btn) {
+    const label = btn.textContent.trim().toUpperCase();
+
+    if (
+      label.includes("BACK TO CHALLENGE") ||
+      label.includes("返回挑战")
+    ) {
+      btn.style.setProperty("display", "none", "important");
+    }
+  });
+}
+
+  container.innerHTML = `
+    <div class="vst-game">
+
+      <div class="vst-game-header">
+        <p class="vst-game-eyebrow">VST PLATINUM SPONSOR CHALLENGE</p>
+        <h2>${isZH ? "VST 神秘任务挑战" : "VST MYSTERY MISSION"}</h2>
+        <p>
+          ${isZH
+            ? "团队合作，抽取数字，开启神秘任务！"
+            : "Work together, roll the number and reveal your mystery missions!"}
+        </p>
+      </div>
+
+      <div class="vst-game-step" id="vst-step-one">
+        <h3>${isZH ? "第一步：抽取数字" : "STEP 1: ROLL THE NUMBER"}</h3>
+        <p>
+          ${isZH
+            ? "由一位队员点击按钮，抽出 1 至 6 的数字。"
+            : "One team member clicks the button to roll a number from 1 to 6."}
+        </p>
+        <div class="vst-number-display" id="vst-number-display">?</div>
+        <button type="button" class="vst-game-button" id="vst-roll-button">
+          ${isZH ? "开始抽数字" : "ROLL NOW"}
+        </button>
+      </div>
+
+      <div class="vst-game-step" id="vst-step-two" hidden>
+        <h3>${isZH ? "第二步：选择神秘任务箱" : "STEP 2: PICK YOUR MYSTERY BOXES"}</h3>
+        <p id="vst-box-instruction"></p>
+        <div class="vst-box-grid" id="vst-box-grid"></div>
+        <p class="vst-selection-count" id="vst-selection-count"></p>
+        <button type="button" class="vst-game-button" id="vst-confirm-button" disabled>
+          ${isZH ? "确认选择" : "CONFIRM SELECTION"}
+        </button>
+      </div>
+
+      <div class="vst-game-step" id="vst-step-three" hidden>
+        <h3>${isZH ? "第三步：揭晓任务！" : "STEP 3: REVEAL YOUR MISSIONS!"}</h3>
+        <p>
+          ${isZH
+            ? "以下就是你们团队抽中的挑战任务。"
+            : "These are the missions your team has drawn."}
+        </p>
+        <div id="vst-mission-results"></div>
+        <p class="vst-game-final-note">
+          ${isZH
+            ? "团队成员一起完成所有任务！祝你们好运！"
+            : "Work together and complete all your missions. Good luck!"}
+        </p>
+
+        <button type="button" class="vst-game-button" id="vst-final-challenge-button">
+          ${isZH ? "最终挑战" : "FINAL CHALLENGE"}
+        </button>
+      </div>
+
+      <div class="vst-game-step" id="vst-final-challenge" hidden>
+        <h3>${isZH ? "最终挑战：历史知识问答" : "FINAL CHALLENGE: HERITAGE QUIZ"}</h3>
+        <p id="vst-quiz-instruction">
+          ${isZH
+            ? "回答以下问题，测试你对 St. George's Church 历史的了解！"
+            : "Test your knowledge of St. George's Church!"}
+        </p>
+        <div id="vst-quiz-question-area"></div>
+        <div id="vst-quiz-feedback" aria-live="polite"></div>
+        <button type="button" class="vst-game-button" id="vst-return-main-button" hidden>
+          ${isZH ? "返回主页" : "RETURN TO MAIN PAGE"}
+        </button>
+      </div>
+
+    </div>
+  `;
+
+
+  // STEP 1 - ROLL NUMBER
+
+  const rollButton = document.getElementById("vst-roll-button");
+  const numberDisplay = document.getElementById("vst-number-display");
+
+  rollButton.addEventListener("click", function () {
+
+    if (rolling) return;
+
+    rolling = true;
+    rollButton.disabled = true;
+
+    let count = 0;
+
+    rollInterval = setInterval(function () {
+      numberDisplay.textContent = Math.floor(Math.random() * 6) + 1;
+      count++;
+
+      if (count >= 18) {
+        clearInterval(rollInterval);
+
+        selectedNumber = Math.floor(Math.random() * 6) + 1;
+        numberDisplay.textContent = selectedNumber;
+
+        rolling = false;
+
+        setTimeout(function () {
+          document.getElementById("vst-step-one").hidden = true;
+          document.getElementById("vst-step-two").hidden = false;
+
+          document.getElementById("vst-box-instruction").textContent =
+            isZH
+              ? "你们抽到了 " + selectedNumber + "。请选择 " + selectedNumber + " 个神秘任务箱。"
+              : "You rolled " + selectedNumber + ". Select exactly " + selectedNumber + " mystery boxes.";
+
+          renderMysteryBoxes();
+        }, 800);
+      }
+    }, 100);
+  });
+
+
+  // STEP 2 - MYSTERY BOXES
+
+  function renderMysteryBoxes() {
+
+    const grid = document.getElementById("vst-box-grid");
+    grid.innerHTML = "";
+
+    for (let i = 0; i < 10; i++) {
+
+      const box = document.createElement("button");
+      box.type = "button";
+      box.className = "vst-mystery-box";
+      box.textContent = "?";
+      box.setAttribute("aria-label", "Mystery Box " + (i + 1));
+
+      box.addEventListener("click", function () {
+
+        const existingIndex = selectedBoxes.indexOf(i);
+
+        if (existingIndex !== -1) {
+          selectedBoxes.splice(existingIndex, 1);
+          box.classList.remove("selected");
+          box.textContent = "?";
+        } else {
+
+          if (selectedBoxes.length >= selectedNumber) return;
+
+          selectedBoxes.push(i);
+          box.classList.add("selected");
+          box.textContent = "✓";
+        }
+
+        updateSelectionStatus();
+      });
+
+      grid.appendChild(box);
+    }
+
+    updateSelectionStatus();
+  }
+
+
+  function updateSelectionStatus() {
+
+    const countDisplay = document.getElementById("vst-selection-count");
+    const confirmButton = document.getElementById("vst-confirm-button");
+
+    countDisplay.textContent = isZH
+      ? "已选择：" + selectedBoxes.length + " / " + selectedNumber
+      : "Selected: " + selectedBoxes.length + " / " + selectedNumber;
+
+    confirmButton.disabled = selectedBoxes.length !== selectedNumber;
+  }
+
+
+  // STEP 3 - REVEAL MISSIONS
+
+  document.getElementById("vst-confirm-button").addEventListener("click", function () {
+
+    if (selectedBoxes.length !== selectedNumber) return;
+
+    document.getElementById("vst-step-two").hidden = true;
+    document.getElementById("vst-step-three").hidden = false;
+
+    const results = document.getElementById("vst-mission-results");
+    results.innerHTML = "";
+
+    selectedBoxes.forEach(function (boxIndex, index) {
+
+      const mission = missions[boxIndex];
+
+      const card = document.createElement("div");
+      card.className = "vst-mission-card";
+
+      const title = document.createElement("strong");
+      title.textContent = (isZH ? "任务 " : "MISSION ") + (index + 1);
+
+      const description = document.createElement("p");
+      description.textContent = isZH ? mission.zh : mission.en;
+
+      card.appendChild(title);
+      card.appendChild(description);
+      results.appendChild(card);
+    });
+  });
+
+
+  // FINAL CHALLENGE - RANDOM FUN FACT QUESTION
+
+  document.getElementById("vst-final-challenge-button").addEventListener("click", function () {
+
+    document.getElementById("vst-step-three").hidden = true;
+    document.getElementById("vst-final-challenge").hidden = false;
+
+    const randomIndex = Math.floor(Math.random() * quizQuestions.length);
+    const question = quizQuestions[randomIndex];
+
+    const questionArea = document.getElementById("vst-quiz-question-area");
+    const feedback = document.getElementById("vst-quiz-feedback");
+    const returnButton = document.getElementById("vst-return-main-button");
+
+    feedback.innerHTML = "";
+    returnButton.hidden = true;
+
+    let optionsHTML = "";
+
+    question.options.forEach(function (option, index) {
+      const letter = ["A", "B", "C", "D"][index];
+
+      optionsHTML += `
+        <button
+          type="button"
+          class="vst-quiz-option"
+          data-answer="${index}"
+        >
+          <strong>${letter}.</strong> ${isZH ? option.zh : option.en}
+        </button>
+      `;
+    });
+
+    questionArea.innerHTML = `
+      <div class="vst-quiz-card">
+        <p class="vst-quiz-progress">
+        </p>
+        <h3>${isZH ? question.question.zh : question.question.en}</h3>
+        <div class="vst-quiz-options">
+          ${optionsHTML}
+        </div>
+      </div>
+    `;
+
+    const optionButtons = questionArea.querySelectorAll(".vst-quiz-option");
+
+    optionButtons.forEach(function (button) {
+
+      button.addEventListener("click", function () {
+
+        optionButtons.forEach(function (item) {
+          item.disabled = true;
+        });
+
+        const chosenAnswer = Number(button.dataset.answer);
+
+        if (chosenAnswer === question.answer) {
+
+          button.classList.add("correct");
+
+          feedback.innerHTML = `
+            <div class="vst-quiz-correct">
+              <h3>${isZH ? "回答正确！" : "CORRECT!"}</h3>
+              <p>${isZH ? "你们成功完成最终挑战！" : "You have successfully completed the Final Challenge!"}</p>
+            </div>
+          `;
+
+        } else {
+
+          button.classList.add("incorrect");
+          optionButtons[question.answer].classList.add("correct");
+
+          feedback.innerHTML = `
+            <div class="vst-quiz-incorrect">
+              <h3>${isZH ? "答案不正确" : "NOT QUITE!"}</h3>
+              <p>
+                <strong>${isZH ? "正确答案：" : "Correct Answer: "}</strong>
+                ${isZH
+                  ? question.options[question.answer].zh
+                  : question.options[question.answer].en}
+              </p>
+              <p>${isZH ? question.explanation.zh : question.explanation.en}</p>
+            </div>
+          `;
+        }
+
+        returnButton.hidden = false;
+      });
+    });
+  });
+
+  // RETURN TO MAIN PAGE
+
+  document.getElementById("vst-return-main-button").addEventListener("click", function () {
+    showPage("home-page");
+  });
+
+}
+
+/* =====================================
+   PENANG TOWN HALL - HISTORY QUIZ
+===================================== */
+
+function startPenangTownHallQuiz() {
+
+  const content = document.getElementById("how-to-play-content");
+  if (!content) return;
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  const questions = [
+    {
+      question: "In which year was the original Town Hall completed?",
+      questionZH: "原有的 Town Hall 是在哪一年建成的？",
+      options: ["1880", "1903", "1904", "1957"],
+      optionsZH: ["1880年", "1903年", "1904年", "1957年"],
+      answer: 0,
+      explanation: "The original Town Hall was completed in 1880.",
+      explanationZH: "原有的 Town Hall 于 1880 年建成。"
+    },
+    {
+      question: "In which year were the new Municipal Offices completed?",
+      questionZH: "新的 Municipal Offices 是在哪一年建成的？",
+      options: ["1880", "1903", "1904", "1957"],
+      optionsZH: ["1880年", "1903年", "1904年", "1957年"],
+      answer: 1,
+      explanation: "The new Municipal Offices were completed next to the Town Hall in 1903.",
+      explanationZH: "新的 Municipal Offices 于 1903 年在 Town Hall 旁边建成。"
+    },
+    {
+      question: "When did the Municipal Council move into the new building?",
+      questionZH: "市政委员会是在什么时候迁入新建筑的？",
+      options: ["1880", "1903", "1904", "1957"],
+      optionsZH: ["1880年", "1903年", "1904年", "1957年"],
+      answer: 2,
+      explanation: "The Municipal Council moved into the new Municipal Offices in 1904.",
+      explanationZH: "市政委员会于 1904 年迁入新的 Municipal Offices。"
+    },
+    {
+      question: "What made the Municipal Offices special in Penang in 1903?",
+      questionZH: "1903 年的 Municipal Offices 有什么特别之处？",
+      options: [
+        "It was the tallest building in Penang.",
+        "It was the first building in Penang fully fitted with electric lights and fans.",
+        "It was the first hotel in George Town.",
+        "It was the first railway station in Penang."
+      ],
+      optionsZH: [
+        "它是槟城最高的建筑。",
+        "它是槟城第一座全面安装电灯和风扇的建筑。",
+        "它是乔治市第一家酒店。",
+        "它是槟城第一座火车站。"
+      ],
+      answer: 1,
+      explanation: "It was the first building in Penang to be fully fitted with electric lights and fans in 1903.",
+      explanationZH: "它是槟城第一座全面安装电灯和风扇的建筑，早在 1903 年便已具备这些设施。"
+    },
+    {
+      question: "In which year was George Town granted city status?",
+      questionZH: "乔治市是在什么时候正式获得城市地位的？",
+      options: ["1880", "1903", "1948", "1957"],
+      optionsZH: ["1880年", "1903年", "1948年", "1957年"],
+      answer: 3,
+      explanation: "George Town was granted city status in 1957 following Malaya's independence. The Municipal Offices became known as City Hall.",
+      explanationZH: "马来亚独立后，乔治市于 1957 年正式获得城市地位，Municipal Offices 也因此成为 City Hall。"
+    }
+  ];
+
+  const selected = questions[
+    Math.floor(Math.random() * questions.length)
+  ];
+
+  const questionText = isZH ? selected.questionZH : selected.question;
+  const options = isZH ? selected.optionsZH : selected.options;
+
+  content.innerHTML = `
+    <div class="content-card">
+
+      <h2>${isZH ? "历史知识挑战" : "HISTORY CHALLENGE"}</h2>
+
+      <p>${questionText}</p>
+
+      <div id="penang-townhall-answer-options">
+        ${options.map((option, index) => `
+          <button
+            type="button"
+            class="answer-option"
+            style="background:#101d35 !important; color:#d4af37 !important; border:1px solid #d4af37; padding:14px; width:100%; border-radius:10px; text-align:left;"
+            data-answer="${index}">
+            ${String.fromCharCode(65 + index)}. ${option}
+          </button>
+        `).join("")}
+      </div>
+
+      <div id="penang-townhall-quiz-result"></div>
+
+    </div>
+  `;
+
+  document.querySelectorAll("#penang-townhall-answer-options button")
+    .forEach(function(button) {
+
+      button.addEventListener("click", function() {
+
+        const chosenAnswer = Number(button.getAttribute("data-answer"));
+        const isCorrect = chosenAnswer === selected.answer;
+
+        const correctOption = isZH
+          ? selected.optionsZH[selected.answer]
+          : selected.options[selected.answer];
+
+        const explanation = isZH
+          ? selected.explanationZH
+          : selected.explanation;
+
+        const result = document.getElementById("penang-townhall-quiz-result");
+
+        document.getElementById("penang-townhall-answer-options").innerHTML = "";
+
+        result.innerHTML = `
+          <h2>${isCorrect
+            ? (isZH ? "答对了！" : "CORRECT!")
+            : (isZH ? "答案错误" : "NOT QUITE!")}</h2>
+
+          ${isCorrect
+            ? `<p>${isZH
+                ? "恭喜团队！你们成功回答了历史问题。"
+                : "Congratulations! Your team got the answer right!"}</p>`
+            : `<p>${isZH ? "正确答案是：" : "The correct answer is:"}
+                <strong>${correctOption}</strong>
+              </p>`}
+
+          <p>${explanation}</p>
+
+          <div style="width:100%; text-align:center; margin-top:25px;">
+            <button
+              type="button"
+              id="btn-penang-townhall-home"
+              style="display:inline-block; background:#101d35 !important; color:#d4af37 !important; border:1px solid #d4af37 !important; padding:14px 28px; border-radius:10px; cursor:pointer; font-weight:bold; text-align:center;">
+              ${isZH ? "返回主页面" : "RETURN TO MAIN PAGE"}
+            </button>
+          </div>
+        `;
+
+        document.getElementById("btn-penang-townhall-home")
+          .addEventListener("click", function() {
+            showPage("home-page");
+          });
+
+      });
+
+    });
+
+};
+
+/* =====================================
+   CLAN JETTIES - FUN FACT QUIZ
+   START CHALLENGE FUNCTION
+===================================== */
+
+function showClanJettiesQuiz() {
+
+  const content = document.getElementById("how-to-play-content");
+  if (!content) return;
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  const questions = [
+    {
+      question: "In which year was the land around Clan Jetties reclaimed?",
+      questionZH: "姓氏桥一带的土地是在哪一年填海的？",
+      options: ["1880", "1882", "1903", "1906"],
+      optionsZH: ["1880年", "1882年", "1903年", "1906年"],
+      answer: 1,
+      explanation: "The land around Clan Jetties was reclaimed in 1882.",
+      explanationZH: "姓氏桥一带的土地于 1882 年填海。"
+    },
+    {
+      question: "What kind of work did many early Chinese immigrants living at the jetties do?",
+      questionZH: "早期居住在姓氏桥的许多华人移民主要从事什么工作？",
+      options: [
+        "Fishermen, traders and boatmen",
+        "Doctors and teachers",
+        "Soldiers and police officers",
+        "Farmers and miners"
+      ],
+      optionsZH: [
+        "渔民、商人和船夫",
+        "医生和教师",
+        "士兵和警察",
+        "农民和矿工"
+      ],
+      answer: 0,
+      explanation: "Many early residents worked as fishermen, traders and boatmen, relying on the sea for their livelihoods.",
+      explanationZH: "早期许多居民从事渔业、贸易和船运工作，依靠海洋维持生计。"
+    },
+    {
+      question: "What did people from the same clan traditionally share?",
+      questionZH: "传统上，同一个姓氏宗族的人有什么共同点？",
+      options: [
+        "The same occupation and age",
+        "The same surname and hometown",
+        "The same house design",
+        "The same family income"
+      ],
+      optionsZH: [
+        "相同的职业和年龄",
+        "相同的姓氏和家乡",
+        "相同的房屋设计",
+        "相同的家庭收入"
+      ],
+      answer: 1,
+      explanation: "People from the same clan traditionally shared the same surname and often came from the same hometown or region in China.",
+      explanationZH: "同一个宗族的人通常拥有相同的姓氏，许多人也来自中国相同的家乡或地区。"
+    },
+    {
+      question: "How many jetties were originally established?",
+      questionZH: "姓氏桥最初一共有多少座？",
+      options: ["Five", "Seven", "Nine", "Eleven"],
+      optionsZH: ["五座", "七座", "九座", "十一座"],
+      answer: 2,
+      explanation: "There were originally nine jetties.",
+      explanationZH: "姓氏桥最初共有九座。"
+    },
+    {
+      question: "Which two jetties were demolished in 2006?",
+      questionZH: "哪两座姓氏桥在 2006 年被拆除？",
+      options: [
+        "Chew Jetty and Lim Jetty",
+        "Koay Jetty and Peng Aun Jetty",
+        "Lee Jetty and Tan Jetty",
+        "New Jetty and Old Jetty"
+      ],
+      optionsZH: [
+        "姓周桥和姓林桥",
+        "姓郭桥和姓王桥",
+        "姓李桥和姓陈桥",
+        "新桥和旧桥"
+      ],
+      answer: 1,
+      explanation: "Koay Jetty and Peng Aun Jetty were demolished in 2006.",
+      explanationZH: "姓郭桥和姓王桥于 2006 年被拆除。"
+    }
+  ];
+
+  // Randomly select ONE question from the five
+  const selected = questions[
+    Math.floor(Math.random() * questions.length)
+  ];
+
+  const questionText = isZH
+    ? selected.questionZH
+    : selected.question;
+
+  const options = isZH
+    ? selected.optionsZH
+    : selected.options;
+
+  content.innerHTML = `
+    <div class="content-card">
+
+      <h2>${isZH ? "姓氏桥历史知识挑战" : "CLAN JETTIES HISTORY CHALLENGE"}</h2>
+
+      <p>${questionText}</p>
+
+      <div id="clan-jetties-answer-options">
+        ${options.map((option, index) => `
+          <button
+            type="button"
+            class="answer-option"
+            style="background:#101d35 !important; color:#d4af37 !important; border:1px solid #d4af37; padding:14px; width:100%; border-radius:10px; text-align:left; margin-bottom:10px;"
+            data-answer="${index}">
+            ${String.fromCharCode(65 + index)}. ${option}
+          </button>
+        `).join("")}
+      </div>
+
+      <div id="clan-jetties-quiz-result"></div>
+
+    </div>
+  `;
+
+  document.querySelectorAll("#clan-jetties-answer-options button")
+    .forEach(function(button) {
+
+      button.addEventListener("click", function() {
+
+        const chosenAnswer = Number(button.getAttribute("data-answer"));
+        const isCorrect = chosenAnswer === selected.answer;
+
+        const correctOption = isZH
+          ? selected.optionsZH[selected.answer]
+          : selected.options[selected.answer];
+
+        const explanation = isZH
+          ? selected.explanationZH
+          : selected.explanation;
+
+        const result = document.getElementById("clan-jetties-quiz-result");
+
+        // Prevent answering again
+        document.getElementById("clan-jetties-answer-options").innerHTML = "";
+
+        result.innerHTML = `
+          <h2>${isCorrect
+            ? (isZH ? "回答正确！" : "CORRECT!")
+            : (isZH ? "答案不正确" : "NOT QUITE!")}</h2>
+
+          ${isCorrect
+            ? `<p>${isZH
+                ? "恭喜团队！你们成功完成了姓氏桥历史挑战！"
+                : "Congratulations! Your team has completed the Clan Jetties History Challenge!"}</p>`
+            : `<p>
+                ${isZH ? "正确答案是：" : "The correct answer is:"}
+                <strong>${correctOption}</strong>
+              </p>`}
+
+          <p>${explanation}</p>
+
+          <h3 style="text-align:center; margin-top:20px;">
+            ${isZH ? "挑战完成！" : "MISSION COMPLETED!"}
+          </h3>
+
+          <div style="width:100%; text-align:center; margin-top:25px;">
+            <button
+              type="button"
+              id="clan-jetties-return-home"
+              style="display:inline-block; background:#101d35 !important; color:#d4af37 !important; border:1px solid #d4af37 !important; padding:14px 28px; border-radius:10px; cursor:pointer; font-weight:bold; text-align:center;">
+              ${isZH ? "返回主页面" : "BACK TO MAIN PAGE"}
+            </button>
+          </div>
+        `;
+
+        document.getElementById("clan-jetties-return-home")
+          .addEventListener("click", function() {
+            showPage("home-page");
+          });
+
+      });
+
+    });
+
+}
+
+function startFortCornwallisQuiz() {
+  const content = document.getElementById("how-to-play-content");
+  if (!content) return;
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  const questions = [
+    {
+      question: "In which year did Captain Francis Light land here?",
+      questionZH: "Captain Francis Light 是在哪一年登陆这里的？",
+      options: ["1776", "1786", "1793", "1810"],
+      optionsZH: ["1776年", "1786年", "1793年", "1810年"],
+      answer: 1,
+      explanation: "Captain Francis Light landed here in 1786, marking the beginning of the British settlement that grew into George Town.",
+      explanationZH: "Captain Francis Light 于 1786 年在此登陆，标志着后来发展成为乔治市的英国殖民定居点的开始。"
+    },
+    {
+      question: "What distinctive shape did Fort Cornwallis take after it was rebuilt?",
+      questionZH: "Fort Cornwallis 重建后呈现什么独特形状？",
+      options: [
+        "Circular shape",
+        "Square shape",
+        "Star-shaped design",
+        "Triangular shape"
+      ],
+      optionsZH: [
+        "圆形",
+        "正方形",
+        "星形设计",
+        "三角形"
+      ],
+      answer: 2,
+      explanation: "Between 1793 and 1810, the original timber fort was rebuilt in brick and stone, taking on its distinctive star-shaped design.",
+      explanationZH: "1793 至 1810 年间，原本的木制堡垒改建为砖石结构，并形成独特的星形设计。"
+    },
+    {
+      question: "Who provided much of the labour for rebuilding the fort?",
+      questionZH: "当时重建 Fort Cornwallis 时，主要使用了什么劳动力？",
+      options: [
+        "Local fishermen",
+        "Indian convict labour",
+        "British soldiers",
+        "Chinese merchants"
+      ],
+      optionsZH: [
+        "当地渔民",
+        "印度囚犯劳工",
+        "英国士兵",
+        "华人商人"
+      ],
+      answer: 1,
+      explanation: "Indian convict labour was used during the rebuilding of the fort between 1793 and 1810.",
+      explanationZH: "1793 至 1810 年间，重建堡垒时使用了印度囚犯劳工。"
+    },
+    {
+      question: "How many battles did Fort Cornwallis actually take part in during its entire military history?",
+      questionZH: "在整个军事历史中，Fort Cornwallis 实际上经历过多少场战役？",
+      options: ["One", "Three", "Five", "None"],
+      optionsZH: ["一场", "三场", "五场", "零场"],
+      answer: 3,
+      explanation: "Despite being built for defence, the fort never actually saw a battle or fired a shot in anger during its entire military history.",
+      explanationZH: "虽然这座堡垒是为了防御而建，但在整个军事历史中，它实际上从未经历过任何战役，也从未在战斗中开过一炮。"
+    },
+    {
+      question: "According to local belief, what magical power does the famous cannon Seri Rambai possess?",
+      questionZH: "根据当地传说，著名大炮 Seri Rambai 拥有什么神奇力量？",
+      options: [
+        "Bringing good luck",
+        "Protecting sailors",
+        "Fertility powers",
+        "Bringing wealth"
+      ],
+      optionsZH: [
+        "带来好运",
+        "保护水手",
+        "助孕的力量",
+        "带来财富"
+      ],
+      answer: 2,
+      explanation: "Local folklore says Seri Rambai possesses magical fertility powers. Women used to place flowers on the cannon hoping to conceive.",
+      explanationZH: "当地传说 Seri Rambai 拥有神奇的助孕力量。过去有女性会在大炮上放置鲜花，希望能够怀孕。"
+    }
+  ];
+
+  const selected = questions[Math.floor(Math.random() * questions.length)];
+  const questionText = isZH ? selected.questionZH : selected.question;
+  const options = isZH ? selected.optionsZH : selected.options;
+
+  content.innerHTML = `
+    <div class="content-card">
+      <h2>${isZH ? "康华利斯堡历史知识挑战" : "FORT CORNWALLIS HISTORY CHALLENGE"}</h2>
+
+      <p>${questionText}</p>
+
+      <div id="fort-cornwallis-answer-options">
+        ${options.map((option, index) => `
+          <button
+            type="button"
+            class="answer-option"
+            style="background:#101d35 !important; color:#d4af37 !important; border:1px solid #d4af37; padding:14px; width:100%; border-radius:10px; text-align:left; margin-bottom:10px;"
+            data-answer="${index}">
+            ${String.fromCharCode(65 + index)}. ${option}
+          </button>
+        `).join("")}
+      </div>
+
+      <div id="fort-cornwallis-quiz-result"></div>
+    </div>
+  `;
+
+  document.querySelectorAll("#fort-cornwallis-answer-options button")
+    .forEach(function(button) {
+      button.addEventListener("click", function() {
+
+        const chosenAnswer = Number(button.getAttribute("data-answer"));
+        const isCorrect = chosenAnswer === selected.answer;
+
+        const correctOption = isZH
+          ? selected.optionsZH[selected.answer]
+          : selected.options[selected.answer];
+
+        const explanation = isZH
+          ? selected.explanationZH
+          : selected.explanation;
+
+        const result = document.getElementById("fort-cornwallis-quiz-result");
+
+        document.getElementById("fort-cornwallis-answer-options").innerHTML = "";
+
+        result.innerHTML = `
+          <h2>${isCorrect
+            ? (isZH ? "回答正确！" : "CORRECT!")
+            : (isZH ? "答案不正确" : "NOT QUITE!")}</h2>
+
+          ${isCorrect
+            ? `<p>${isZH
+                ? "恭喜团队！你们成功完成了康华利斯堡历史挑战！"
+                : "Congratulations! Your team has completed the Fort Cornwallis History Challenge!"}</p>`
+            : `<p>${isZH ? "正确答案是：" : "The correct answer is:"}
+                <strong>${correctOption}</strong>
+              </p>`}
+
+          <p>${explanation}</p>
+
+          <h3 style="text-align:center; margin-top:20px;">
+            ${isZH ? "挑战完成！" : "MISSION COMPLETED!"}
+          </h3>
+
+          <div style="width:100%; text-align:center; margin-top:25px;">
+            <button
+              type="button"
+              id="fort-cornwallis-return-home"
+              style="display:inline-block; background:#101d35 !important; color:#d4af37 !important; border:1px solid #d4af37 !important; padding:14px 28px; border-radius:10px; cursor:pointer; font-weight:bold; text-align:center;">
+              ${isZH ? "返回主页面" : "BACK TO MAIN PAGE"}
+            </button>
+          </div>
+        `;
+
+        document.getElementById("fort-cornwallis-return-home")
+          .addEventListener("click", function() {
+            showPage("home-page");
+          });
+
+      });
+    });
+}
+
+function startMasjidKapitanKelingQuiz() {
+
+  const content = document.getElementById("how-to-play-content");
+  if (!content) return;
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  const questions = [
+    {
+      question: "In which year did Kapitan Keling appeal to the British administration for land to build a mosque?",
+      questionZH: "Kapitan Keling 是在哪一年向英国政府申请土地兴建清真寺？",
+      options: ["1786", "1801", "1850", "1916"],
+      optionsZH: ["1786年", "1801年", "1850年", "1916年"],
+      answer: 1,
+      explanation: "In 1801, community leader Cauder Mohudeen appealed for land to build a mosque and Muslim cemetery.",
+      explanationZH: "1801年，社区领袖 Cauder Mohudeen 向英国政府申请土地，用于兴建清真寺及穆斯林墓地。"
+    },
+    {
+      question: "How much land was granted for the mosque and Muslim cemetery?",
+      questionZH: "当时政府批准了多少英亩土地，用于清真寺及穆斯林墓地？",
+      options: ["8 acres", "12 acres", "18 acres", "28 acres"],
+      optionsZH: ["8英亩", "12英亩", "18英亩", "28英亩"],
+      answer: 2,
+      explanation: "A total of 18 acres was granted, with part managed as a waqaf (religious endowment).",
+      explanationZH: "当时获批的土地共有18英亩，其中部分土地作为宗教基金（Waqaf）管理。"
+    },
+    {
+      question: "Which architectural style was introduced during the major renovation in 1916?",
+      questionZH: "1916年的重大翻修，为清真寺引入了什么建筑风格？",
+      options: ["Gothic", "Chinese", "Mughal-Moorish", "Victorian"],
+      optionsZH: ["哥特式", "中华式", "莫卧儿－摩尔式", "维多利亚式"],
+      answer: 2,
+      explanation: "The 1916 renovation introduced the distinctive Mughal-Moorish architectural style seen today.",
+      explanationZH: "1916年的翻修引入了独特的莫卧儿－摩尔式建筑风格，也就是今天所看到的建筑特色。"
+    },
+    {
+      question: "Before the construction of the Penang State Mosque, what role did Masjid Kapitan Keling serve?",
+      questionZH: "在槟城州立清真寺建成之前，甲必丹吉宁清真寺曾经担任什么角色？",
+      options: [
+        "Penang's State Mosque",
+        "A government office",
+        "A maritime trading centre",
+        "A religious school"
+      ],
+      optionsZH: [
+        "槟城的州立清真寺",
+        "政府办公场所",
+        "海上贸易中心",
+        "宗教学校"
+      ],
+      answer: 0,
+      explanation: "It served as Penang's state mosque, reflecting its importance to the Muslim community.",
+      explanationZH: "它曾是槟城的州立清真寺，体现了其在当地穆斯林社区中的重要地位。"
+    },
+    {
+      question: "According to the fun facts, what unusual ingredients were mixed with lime to make the original mosque structure sturdy?",
+      questionZH: "根据趣味知识，当年建造清真寺时，除了石灰，还加入了哪些特别的材料来增强建筑的稳固性？",
+      options: [
+        "Milk, butter and flour",
+        "Egg whites, honey and brown sugar",
+        "Coconut milk, salt and rice",
+        "Oil, vinegar and sand"
+      ],
+      optionsZH: [
+        "牛奶、牛油和面粉",
+        "蛋白、蜂蜜和红糖",
+        "椰浆、盐和米",
+        "食用油、醋和沙",
+      ],
+      answer: 1,
+      explanation: "The original mortar reportedly included egg whites, honey, brown sugar and lime.",
+      explanationZH: "据趣味知识介绍，当年的灰浆据称混合了蛋白、蜂蜜、红糖和石灰。"
+    }
+  ];
+
+  // Randomly select ONE question from the five
+  const selected = questions[
+    Math.floor(Math.random() * questions.length)
+  ];
+
+  const questionText = isZH
+    ? selected.questionZH
+    : selected.question;
+
+  const options = isZH
+    ? selected.optionsZH
+    : selected.options;
+
+  content.innerHTML = `
+    <div class="content-card">
+
+      <h2>${isZH ? "甲必丹吉宁清真寺历史知识挑战" : "MASJID KAPITAN KELING HISTORY CHALLENGE"}</h2>
+
+      <p>${questionText}</p>
+
+      <div id="masjid-kapitan-answer-options">
+        ${options.map((option, index) => `
+          <button
+            type="button"
+            class="answer-option"
+            style="background:#101d35 !important; color:#d4af37 !important; border:1px solid #d4af37; padding:14px; width:100%; border-radius:10px; text-align:left; margin-bottom:10px;"
+            data-answer="${index}">
+            ${String.fromCharCode(65 + index)}. ${option}
+          </button>
+        `).join("")}
+      </div>
+
+      <div id="masjid-kapitan-quiz-result"></div>
+
+    </div>
+  `;
+
+  document.querySelectorAll("#masjid-kapitan-answer-options button")
+    .forEach(function(button) {
+
+      button.addEventListener("click", function() {
+
+        const chosenAnswer = Number(button.getAttribute("data-answer"));
+        const isCorrect = chosenAnswer === selected.answer;
+
+        const correctOption = isZH
+          ? selected.optionsZH[selected.answer]
+          : selected.options[selected.answer];
+
+        const explanation = isZH
+          ? selected.explanationZH
+          : selected.explanation;
+
+        const result = document.getElementById("masjid-kapitan-quiz-result");
+
+        // Prevent answering again
+        document.getElementById("masjid-kapitan-answer-options").innerHTML = "";
+
+        result.innerHTML = `
+          <h2>${isCorrect
+            ? (isZH ? "回答正确！" : "CORRECT!")
+            : (isZH ? "答案不正确" : "NOT QUITE!")}</h2>
+
+          ${isCorrect
+            ? `<p>${isZH
+                ? "恭喜团队！你们成功完成了甲必丹吉宁清真寺历史挑战！"
+                : "Congratulations! Your team has completed the Masjid Kapitan Keling History Challenge!"}</p>`
+            : `<p>
+                ${isZH ? "正确答案是：" : "The correct answer is:"}
+                <strong>${correctOption}</strong>
+              </p>`}
+
+          <p>${explanation}</p>
+
+          <h3 style="text-align:center; margin-top:20px;">
+            ${isZH ? "挑战完成！" : "MISSION COMPLETED!"}
+          </h3>
+
+          <div style="width:100%; text-align:center; margin-top:25px;">
+            <button
+              type="button"
+              id="masjid-kapitan-return-home"
+              style="display:inline-block; background:#101d35 !important; color:#d4af37 !important; border:1px solid #d4af37 !important; padding:14px 28px; border-radius:10px; cursor:pointer; font-weight:bold; text-align:center;">
+              ${isZH ? "返回主页面" : "BACK TO MAIN PAGE"}
+            </button>
+          </div>
+        `;
+
+        document.getElementById("masjid-kapitan-return-home")
+          .addEventListener("click", function() {
+            showPage("home-page");
+          });
+
+      });
+
+    });
+
+}
+
+/* =========================================
+   SRI MAHAMARIAMMAN TEMPLE
+   NEW TIGER & GOAT SURVIVAL CHALLENGE
+   Independent version - 2 minutes
+========================================= */
+
+window.sriTgState = null;
+
+function sriTgIsMainDiagonal(index) {
+  const r = Math.floor(index / 5);
+  const c = index % 5;
+  return r === c || r + c === 4;
+}
+
+function sriTgAdjacent(a, b) {
+  const ar = Math.floor(a / 5);
+  const ac = a % 5;
+  const br = Math.floor(b / 5);
+  const bc = b % 5;
+
+  const dr = Math.abs(ar - br);
+  const dc = Math.abs(ac - bc);
+
+  if (dr > 1 || dc > 1 || (dr === 0 && dc === 0)) {
+    return false;
+  }
+
+  // Diagonal connections are allowed only
+  // when either point is on a main diagonal.
+  if (dr === 1 && dc === 1) {
+    return sriTgIsMainDiagonal(a) || sriTgIsMainDiagonal(b);
+  }
+
+  return true;
+}
+
+function sriTgOccupied(index) {
+  const s = window.sriTgState;
+
+  return s.tiger === index || s.goats.includes(index);
+}
+
+function sriTgNeighbours(index) {
+  const result = [];
+
+  for (let i = 0; i < 25; i++) {
+    if (sriTgAdjacent(index, i)) {
+      result.push(i);
+    }
+  }
+
+  return result;
+}
+
+function renderSriTigerGoatGame() {
+  const container = document.getElementById("sri-tg-game-container");
+  if (!container) return;
+
+  if (window.sriTgState) {
+    clearInterval(window.sriTgState.timer);
+    clearTimeout(window.sriTgState.aiTimer);
+  }
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  container.innerHTML = `
+    <div style="
+      margin-top:20px;
+      padding:16px;
+      background:#101c2b;
+      border:1px solid #c6a45c;
+      border-radius:12px;
+      color:#fff;
+      text-align:center;
+    ">
+      <h3 style="color:#e4c477;margin:0 0 8px;">
+        ${isZH ? "老虎与山羊：生存挑战" : "TIGER & GOAT: SURVIVAL CHALLENGE"}
+      </h3>
+
+      <div style="font-size:15px;margin-bottom:8px;">
+        ${isZH
+          ? "撑过2分钟，不让老虎吃掉任何一只山羊！"
+          : "Survive for 2 minutes without losing a single goat!"}
+      </div>
+
+      <div id="sriTgTimer" style="
+        font-size:32px;
+        font-weight:bold;
+        color:#e4c477;
+        margin:12px 0;
+      ">02:00</div>
+
+      <div id="sriTgStatus" style="
+        min-height:42px;
+        line-height:1.5;
+        margin-bottom:10px;
+        font-size:14px;
+      ">
+        ${isZH
+          ? "点击棋盘上的空位，放置5只山羊。"
+          : "Click empty points on the board to place all 5 goats."}
+      </div>
+
+      <svg id="sriTgBoard"
+        viewBox="0 0 400 400"
+        style="
+          width:100%;
+          max-width:420px;
+          display:block;
+          margin:0 auto;
+          background:#f4ead5;
+          border-radius:10px;
+          touch-action:manipulation;
+        ">
+      </svg>
+
+      <div style="
+        margin-top:12px;
+        font-size:13px;
+        color:#d8d8d8;
+      ">
+        ${isZH
+          ? "🐐 山羊：玩家控制　🐅 老虎：电脑控制"
+          : "🐐 Goats: Player controlled　🐅 Tiger: Computer controlled"}
+      </div>
+
+      <button type="button" id="sriTgRestart"
+        style="
+          display:none;
+          margin:16px auto 0;
+          padding:11px 24px;
+          border:0;
+          border-radius:6px;
+          background:#c6a45c;
+          color:#101c2b;
+          font-weight:bold;
+          cursor:pointer;
+        ">
+        ${isZH ? "重新开始" : "RESTART"}
+      </button>
+    </div>
+  `;
+
+  document.getElementById("sriTgRestart").addEventListener("click", function() {
+    sriTgReset();
+  });
+
+  sriTgReset();
+}
+
+function sriTgReset() {
+  const s = window.sriTgState;
+
+  if (s) {
+    clearInterval(s.timer);
+    clearTimeout(s.aiTimer);
+  }
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  window.sriTgState = {
+    tiger: 12,
+    goats: [],
+    selectedGoat: null,
+    phase: "placing",
+    timeLeft: 120,
+    timer: null,
+    aiTimer: null,
+    over: false
+  };
+
+  document.getElementById("sriTgRestart").style.display = "none";
+
+  document.getElementById("sriTgStatus").textContent =
+    isZH
+      ? "点击棋盘上的空位，放置5只山羊。"
+      : "Click empty points on the board to place all 5 goats.";
+
+  sriTgDrawBoard();
+  sriTgStartTimer();
+}
+
+function sriTgDrawBoard() {
+  const svg = document.getElementById("sriTgBoard");
+  if (!svg) return;
+
+  const s = window.sriTgState;
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  let html = "";
+
+  // Draw connections
+  for (let a = 0; a < 25; a++) {
+    for (let b of sriTgNeighbours(a)) {
+      if (b <= a) continue;
+
+      const x1 = 40 + (a % 5) * 80;
+      const y1 = 40 + Math.floor(a / 5) * 80;
+      const x2 = 40 + (b % 5) * 80;
+      const y2 = 40 + Math.floor(b / 5) * 80;
+
+      html += `
+        <line x1="${x1}" y1="${y1}"
+          x2="${x2}" y2="${y2}"
+          stroke="#776b58" stroke-width="3"/>
+      `;
+    }
+  }
+
+  // Draw points
+  for (let i = 0; i < 25; i++) {
+    const x = 40 + (i % 5) * 80;
+    const y = 40 + Math.floor(i / 5) * 80;
+
+    let fill = "#fffaf0";
+    let stroke = "#776b58";
+    let radius = 9;
+
+    if (s.tiger === i) {
+      fill = "#d69a35";
+      stroke = "#8a5314";
+      radius = 20;
+    } else if (s.goats.includes(i)) {
+      fill = "#ffffff";
+      stroke = "#345c80";
+      radius = 17;
+    } else if (s.selectedGoat === i) {
+      fill = "#f5d66e";
+      stroke = "#a46b00";
+      radius = 14;
+    }
+
+    html += `
+      <circle cx="${x}" cy="${y}" r="${radius}"
+        fill="${fill}" stroke="${stroke}" stroke-width="3"
+        style="cursor:pointer"
+        onclick="sriTgClickPoint(${i})"/>
+    `;
+
+    if (s.tiger === i) {
+      html += `
+        <text x="${x}" y="${y + 8}"
+          text-anchor="middle" font-size="25"
+          style="pointer-events:none">🐅</text>
+      `;
+    } else if (s.goats.includes(i)) {
+      html += `
+        <text x="${x}" y="${y + 7}"
+          text-anchor="middle" font-size="23"
+          style="pointer-events:none">🐐</text>
+      `;
+    }
+  }
+
+  svg.innerHTML = html;
+}
+
+function sriTgClickPoint(index) {
+  const s = window.sriTgState;
+  if (!s || s.over || s.phase === "computer") return;
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  // Goat placement phase
+  if (s.phase === "placing") {
+    if (sriTgOccupied(index)) return;
+
+    s.goats.push(index);
+
+    if (s.goats.length >= 5) {
+      s.phase = "moving";
+    }
+
+    sriTgDrawBoard();
+    sriTgTigerTurn();
+    return;
+  }
+
+  // Goat movement phase
+  if (s.phase === "moving") {
+    if (s.selectedGoat === null) {
+      if (s.goats.includes(index)) {
+        s.selectedGoat = index;
+        sriTgDrawBoard();
+
+        document.getElementById("sriTgStatus").textContent =
+          isZH
+            ? "现在点击相邻的空位移动山羊。"
+            : "Now click an adjacent empty point to move the goat.";
+
+      }
+      return;
+    }
+
+    if (s.goats.includes(index)) {
+      s.selectedGoat = index;
+      sriTgDrawBoard();
+      return;
+    }
+
+    if (
+      sriTgAdjacent(s.selectedGoat, index) &&
+      !sriTgOccupied(index)
+    ) {
+      const goatIndex = s.goats.indexOf(s.selectedGoat);
+      s.goats[goatIndex] = index;
+      s.selectedGoat = null;
+
+      sriTgDrawBoard();
+      sriTgTigerTurn();
+    } else {
+      s.selectedGoat = null;
+      sriTgDrawBoard();
+
+      document.getElementById("sriTgStatus").textContent =
+        isZH
+          ? "只能移动到相邻的空位，请再试一次。"
+          : "Move to an adjacent empty point. Try again.";
+    }
+  }
+}
+
+function sriTgGetTigerCaptures() {
+  const s = window.sriTgState;
+  const captures = [];
+
+  for (const goat of s.goats) {
+    const dr = Math.sign(Math.floor(goat / 5) - Math.floor(s.tiger / 5));
+    const dc = Math.sign((goat % 5) - (s.tiger % 5));
+
+    if (dr === 0 && dc === 0) continue;
+
+    const tigerR = Math.floor(s.tiger / 5);
+    const tigerC = s.tiger % 5;
+    const goatR = Math.floor(goat / 5);
+    const goatC = goat % 5;
+
+    if (
+      Math.abs(goatR - tigerR) > 1 ||
+      Math.abs(goatC - tigerC) > 1 ||
+      !sriTgAdjacent(s.tiger, goat)
+    ) {
+      continue;
+    }
+
+    const landingR = goatR + dr;
+    const landingC = goatC + dc;
+
+    if (
+      landingR < 0 || landingR > 4 ||
+      landingC < 0 || landingC > 4
+    ) {
+      continue;
+    }
+
+    const landing = landingR * 5 + landingC;
+
+    if (
+      !sriTgOccupied(landing) &&
+      sriTgAdjacent(goat, landing)
+    ) {
+      captures.push({
+        goat: goat,
+        landing: landing
+      });
+    }
+  }
+
+  return captures;
+}
+
+function sriTgGetTigerMoves() {
+  const s = window.sriTgState;
+
+  return sriTgNeighbours(s.tiger).filter(function(index) {
+    return !sriTgOccupied(index);
+  });
+}
+
+function sriTgTigerTurn() {
+  const s = window.sriTgState;
+  if (!s || s.over) return;
+
+  s.phase = "computer";
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  document.getElementById("sriTgStatus").textContent =
+    isZH ? "老虎正在行动……" : "The tiger is moving...";
+
+  s.aiTimer = setTimeout(function() {
+    if (s.over) return;
+
+    const captures = sriTgGetTigerCaptures();
+
+    // Any goat captured means immediate failure
+    if (captures.length > 0) {
+      const capture = captures[Math.floor(Math.random() * captures.length)];
+
+      s.tiger = capture.landing;
+
+      sriTgDrawBoard();
+      sriTgFinish(false);
+      return;
+    }
+
+    // Otherwise, tiger makes a normal move
+    const moves = sriTgGetTigerMoves();
+
+    if (moves.length > 0) {
+      s.tiger = moves[Math.floor(Math.random() * moves.length)];
+    }
+
+    s.phase = s.goats.length < 5 ? "placing" : "moving";
+
+    sriTgDrawBoard();
+
+    document.getElementById("sriTgStatus").textContent =
+      s.phase === "placing"
+        ? (isZH
+            ? "继续放置剩余的山羊。"
+            : "Continue placing the remaining goats.")
+        : (isZH
+            ? "移动山羊，继续躲避老虎！"
+            : "Move your goats and keep avoiding the tiger!");
+
+  }, 450);
+}
+
+function sriTgStartTimer() {
+  const s = window.sriTgState;
+
+  s.timer = setInterval(function() {
+    if (s.over) return;
+
+    s.timeLeft--;
+
+    const minutes = Math.floor(s.timeLeft / 60);
+    const seconds = s.timeLeft % 60;
+
+    const timer = document.getElementById("sriTgTimer");
+
+    if (timer) {
+      timer.textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+    }
+
+    if (s.timeLeft <= 0) {
+      s.timeLeft = 0;
+      sriTgFinish(true);
+    }
+  }, 1000);
+}
+
+function sriTgFinish(success) {
+  const s = window.sriTgState;
+  if (!s || s.over) return;
+
+  s.over = true;
+
+  clearInterval(s.timer);
+  clearTimeout(s.aiTimer);
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  const status = document.getElementById("sriTgStatus");
+
+  if (success) {
+    status.innerHTML = `
+      <div style="color:#8fe0a0;font-size:20px;font-weight:bold;">
+        ${isZH ? "挑战成功！" : "CHALLENGE COMPLETED!"}
+      </div>
+      <div>
+        ${isZH
+          ? "恭喜！你成功撑过了2分钟，没有让老虎吃掉任何山羊。"
+          : "Congratulations! You survived the full 2 minutes without losing a goat."}
+      </div>
+    `;
+  } else {
+    status.innerHTML = `
+      <div style="color:#ff8585;font-size:20px;font-weight:bold;">
+        ${isZH ? "挑战失败！" : "CHALLENGE FAILED!"}
+      </div>
+      <div>
+        ${isZH
+          ? "老虎吃掉了一只山羊。请重新开始，挑战完整的2分钟。"
+          : "The tiger captured a goat. Restart and survive the full 2 minutes."}
+      </div>
+    `;
+  }
+
+  document.getElementById("sriTgRestart").style.display = "block";
+    if (success) {
+    setTimeout(function() {
+      if (typeof window.showSriMariammanFunFactQuiz === "function") {
+        window.showSriMariammanFunFactQuiz();
+      }
+    }, 1200);
+  }
+
+}
