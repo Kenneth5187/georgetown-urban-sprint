@@ -684,10 +684,6 @@ function showHowToPlay() {
       ? `<p>寻找隐藏的 QR Code，阅读趣味知识，并完成挑战，前往下一个站点。</p>`
       : `<p>Find the hidden QR code, read the fun facts, and complete the challenge to proceed to the next station.</p>`;
   }
-   
-console.log("Challenge language:", isZH);
-console.log("Challenge landmark:", currentLandmarkId);
-console.log("Challenge button text:", isZH ? "开始挑战" : "START CHALLENGE");
 
 content.innerHTML = `
   <div class="content-card">
@@ -699,21 +695,17 @@ content.innerHTML = `
         type="button"
         id="btn-start-challenge"
         style="${["clan-jetties", "sri-mahamariamman-temple"].includes(currentLandmarkId) ? "display:none;" : ""}"
-      >
         ${isZH ? "开始挑战" : "START CHALLENGE"}
       </button>
 
-      <button
-        type="button"
-        id="btn-how-to-play-back"
-      >
+      <button type="button" id="btn-how-to-play-back">
         ${isZH ? "返回" : "BACK"}
       </button>
 
     </div>
   </div>
 `;
-   
+
   // RESTORE CLAN JETTIES UNLOCK STATE
   if (currentLandmarkId === "clan-jetties" && clanJettiesUnlocked) {
 
@@ -746,39 +738,37 @@ content.innerHTML = `
     renderSriTigerGoatGame();
   }
 
-const startChallengeButton = document.getElementById("btn-start-challenge");
+  document.getElementById("btn-start-challenge")
+    .addEventListener("click", function () {
 
-if (startChallengeButton) {
-  startChallengeButton.addEventListener("click", function () {
+      if (currentLandmarkId === "st-georges-church") {
+        startVSTMissionGame();
 
-    if (currentLandmarkId === "st-georges-church") {
-      startVSTMissionGame();
+      } else if (currentLandmarkId === "acheen-street-mosque") {
+        startAcheenQuiz();
 
-    } else if (currentLandmarkId === "acheen-street-mosque") {
-      startAcheenQuiz();
+      } else if (currentLandmarkId === "penang-town-hall") {
+        startPenangTownHallQuiz();
 
-    } else if (currentLandmarkId === "penang-town-hall") {
-      startPenangTownHallQuiz();
+      } else if (currentLandmarkId === "clan-jetties") {
+        showClanJettiesQuiz();
 
-    } else if (currentLandmarkId === "clan-jetties") {
-      showClanJettiesQuiz();
+      } else if (currentLandmarkId === "fort-cornwallis") {
+        startFortCornwallisQuiz();
 
-    } else if (currentLandmarkId === "fort-cornwallis") {
-      startFortCornwallisQuiz();
+      } else if (currentLandmarkId === "masjid-kapitan-keling") {
+        startMasjidKapitanKelingQuiz();
 
-    } else if (currentLandmarkId === "masjid-kapitan-keling") {
-      startMasjidKapitanKelingQuiz();
-    }
+      } else {
+        console.log("Challenge not yet configured:", currentLandmarkId);
+      }
 
-  });
-}
+    });
 
-const backButton = document.getElementById("btn-how-to-play-back");
-
-if (backButton) {
-  backButton.addEventListener("click", function () {
-    showPage("landmark-detail-page");
-  });
+  document.getElementById("btn-how-to-play-back")
+    .addEventListener("click", function () {
+      showPage("landmark-detail-page");
+    });
 }
 
 /* =====================================
