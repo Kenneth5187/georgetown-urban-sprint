@@ -2787,8 +2787,8 @@ function renderSriTigerGoatGame() {
         font-size:14px;
       ">
         ${isZH
-          ? "点击棋盘上的空位，放置5只山羊。"
-          : "Click empty points on the board to place all 5 goats."}
+          ? "5只山羊已经就位！请选择山羊移动。"
+          : "All 5 goats are in position! Select a goat to move."}
       </div>
 
       <svg id="sriTgBoard"
@@ -2869,9 +2869,9 @@ function sriTgReset() {
 
   window.sriTgState = {
     tiger: 12,
-    goats: [],
+    goats: [0, 4, 11, 20, 24],
     selectedGoat: null,
-    phase: "placing",
+    phase: "moving",
     timeLeft: 120,
     timer: null,
     aiTimer: null,
@@ -2883,8 +2883,8 @@ function sriTgReset() {
 
   document.getElementById("sriTgStatus").textContent =
     isZH
-      ? "点击棋盘上的空位，放置5只山羊。"
-      : "Click empty points on the board to place all 5 goats.";
+      ? "5只山羊已经就位！先救出危险中的山羊，再躲避老虎！"
+      : "All 5 goats are in position! Rescue the endangered goat and survive the tiger!";
 
   const timer = document.getElementById("sriTgTimer");
   if (timer) timer.textContent = "02:00";
@@ -3115,7 +3115,7 @@ function sriTgTigerTurn() {
       s.tiger = moves[Math.floor(Math.random() * moves.length)];
     }
 
-    s.phase = s.goats.length < 5 ? "placing" : "moving";
+    s.phase = "moving";
 
     sriTgDrawBoard();
 
