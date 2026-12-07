@@ -1234,19 +1234,6 @@ function sriTgStartTimer() {
   }, 1000);
 }
 
-function sriTgFinish(success) {
-  const s = window.sriTgState;
-  if (!s || s.over) return;
-
-  s.over = true;
-
-  clearInterval(s.timer);
-  clearTimeout(s.aiTimer);
-
-  const isZH = document.body.getAttribute("data-language") === "zh";
-
-  const status = document.getElementById("sriTgStatus");
-
 window.showSriMariammanFunFactQuiz = function() {
   const container = document.getElementById("sri-tg-game-container");
   if (!container) return;
@@ -1409,7 +1396,6 @@ window.showSriMariammanFunFactQuiz = function() {
     });
   });
 };
-}
 
 /* =====================================
    ACHEEN STREET MOSQUE - HISTORY QUIZ
