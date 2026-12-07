@@ -2855,7 +2855,7 @@ function renderSriTigerGoatGame() {
           font-weight:bold;
           cursor:pointer;
         ">
-        ${isZH ? "开始历史挑战" : "START HISTORY CHALLENGE"}
+        ${isZH ? "开始挑战" : "START CHALLENGE"}
       </button>
     </div>
   `;
@@ -2864,12 +2864,10 @@ function renderSriTigerGoatGame() {
     sriTgReset();
   });
 
-  document.getElementById("sriTgStartChallenge").addEventListener("click", function() {
-    if (typeof window.showSriMariammanFunFactQuiz === "function") {
-      window.showSriMariammanFunFactQuiz();
-    }
-  });
-
+document.getElementById("sriTgStartChallenge").addEventListener("click", function() {
+  window.showSriMariammanFunFactQuiz();
+});
+   
   sriTgReset();
 }
 
