@@ -159,7 +159,6 @@ document.querySelectorAll("[data-page]").forEach(function(button) {
 // 6. INITIAL SETTINGS
 setLanguage("en");
 showPage("home-page");
-renderChallenges();
 
 /* =====================================
    TRAVELOOP
@@ -3250,3 +3249,6 @@ function renderChallenges() {
     `;
   }).join("");
 }
+
+// INITIAL RENDER
+renderChallenges();
