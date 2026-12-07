@@ -2844,6 +2844,8 @@ function renderSriTigerGoatGame() {
           font-weight:bold;
           cursor:pointer;
         ">
+        ${isZH ? "开始历史挑战" : "START HISTORY CHALLENGE"}
+      </button>
         ${isZH ? "重新开始" : "RESTART"}
       </button>
     </div>
@@ -2852,6 +2854,10 @@ function renderSriTigerGoatGame() {
   document.getElementById("sriTgRestart").addEventListener("click", function() {
     sriTgReset();
   });
+  document.getElementById("sriTgStartChallenge").addEventListener("click", function() {
+    window.showSriMariammanFunFactQuiz();
+  });
+
 
   sriTgReset();
 }
@@ -2878,7 +2884,7 @@ function sriTgReset() {
   };
 
   document.getElementById("sriTgRestart").style.display = "none";
-
+  document.getElementById("sriTgStartChallenge").style.display = "none";
   document.getElementById("sriTgStatus").textContent =
     isZH
       ? "点击棋盘上的空位，放置5只山羊。"
@@ -3198,13 +3204,10 @@ function sriTgFinish(success) {
     `;
   }
 
+  if (success) {
+  document.getElementById("sriTgRestart").style.display = "none";
+  document.getElementById("sriTgStartChallenge").style.display = "block";
+} else {
   document.getElementById("sriTgRestart").style.display = "block";
-    if (success) {
-    setTimeout(function() {
-      if (typeof window.showSriMariammanFunFactQuiz === "function") {
-        window.showSriMariammanFunFactQuiz();
-      }
-    }, 1200);
-  }
-
+  document.getElementById("sriTgStartChallenge").style.display = "none";
 }
