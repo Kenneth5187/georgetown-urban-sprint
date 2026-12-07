@@ -3250,5 +3250,14 @@ function renderChallenges() {
   }).join("");
 }
 
+  // CLICK CHALLENGE
+  list.querySelectorAll(".challenge-card").forEach(function(button) {
+    button.addEventListener("click", function() {
+      const challengeId = button.getAttribute("data-challenge");
+      openChallenge(challengeId);
+    });
+  });
+}
+
 // INITIAL RENDER
 renderChallenges();
