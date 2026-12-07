@@ -1,0 +1,1332 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+/* =====================================
+   1. GLOBAL SETTINGS
+===================================== */
+
+:root {
+  --navy: #071426;
+  --navy-light: #10233c;
+  --gold: #d7b46a;
+  --gold-light: #f1d99e;
+  --white: #f7f5ef;
+  --muted: #aab4c2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+    circle at top,
+    #18314e 0%,
+    #071426 55%,
+    #040b14 100%
+  );
+  color: var(--white);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 760px;
+  min-height: 100vh;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+#app-content {
+  flex: 1;
+  padding: 32px 20px 40px;
+}
+
+.topbar {
+  padding: 24px 20px 18px;
+  text-align: center;
+  border-bottom: 1px solid rgba(215,180,106,.25);
+}
+
+.brand {
+  color: var(--gold);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 5px;
+}
+
+.event-name {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+footer {
+  padding: 20px;
+  text-align: center;
+  color: #8290a2;
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-top: 1px solid rgba(215,180,106,.18);
+}
+
+/* =====================================
+   2. PAGE TRANSITIONS
+===================================== */
+
+.page {
+  animation: fadeIn .25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   3. GENERAL TYPOGRAPHY
+===================================== */
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0 0 14px;
+  text-align: center;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(32px, 7vw, 48px);
+  line-height: 1.05;
+  letter-spacing: 1px;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 27px;
+  color: var(--gold-light);
+}
+
+.subtitle {
+  max-width: 500px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =====================================
+   4. HOME PAGE
+===================================== */
+
+.hero {
+  padding: 45px 10px 35px;
+  text-align: center;
+}
+
+.hero-line {
+  width: 65px;
+  height: 2px;
+  margin: 22px auto;
+  background: var(--gold);
+}
+
+.welcome-label {
+  display: block;
+  width: 100%;
+  margin: 0 auto 12px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.welcome-description {
+  max-width: 450px;
+  margin: 18px auto 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* Main Menu */
+
+.main-menu,
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 25px;
+}
+
+.menu-card {
+  width: 100%;
+  min-height: 175px;
+  padding: 25px 12px;
+  border: 1px solid rgba(215,180,106,.55);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #142b46, #0a192c);
+  color: var(--white);
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.menu-card:hover,
+.menu-card:active {
+  background: #203b5a;
+  transform: translateY(-3px);
+}
+
+.menu-icon {
+  display: block;
+  margin-bottom: 17px;
+  font-size: 35px;
+  line-height: 1;
+}
+
+.menu-title,
+.menu-card strong {
+  display: block;
+  color: var(--gold-light);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.menu-description,
+.menu-card small {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =====================================
+   5. LANGUAGE SWITCH
+===================================== */
+
+.language-switch {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  background: transparent;
+  color: var(--gold);
+}
+
+.language-switch button {
+  padding: 5px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--gold-light);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.language-switch button:hover {
+  color: var(--gold);
+  background: rgba(215,180,106,.1);
+}
+
+.language-switch span {
+  color: var(--gold);
+}
+
+/* =====================================
+   6. LANDMARKS PAGE
+===================================== */
+
+#landmarks-page .page-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.landmark-eyebrow {
+  margin-bottom: 5px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+#landmarks-page .page-heading h2 {
+  color: var(--gold-light);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  text-align: center;
+}
+
+#landmarks-page .page-heading > p:not(.landmark-eyebrow) {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.landmark-list {
+  display: grid;
+  gap: 12px;
+}
+
+.landmark-card,
+.landmark-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 65px;
+  padding: 15px 18px;
+  background: linear-gradient(145deg, #10233c, #0a192c);
+  color: var(--white);
+  border: 1px solid rgba(215,180,106,.35);
+  border-radius: 9px;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.landmark-card:hover,
+.landmark-item:hover {
+  background: #1a3452;
+  border-color: var(--gold);
+}
+
+.landmark-number {
+  min-width: 35px;
+  color: var(--gold);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.landmark-name {
+  flex: 1;
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.arrow {
+  color: var(--gold);
+  font-size: 20px;
+}
+
+/* =====================================
+   7. LANDMARK DETAIL PAGE
+===================================== */
+
+#landmark-detail-page .page-heading {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+#landmark-detail-page .page-heading h2 {
+  color: var(--gold);
+  font-size: 16px;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+#landmark-detail-page #landmark-name {
+  margin: 12px 0 30px;
+  color: var(--white);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(32px, 7vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+#landmark-detail-page .landmark-detail {
+  margin-top: 0;
+  padding: 28px 23px 30px;
+  background: linear-gradient(145deg, #142b46, #0a192c);
+  border: 1px solid rgba(215,180,106,.35);
+  border-radius: 13px;
+  text-align: left;
+}
+
+#landmark-detail-page .landmark-detail p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  text-align: left;
+}
+
+/* Landmark Action Buttons */
+
+#landmark-detail-page .landmark-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+#landmark-detail-page .landmark-actions button {
+  width: 100%;
+  min-height: 65px;
+  padding: 16px;
+  border-radius: 9px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-align: center;
+  cursor: pointer;
+}
+
+#landmark-detail-page #btn-game-rules {
+  background: linear-gradient(120deg, #d7b46a, #b88e42);
+  color: #101b2a;
+  border: 1px solid var(--gold);
+}
+
+#landmark-detail-page #btn-how-to-play {
+  background: #10233c;
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+}
+
+/* =====================================
+   8. BUTTONS
+===================================== */
+
+.action-button {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 18px 14px;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  background: linear-gradient(120deg, #d7b46a, #b88e42);
+  color: #101b2a;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.action-button:hover {
+  filter: brightness(1.12);
+}
+
+.action-button.secondary {
+  background: transparent;
+  color: var(--gold-light);
+}
+
+.back-button {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  background: transparent;
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+#landmark-detail-page .back-button {
+  min-height: 65px;
+  margin-top: 16px;
+  background: #071426;
+  color: var(--gold-light);
+  border: 1px solid var(--gold);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.back-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.back-row .action-button {
+  margin-top: 0;
+  padding: 14px 8px;
+  font-size: 10px;
+}
+
+/* =====================================
+   9. CONTENT CARDS
+===================================== */
+
+.detail-panel,
+.content-card {
+  margin-top: 22px;
+  padding: 23px 18px;
+  border: 1px solid rgba(215,180,106,.3);
+  border-radius: 10px;
+  background: rgba(16,35,60,.8);
+}
+
+.detail-panel {
+  margin-top: 25px;
+  padding: 25px 18px;
+  border-radius: 12px;
+}
+
+.detail-panel p,
+.content-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.placeholder {
+  margin-top: 18px;
+  padding: 22px 15px;
+  border: 1px dashed rgba(215,180,106,.45);
+  border-radius: 8px;
+  color: #9daabd;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* =====================================
+   10. GAME RULES - BILINGUAL
+===================================== */
+
+body[data-language="en"] .lang-zh {
+  display: none !important;
+}
+
+body[data-language="zh"] .lang-en {
+  display: none !important;
+}
+
+/* Station Rules Card */
+
+.station-rules {
+  max-width: 850px;
+  margin: 25px auto;
+  padding: 28px 32px;
+  background: linear-gradient(145deg, #10243d, #0b192c);
+  border: 1px solid #b99a5b;
+  border-radius: 14px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.3);
+}
+
+.station-rules > h2 {
+  margin-bottom: 24px;
+  color: #d8bd82;
+  text-align: center;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 26px;
+  letter-spacing: 1px;
+}
+
+.station-rules h3 {
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  color: #d8bd82;
+  font-size: 17px;
+  border-bottom: 1px solid rgba(216,189,130,.3);
+}
+
+.station-rules ol {
+  margin-bottom: 22px;
+  padding-left: 25px;
+  color: #f1f1f1;
+  line-height: 1.9;
+}
+
+.station-rules li {
+  margin-bottom: 8px;
+  padding-left: 5px;
+}
+
+.station-rules p {
+  margin-top: 20px;
+  padding: 12px 15px;
+  color: #d8bd82;
+  background: rgba(216,189,130,.08);
+  border-left: 3px solid #d8bd82;
+  border-radius: 4px;
+  line-height: 1.7;
+}
+
+/* =====================================
+   11. VST SPONSOR BANNER
+===================================== */
+
+.vst-sponsor-banner {
+  position: relative;
+  overflow: hidden;
+  max-width: 520px;
+  margin: 20px auto 28px;
+  padding: 16px 20px;
+  background: linear-gradient(110deg, #10243d, #1a3452, #10243d);
+  border: 1px solid rgba(216,189,130,.65);
+  border-radius: 10px;
+  text-align: center;
+  animation: vstFadeIn 1.2s ease both;
+}
+
+.vst-sponsor-label {
+  margin-bottom: 5px;
+  color: #d8bd82;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.vst-sponsor-name {
+  color: #f3dfad;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.vst-sponsor-level {
+  margin-top: 3px;
+  color: #d8bd82;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.vst-sponsor-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255,230,170,.18),
+    transparent
+  );
+  transform: skewX(-20deg);
+  animation: vstLightSweep 2s ease .8s 1;
+  pointer-events: none;
+}
+
+@keyframes vstFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vstLightSweep {
+  from { left: -100%; }
+  to { left: 150%; }
+}
+
+/* =====================================
+   12. VST CINEMATIC SPONSOR INTRO
+===================================== */
+
+.vst-sponsor-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #050912;
+  animation: vstIntroFadeOut 3.3s ease-in-out forwards;
+}
+
+/* Moving spotlight: LEFT TO RIGHT */
+
+.vst-sponsor-intro::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -80%;
+  z-index: 0;
+  width: 65%;
+  height: 160%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,220,160,.03) 15%,
+    rgba(255,220,160,.18) 45%,
+    rgba(255,240,200,.35) 50%,
+    rgba(255,220,160,.18) 55%,
+    rgba(255,220,160,.03) 85%,
+    transparent 100%
+  );
+  filter: blur(18px);
+  transform: skewX(-15deg);
+  animation: vstSpotlightSweep 3.3s ease-in-out forwards;
+  pointer-events: none;
+}
+
+/* Golden stage glow */
+
+.vst-sponsor-intro::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 420px;
+  height: 420px;
+  max-width: 90vw;
+  max-height: 90vw;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255,210,130,.20),
+    rgba(255,190,100,.08) 38%,
+    transparent 72%
+  );
+  transform: translate(-50%, -50%);
+  animation: vstStageGlow 3.3s ease-in-out forwards;
+  pointer-events: none;
+}
+
+/* Sponsor Text */
+
+.vst-sponsor-intro p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #e8c77e;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-align: center;
+  animation: vstTextReveal 3.3s ease-in-out forwards;
+}
+
+/* VST Logo */
+
+.vst-sponsor-intro img {
+  position: relative;
+  z-index: 1;
+  width: 220px;
+  max-width: 70vw;
+  height: auto;
+  border: 2px solid rgba(215,180,106,.65);
+  border-radius: 12px;
+  box-shadow:
+    0 0 15px rgba(232,199,126,.18),
+    0 0 35px rgba(215,180,106,.22),
+    0 12px 35px rgba(0,0,0,.35);
+  animation: vstLogoReveal 3.3s ease-in-out forwards;
+}
+
+/* Spotlight Movement */
+
+@keyframes vstSpotlightSweep {
+  0% {
+    left: -80%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  50% {
+    left: 20%;
+    opacity: 1;
+  }
+  85% {
+    left: 100%;
+    opacity: .8;
+  }
+  100% {
+    left: 120%;
+    opacity: 0;
+  }
+}
+
+/* Stage Glow */
+
+@keyframes vstStageGlow {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.6);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+}
+
+/* Logo Reveal */
+
+@keyframes vstLogoReveal {
+  0% {
+    opacity: 0;
+    transform: scale(.65);
+    filter: blur(8px);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(5px);
+  }
+}
+
+/* Text Reveal */
+
+@keyframes vstTextReveal {
+  0%, 15% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  30%, 65% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+/* Intro Fade Out */
+
+@keyframes vstIntroFadeOut {
+  0%, 65% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* =====================================
+   13. MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+  .station-rules {
+    padding: 20px 18px;
+    margin: 18px 10px;
+  }
+
+  .station-rules > h2 {
+    font-size: 22px;
+  }
+
+  #app-content {
+    padding: 25px 15px 35px;
+  }
+
+  .vst-sponsor-intro {
+    gap: 20px;
+  }
+
+  .vst-sponsor-intro p {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .vst-sponsor-intro img {
+    width: 200px;
+  }
+}
+
+/* HOW TO PLAY - BUTTON STYLE */
+
+#how-to-play-content .how-to-play-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+#how-to-play-content .how-to-play-buttons button {
+  background: #0b1f3a !important;
+  color: #d4af37 !important;
+  border: 2px solid #d4af37 !important;
+  padding: 14px 30px;
+  min-width: 160px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+#how-to-play-content .how-to-play-buttons button:hover {
+  background: #d4af37 !important;
+  color: #0b1f3a !important;
+}
+
+/* =====================================
+   VST STEP 1 - LUXURY MYSTERY STYLE
+===================================== */
+
+#vst-step-one {
+  text-align: center;
+  padding: 25px 18px;
+  background: linear-gradient(145deg, #10243d, #09182b);
+  border: 1px solid rgba(215,180,106,.4);
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+#vst-step-one h3 {
+  color: var(--gold-light) !important;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 27px;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+#vst-step-one > p {
+  max-width: 420px;
+  margin: 0 auto;
+  color: var(--muted) !important;
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* Mystery Number Box */
+
+#vst-number-display {
+  width: 135px;
+  height: 135px;
+  margin: 30px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:
+    linear-gradient(145deg, #193653, #071426);
+  border: 3px solid var(--gold);
+  border-radius: 16px;
+  color: var(--gold-light);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 68px;
+  font-weight: 700;
+  box-shadow:
+    inset 0 0 20px rgba(215,180,106,.12),
+    0 0 20px rgba(215,180,106,.15),
+    0 10px 25px rgba(0,0,0,.35);
+}
+
+/* Roll Button */
+
+#vst-roll-button {
+  display: block;
+  min-width: 210px;
+  margin: 25px auto 5px;
+  padding: 16px 35px;
+  background: linear-gradient(120deg, #d7b46a, #b88e42) !important;
+  color: #071426 !important;
+  border: 1px solid var(--gold-light) !important;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .25s ease;
+  box-shadow: 0 5px 15px rgba(0,0,0,.25);
+}
+
+#vst-roll-button:hover:not(:disabled) {
+  filter: brightness(1.15);
+  transform: translateY(-3px);
+}
+
+#vst-roll-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+/* =====================================
+   VST STEP 2 - LUXURY MYSTERY BOX
+===================================== */
+
+#vst-step-two {
+  text-align: center;
+}
+
+#vst-step-two h3 {
+  color: var(--gold-light) !important;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 26px;
+  letter-spacing: 1.5px;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+#vst-box-instruction {
+  max-width: 440px;
+  margin: 0 auto 25px;
+  padding: 16px 18px;
+  background: linear-gradient(145deg, #142b46, #0a192c);
+  border: 1px solid rgba(215,180,106,.55);
+  border-radius: 10px;
+  color: var(--white) !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* Mystery Box Grid */
+
+.vst-box-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 13px;
+  max-width: 540px;
+  margin: 25px auto;
+}
+
+/* Individual Mystery Box */
+
+.vst-mystery-box {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg, #193653, #09182b);
+  color: var(--gold-light);
+  border: 2px solid #b99a5b;
+  border-radius: 10px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 38px;
+  font-weight: 700;
+  box-shadow:
+    inset 0 2px 8px rgba(255,255,255,.06),
+    0 5px 12px rgba(0,0,0,.3);
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.vst-mystery-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  background: rgba(215,180,106,.22);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.vst-mystery-box:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-light);
+  box-shadow: 0 8px 20px rgba(215,180,106,.2);
+}
+
+/* Selected Box */
+
+.vst-mystery-box.selected {
+  background: linear-gradient(145deg, #d7b46a, #9d7735);
+  color: #071426;
+  border: 3px solid #f1d99e;
+  box-shadow:
+    0 0 12px rgba(215,180,106,.55),
+    0 0 25px rgba(215,180,106,.2);
+  transform: translateY(-4px);
+}
+
+.vst-mystery-box.selected::before {
+  background: rgba(7,20,38,.18);
+}
+
+/* Selection Counter */
+
+.vst-selection-count {
+  display: inline-block;
+  min-width: 190px;
+  margin: 15px auto 22px;
+  padding: 13px 24px;
+  background: linear-gradient(145deg, #142b46, #0a192c);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  color: var(--gold-light) !important;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 22px !important;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-align: center;
+}
+
+/* Confirm Button */
+
+#vst-confirm-button {
+  display: block;
+  min-width: 200px;
+  margin: 10px auto;
+  padding: 15px 30px;
+  background: linear-gradient(120deg, #d7b46a, #b88e42);
+  color: #071426;
+  border: 1px solid var(--gold-light);
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+#vst-confirm-button:hover:not(:disabled) {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+#vst-confirm-button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 480px) {
+  .vst-box-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .vst-mystery-box {
+    font-size: 28px;
+    border-radius: 7px;
+  }
+
+  #vst-step-two h3 {
+    font-size: 22px;
+  }
+}
+
+/* =====================================
+   VST FINAL CHALLENGE - FORCE NAVY & GOLD
+===================================== */
+
+#challenge-detail-page .vst-game {
+  background: #071426 !important;
+  color: #f7f5ef !important;
+}
+
+#challenge-detail-page #vst-final-challenge.vst-game-step {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  margin: 30px auto !important;
+  padding: 30px 20px !important;
+  box-sizing: border-box;
+  text-align: center !important;
+  background: linear-gradient(145deg, #10243d, #071426) !important;
+  color: #f7f5ef !important;
+  border: 1px solid #d7b46a !important;
+  border-radius: 16px;
+}
+
+#vst-final-challenge h3 {
+  color: #f1d99e !important;
+  text-align: center !important;
+}
+
+#vst-final-challenge p {
+  color: #f7f5ef !important;
+  text-align: center !important;
+}
+
+#vst-quiz-question-area,
+#vst-quiz-feedback {
+  width: 100%;
+  max-width: 560px;
+  margin: 22px auto !important;
+}
+
+#vst-final-challenge .vst-quiz-card {
+  padding: 25px !important;
+  background: linear-gradient(145deg, #10243d, #071426) !important;
+  color: #f7f5ef !important;
+  border: 1px solid #d7b46a !important;
+  border-radius: 14px;
+  text-align: center !important;
+}
+
+#vst-final-challenge .vst-quiz-progress {
+  color: #d7b46a !important;
+}
+
+#vst-final-challenge .vst-quiz-options {
+  display: flex !important;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#vst-final-challenge .vst-quiz-option {
+  width: 100%;
+  padding: 15px 18px;
+  background: #10243d !important;
+  color: #f1d99e !important;
+  border: 1px solid #d7b46a !important;
+  border-radius: 8px;
+  text-align: left !important;
+}
+
+#vst-final-challenge .vst-quiz-option.correct {
+  background: #173d32 !important;
+  color: #baf3d5 !important;
+  border: 2px solid #65c99b !important;
+}
+
+#vst-final-challenge .vst-quiz-option.incorrect {
+  background: #48252a !important;
+  color: #ffd0d0 !important;
+  border: 2px solid #d77c7c !important;
+}
+
+#vst-final-challenge .vst-quiz-correct {
+  background: #173d32 !important;
+  color: #baf3d5 !important;
+  border: 1px solid #65c99b !important;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+#vst-final-challenge .vst-quiz-incorrect {
+  background: #48252a !important;
+  color: #ffd0d0 !important;
+  border: 1px solid #d77c7c !important;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+#vst-final-challenge #vst-return-main-button {
+  display: block !important;
+  margin: 25px auto !important;
+  padding: 15px 30px;
+  min-width: 220px;
+  background: linear-gradient(120deg, #f1d99e, #c49a4b) !important;
+  color: #071426 !important;
+  border: 1px solid #f1d99e !important;
+  border-radius: 8px;
+  font-weight: 800;
+  text-align: center !important;
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  #vst-final-challenge {
+    padding: 20px 12px !important;
+  }
+
+  #vst-final-challenge .vst-quiz-card {
+    padding: 18px 14px !important;
+  }
+}
+
+#vst-final-challenge[hidden],
+#vst-step-three[hidden],
+#vst-step-one[hidden],
+#vst-step-two[hidden] {
+  display: none !important;
+}
+
+#challenge-detail-page #vst-step-three #vst-final-challenge-button {
+  background: linear-gradient(135deg, #f5dda0, #c49a4b) !important;
+  background-color: #c49a4b !important;
+  background-image: linear-gradient(135deg, #f5dda0, #c49a4b) !important;
+  color: #071426 !important;
+  border: 2px solid #e4c477 !important;
+  border-radius: 10px !important;
+  font-weight: 800 !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+/* VST STEP 3 - GOLD HEADINGS */
+
+#challenge-detail-page #vst-step-three h3 {
+  color: #f1d99e !important;
+}
+
+/* FORCE ALL STEP 3 HEADINGS TO GOLD */
+
+#challenge-detail-page #vst-step-three h1,
+#challenge-detail-page #vst-step-three h2,
+#challenge-detail-page #vst-step-three h3,
+#challenge-detail-page #vst-step-three h4,
+#challenge-detail-page #vst-step-three h5,
+#challenge-detail-page #vst-step-three strong,
+#challenge-detail-page #vst-step-three b {
+  color: #f1d99e !important;
+}
