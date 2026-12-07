@@ -684,8 +684,13 @@ function showHowToPlay() {
       ? `<p>寻找隐藏的 QR Code，阅读趣味知识，并完成挑战，前往下一个站点。</p>`
       : `<p>Find the hidden QR code, read the fun facts, and complete the challenge to proceed to the next station.</p>`;
   }
+   
+console.log("Challenge language:", isZH);
+console.log("Challenge landmark:", currentLandmarkId);
+console.log("Challenge button text:", isZH ? "开始挑战" : "START CHALLENGE");
 
 content.innerHTML = `
+
   <div class="content-card">
     ${instructions}
 
