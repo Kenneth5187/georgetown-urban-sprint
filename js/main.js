@@ -548,10 +548,6 @@ function showHowToPlay() {
 
 // SRI MAHAMARIAMMAN TEMPLE
 } else if (currentLandmarkId === "sri-mahamariamman-temple") {
-  instructions = `
-    <p>
-      // SRI MAHAMARIAMMAN TEMPLE
-} else if (currentLandmarkId === "sri-mahamariamman-temple") {
   const isZH = document.body.dataset.language === "zh";
 
   instructions = `
@@ -563,11 +559,7 @@ function showHowToPlay() {
 
     <div id="sri-tg-game-container"></div>
   `;
-    </p>
-
-    <div id="sri-tg-game-container"></div>
-  `;
-
+     
 // CLAN JETTIES
 } else if (currentLandmarkId === "clan-jetties") {
   instructions = `
