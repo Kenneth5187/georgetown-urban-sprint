@@ -700,6 +700,7 @@ content.innerHTML = `
       </button>
 
     </div>
+    
   </div>
 `;
 
