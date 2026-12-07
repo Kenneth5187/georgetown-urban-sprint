@@ -48,14 +48,6 @@ const translations = {
       "Clan Jetties",
       "Masjid Kapitan Keling"
     ],
-    challengeNames: [
-      "Trishaw Rope",
-      "Hidden Message Lebuh F",
-      "Amah's Never-Ending Day",
-      "My Guess, Your Choice",
-      "VST",
-      "Language Genius"
-    ]
   },
 
   zh: {
@@ -84,14 +76,6 @@ const translations = {
       "姓氏桥",
       "甲必丹吉宁清真寺"
     ],
-    challengeNames: [
-      "三轮车与跳绳挑战",
-      "Lebuh F 隐藏讯息",
-      "阿嬷忙碌的一天",
-      "我猜，你选择",
-      "VST 挑战",
-      "语言天才"
-    ]
   }
 };
 
@@ -3226,3 +3210,28 @@ function sriTgFinish(success) {
     document.getElementById("sriTgStartChallenge").style.display = "none";
   }
 }
+
+// NORMAL CHALLENGES
+const normalChallenges = [
+  {
+    id: "trishaw-rope",
+    en: "Trishaw & Rope",
+    zh: "三轮车与跳绳",
+
+    instructions: {
+      en: [
+        "Take a team photo with the trishaw mural.",
+        "Move to the designated area and complete a combined total of 300 skipping rope jumps."
+      ],
+      zh: [
+        "以三轮车壁画为背景，拍摄一张团队照片。",
+        "前往指定区域，全队共同完成总计300次跳绳。"
+      ]
+    },
+
+    important: {
+      en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
+      zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
+    }
+  }
+];
