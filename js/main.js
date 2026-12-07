@@ -84,6 +84,7 @@ const translations = {
 function setLanguage(lang) {
   document.body.dataset.language = lang;
   const t = translations[lang];
+  console.log("LANGUAGE CHECK:", lang, t, t.landmarkNames);
 
   if (!t) return;
 
