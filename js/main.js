@@ -771,6 +771,10 @@ content.innerHTML = `
     });
 }
 
+/* =====================================
+   SRI MAHAMARIAMMAN TEMPLE - TIGER & GOAT GAME
+===================================== */
+
 /* =========================================
    SRI MAHAMARIAMMAN TEMPLE
    NEW TIGER & GOAT SURVIVAL CHALLENGE
@@ -950,7 +954,6 @@ function sriTgReset() {
       : "Click empty points on the board to place all 5 goats.";
 
   sriTgDrawBoard();
-  sriTgStartTimer();
 }
 
 function sriTgDrawBoard() {
@@ -1039,6 +1042,11 @@ function sriTgClickPoint(index) {
     if (sriTgOccupied(index)) return;
 
     s.goats.push(index);
+
+    // Start the 2-minute countdown only when the first goat is placed.
+    if (s.goats.length === 1) {
+      sriTgStartTimer();
+    }
 
     if (s.goats.length >= 5) {
       s.phase = "moving";
@@ -1239,39 +1247,168 @@ function sriTgFinish(success) {
 
   const status = document.getElementById("sriTgStatus");
 
-  if (success) {
-    status.innerHTML = `
-      <div style="color:#8fe0a0;font-size:20px;font-weight:bold;">
-        ${isZH ? "挑战成功！" : "CHALLENGE COMPLETED!"}
-      </div>
-      <div>
-        ${isZH
-          ? "恭喜！你成功撑过了2分钟，没有让老虎吃掉任何山羊。"
-          : "Congratulations! You survived the full 2 minutes without losing a goat."}
-      </div>
-    `;
-  } else {
-    status.innerHTML = `
-      <div style="color:#ff8585;font-size:20px;font-weight:bold;">
-        ${isZH ? "挑战失败！" : "CHALLENGE FAILED!"}
-      </div>
-      <div>
-        ${isZH
-          ? "老虎吃掉了一只山羊。请重新开始，挑战完整的2分钟。"
-          : "The tiger captured a goat. Restart and survive the full 2 minutes."}
-      </div>
-    `;
-  }
+window.showSriMariammanFunFactQuiz = function() {
+  const container = document.getElementById("sri-tg-game-container");
+  if (!container) return;
 
-  document.getElementById("sriTgRestart").style.display = "block";
-    if (success) {
-    setTimeout(function() {
-      if (typeof window.showSriMariammanFunFactQuiz === "function") {
-        window.showSriMariammanFunFactQuiz();
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  const questions = [
+    {
+      en: "In which year was a small shrine dedicated to Mariamman first established?",
+      zh: "供奉 Mariamman 女神的小神龛最早于哪一年建立？",
+      options: ["1801", "1833", "1980", "1901"],
+      answer: 0,
+      explanation: "A small shrine dedicated to Mariamman was first established in 1801.",
+      explanationZH: "供奉 Mariamman 女神的小神龛最早于 1801 年建立。"
+    },
+    {
+      en: "In which year was the shrine enlarged into a proper temple?",
+      zh: "这座神龛于哪一年扩建成为正式的寺庙？",
+      options: ["1801", "1833", "1883", "1980"],
+      answer: 1,
+      explanation: "The original shrine was enlarged into a proper temple in 1833.",
+      explanationZH: "原有的神龛于 1833 年扩建成为正式的寺庙。"
+    },
+    {
+      en: "What was the temple's present name adopted in 1980?",
+      zh: "寺庙于 1980 年正式采用什么名称？",
+      options: [
+        "Sri Muthu Mariamman Temple",
+        "Sri Mahamariamman Shrine",
+        "Sri Arulmigu Mahamariamman Temple",
+        "Sri Mariamman Heritage Temple"
+      ],
+      answer: 2,
+      explanation: "In 1980, the temple adopted the name Sri Arulmigu Mahamariamman Temple.",
+      explanationZH: "寺庙于 1980 年正式采用 Sri Arulmigu Mahamariamman Temple 这个名称。"
+    },
+    {
+      en: "How many hand-sculpted Hindu deities are featured on the Gopuram?",
+      zh: "寺庙的 Gopuram 入口塔楼上，雕刻了多少尊印度教神祇像？",
+      options: ["28", "38", "48", "58"],
+      answer: 1,
+      explanation: "The Gopuram features 38 hand-sculpted Hindu deities.",
+      explanationZH: "Gopuram 入口塔楼上共有 38 尊手工雕塑的印度教神祇像。"
+    },
+    {
+      en: "During the Navarathri festival, how is the goddess's statue taken on its night procession?",
+      zh: "在 Navarathri 节庆期间，女神神像乘坐什么进行夜间巡游？",
+      options: [
+        "A golden palanquin / 金色轿子",
+        "A decorated elephant / 装饰华丽的大象",
+        "A silver chariot / 银色花车",
+        "A flower boat / 鲜花船"
+      ],
+      answer: 2,
+      explanation: "During the Navarathri festival, the goddess's statue is taken on a silver chariot during the night procession.",
+      explanationZH: "在 Navarathri 节庆期间，女神神像会乘坐银色花车进行夜间巡游。"
+    }
+  ];
+
+  const question = questions[
+    Math.floor(Math.random() * questions.length)
+  ];
+
+  container.innerHTML = `
+    <style>
+      #sri-tg-game-container #sri-tg-quiz-card {
+        background: #101d35 !important;
+        color: #ffffff !important;
+        border: 1px solid #d4af37 !important;
+        border-radius: 12px !important;
+        padding: 20px !important;
       }
-    }, 1200);
-  }
 
+      #sri-tg-game-container #sri-tg-quiz-card h2,
+      #sri-tg-game-container #sri-tg-quiz-card h3 {
+        color: #d4af37 !important;
+        text-align: center !important;
+      }
+
+      #sri-tg-game-container #sri-tg-quiz-card p,
+      #sri-tg-game-container #sri-tg-quiz-card strong {
+        color: #ffffff !important;
+      }
+
+      #sri-tg-game-container #sri-tg-quiz-card button {
+        background: #101d35 !important;
+        color: #d4af37 !important;
+        border: 1px solid #d4af37 !important;
+        border-radius: 8px !important;
+        padding: 14px !important;
+        cursor: pointer !important;
+        font-size: 16px !important;
+        font-weight: bold !important;
+      }
+    </style>
+
+    <div id="sri-tg-quiz-card" class="content-card">
+      <h2>${isZH ? "历史挑战" : "HISTORY CHALLENGE"}</h2>
+
+      <p>${isZH ? question.zh : question.en}</p>
+
+      <div id="sri-tg-quiz-options"
+        style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
+        ${question.options.map((option, index) => `
+          <button type="button"
+            class="sri-tg-quiz-option"
+            data-answer="${index}"
+            style="width:100%; text-align:left;">
+            ${String.fromCharCode(65 + index)}. ${option}
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `;
+
+  const card = document.getElementById("sri-tg-quiz-card");
+
+  const optionButtons = card.querySelectorAll(".sri-tg-quiz-option");
+
+  optionButtons.forEach(button => {
+    button.addEventListener("click", function() {
+
+      const selectedAnswer = Number(this.dataset.answer);
+      const isCorrect = selectedAnswer === question.answer;
+
+      const correctOption = question.options[question.answer];
+      const explanation = isZH
+        ? question.explanationZH
+        : question.explanation;
+
+      card.innerHTML = `
+        <h2>${isCorrect
+          ? (isZH ? "回答正确！" : "CORRECT!")
+          : (isZH ? "答得不对！" : "NOT QUITE!")}</h2>
+
+        ${isCorrect
+          ? `<p>${isZH
+              ? "恭喜团队！你们成功回答了问题！"
+              : "Congratulations! Your team got the answer right!"}</p>`
+          : `<p>${isZH ? "正确答案是：" : "The correct answer is:"}
+              <strong>${correctOption}</strong>
+            </p>`}
+
+        <p>${explanation}</p>
+
+        <div style="width:100%; text-align:center; margin-top:25px;">
+          <button type="button"
+            id="sri-tg-quiz-home"
+            style="padding:14px 28px;">
+            ${isZH ? "返回主页面" : "RETURN TO MAIN PAGE"}
+          </button>
+        </div>
+      `;
+
+      document.getElementById("sri-tg-quiz-home")
+        .addEventListener("click", function() {
+          showPage("home-page");
+        });
+
+    });
+  });
+};
 }
 
 /* =====================================
@@ -2565,5 +2702,508 @@ function startMasjidKapitanKelingQuiz() {
       });
 
     });
+
+}
+
+/* =========================================
+   SRI MAHAMARIAMMAN TEMPLE
+   NEW TIGER & GOAT SURVIVAL CHALLENGE
+   Independent version - 2 minutes
+========================================= */
+
+window.sriTgState = null;
+
+function sriTgIsMainDiagonal(index) {
+  const r = Math.floor(index / 5);
+  const c = index % 5;
+  return r === c || r + c === 4;
+}
+
+function sriTgAdjacent(a, b) {
+  const ar = Math.floor(a / 5);
+  const ac = a % 5;
+  const br = Math.floor(b / 5);
+  const bc = b % 5;
+
+  const dr = Math.abs(ar - br);
+  const dc = Math.abs(ac - bc);
+
+  if (dr > 1 || dc > 1 || (dr === 0 && dc === 0)) {
+    return false;
+  }
+
+  // Diagonal connections are allowed only
+  // when either point is on a main diagonal.
+  if (dr === 1 && dc === 1) {
+    return sriTgIsMainDiagonal(a) || sriTgIsMainDiagonal(b);
+  }
+
+  return true;
+}
+
+function sriTgOccupied(index) {
+  const s = window.sriTgState;
+
+  return s.tiger === index || s.goats.includes(index);
+}
+
+function sriTgNeighbours(index) {
+  const result = [];
+
+  for (let i = 0; i < 25; i++) {
+    if (sriTgAdjacent(index, i)) {
+      result.push(i);
+    }
+  }
+
+  return result;
+}
+
+function renderSriTigerGoatGame() {
+  const container = document.getElementById("sri-tg-game-container");
+  if (!container) return;
+
+  if (window.sriTgState) {
+    clearInterval(window.sriTgState.timer);
+    clearTimeout(window.sriTgState.aiTimer);
+  }
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  container.innerHTML = `
+    <div style="
+      margin-top:20px;
+      padding:16px;
+      background:#101c2b;
+      border:1px solid #c6a45c;
+      border-radius:12px;
+      color:#fff;
+      text-align:center;
+    ">
+      <h3 style="color:#e4c477;margin:0 0 8px;">
+        ${isZH ? "老虎与山羊：生存挑战" : "TIGER & GOAT: SURVIVAL CHALLENGE"}
+      </h3>
+
+      <div style="font-size:15px;margin-bottom:8px;">
+        ${isZH
+          ? "撑过2分钟，不让老虎吃掉任何一只山羊！"
+          : "Survive for 2 minutes without losing a single goat!"}
+      </div>
+
+      <div id="sriTgTimer" style="
+        font-size:32px;
+        font-weight:bold;
+        color:#e4c477;
+        margin:12px 0;
+      ">02:00</div>
+
+      <div id="sriTgStatus" style="
+        min-height:42px;
+        line-height:1.5;
+        margin-bottom:10px;
+        font-size:14px;
+      ">
+        ${isZH
+          ? "点击棋盘上的空位，放置5只山羊。"
+          : "Click empty points on the board to place all 5 goats."}
+      </div>
+
+      <svg id="sriTgBoard"
+        viewBox="0 0 400 400"
+        style="
+          width:100%;
+          max-width:420px;
+          display:block;
+          margin:0 auto;
+          background:#f4ead5;
+          border-radius:10px;
+          touch-action:manipulation;
+        ">
+      </svg>
+
+      <div style="
+        margin-top:12px;
+        font-size:13px;
+        color:#d8d8d8;
+      ">
+        ${isZH
+          ? "🐐 山羊：玩家控制　🐅 老虎：电脑控制"
+          : "🐐 Goats: Player controlled　🐅 Tiger: Computer controlled"}
+      </div>
+
+      <button type="button" id="sriTgRestart"
+        style="
+          display:none;
+          margin:16px auto 0;
+          padding:11px 24px;
+          border:0;
+          border-radius:6px;
+          background:#c6a45c;
+          color:#101c2b;
+          font-weight:bold;
+          cursor:pointer;
+        ">
+        ${isZH ? "重新开始" : "RESTART"}
+      </button>
+    </div>
+  `;
+
+  document.getElementById("sriTgRestart").addEventListener("click", function() {
+    sriTgReset();
+  });
+
+  sriTgReset();
+}
+
+function sriTgReset() {
+  const s = window.sriTgState;
+
+  if (s) {
+    clearInterval(s.timer);
+    clearTimeout(s.aiTimer);
+  }
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  window.sriTgState = {
+    tiger: 12,
+    goats: [],
+    selectedGoat: null,
+    phase: "placing",
+    timeLeft: 120,
+    timer: null,
+    aiTimer: null,
+    over: false
+  };
+
+  document.getElementById("sriTgRestart").style.display = "none";
+
+  document.getElementById("sriTgStatus").textContent =
+    isZH
+      ? "点击棋盘上的空位，放置5只山羊。"
+      : "Click empty points on the board to place all 5 goats.";
+
+  sriTgDrawBoard();
+  sriTgStartTimer();
+}
+
+function sriTgDrawBoard() {
+  const svg = document.getElementById("sriTgBoard");
+  if (!svg) return;
+
+  const s = window.sriTgState;
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  let html = "";
+
+  // Draw connections
+  for (let a = 0; a < 25; a++) {
+    for (let b of sriTgNeighbours(a)) {
+      if (b <= a) continue;
+
+      const x1 = 40 + (a % 5) * 80;
+      const y1 = 40 + Math.floor(a / 5) * 80;
+      const x2 = 40 + (b % 5) * 80;
+      const y2 = 40 + Math.floor(b / 5) * 80;
+
+      html += `
+        <line x1="${x1}" y1="${y1}"
+          x2="${x2}" y2="${y2}"
+          stroke="#776b58" stroke-width="3"/>
+      `;
+    }
+  }
+
+  // Draw points
+  for (let i = 0; i < 25; i++) {
+    const x = 40 + (i % 5) * 80;
+    const y = 40 + Math.floor(i / 5) * 80;
+
+    let fill = "#fffaf0";
+    let stroke = "#776b58";
+    let radius = 9;
+
+    if (s.tiger === i) {
+      fill = "#d69a35";
+      stroke = "#8a5314";
+      radius = 20;
+    } else if (s.goats.includes(i)) {
+      fill = "#ffffff";
+      stroke = "#345c80";
+      radius = 17;
+    } else if (s.selectedGoat === i) {
+      fill = "#f5d66e";
+      stroke = "#a46b00";
+      radius = 14;
+    }
+
+    html += `
+      <circle cx="${x}" cy="${y}" r="${radius}"
+        fill="${fill}" stroke="${stroke}" stroke-width="3"
+        style="cursor:pointer"
+        onclick="sriTgClickPoint(${i})"/>
+    `;
+
+    if (s.tiger === i) {
+      html += `
+        <text x="${x}" y="${y + 8}"
+          text-anchor="middle" font-size="25"
+          style="pointer-events:none">🐅</text>
+      `;
+    } else if (s.goats.includes(i)) {
+      html += `
+        <text x="${x}" y="${y + 7}"
+          text-anchor="middle" font-size="23"
+          style="pointer-events:none">🐐</text>
+      `;
+    }
+  }
+
+  svg.innerHTML = html;
+}
+
+function sriTgClickPoint(index) {
+  const s = window.sriTgState;
+  if (!s || s.over || s.phase === "computer") return;
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  // Goat placement phase
+  if (s.phase === "placing") {
+    if (sriTgOccupied(index)) return;
+
+    s.goats.push(index);
+
+    if (s.goats.length >= 5) {
+      s.phase = "moving";
+    }
+
+    sriTgDrawBoard();
+    sriTgTigerTurn();
+    return;
+  }
+
+  // Goat movement phase
+  if (s.phase === "moving") {
+    if (s.selectedGoat === null) {
+      if (s.goats.includes(index)) {
+        s.selectedGoat = index;
+        sriTgDrawBoard();
+
+        document.getElementById("sriTgStatus").textContent =
+          isZH
+            ? "现在点击相邻的空位移动山羊。"
+            : "Now click an adjacent empty point to move the goat.";
+
+      }
+      return;
+    }
+
+    if (s.goats.includes(index)) {
+      s.selectedGoat = index;
+      sriTgDrawBoard();
+      return;
+    }
+
+    if (
+      sriTgAdjacent(s.selectedGoat, index) &&
+      !sriTgOccupied(index)
+    ) {
+      const goatIndex = s.goats.indexOf(s.selectedGoat);
+      s.goats[goatIndex] = index;
+      s.selectedGoat = null;
+
+      sriTgDrawBoard();
+      sriTgTigerTurn();
+    } else {
+      s.selectedGoat = null;
+      sriTgDrawBoard();
+
+      document.getElementById("sriTgStatus").textContent =
+        isZH
+          ? "只能移动到相邻的空位，请再试一次。"
+          : "Move to an adjacent empty point. Try again.";
+    }
+  }
+}
+
+function sriTgGetTigerCaptures() {
+  const s = window.sriTgState;
+  const captures = [];
+
+  for (const goat of s.goats) {
+    const dr = Math.sign(Math.floor(goat / 5) - Math.floor(s.tiger / 5));
+    const dc = Math.sign((goat % 5) - (s.tiger % 5));
+
+    if (dr === 0 && dc === 0) continue;
+
+    const tigerR = Math.floor(s.tiger / 5);
+    const tigerC = s.tiger % 5;
+    const goatR = Math.floor(goat / 5);
+    const goatC = goat % 5;
+
+    if (
+      Math.abs(goatR - tigerR) > 1 ||
+      Math.abs(goatC - tigerC) > 1 ||
+      !sriTgAdjacent(s.tiger, goat)
+    ) {
+      continue;
+    }
+
+    const landingR = goatR + dr;
+    const landingC = goatC + dc;
+
+    if (
+      landingR < 0 || landingR > 4 ||
+      landingC < 0 || landingC > 4
+    ) {
+      continue;
+    }
+
+    const landing = landingR * 5 + landingC;
+
+    if (
+      !sriTgOccupied(landing) &&
+      sriTgAdjacent(goat, landing)
+    ) {
+      captures.push({
+        goat: goat,
+        landing: landing
+      });
+    }
+  }
+
+  return captures;
+}
+
+function sriTgGetTigerMoves() {
+  const s = window.sriTgState;
+
+  return sriTgNeighbours(s.tiger).filter(function(index) {
+    return !sriTgOccupied(index);
+  });
+}
+
+function sriTgTigerTurn() {
+  const s = window.sriTgState;
+  if (!s || s.over) return;
+
+  s.phase = "computer";
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  document.getElementById("sriTgStatus").textContent =
+    isZH ? "老虎正在行动……" : "The tiger is moving...";
+
+  s.aiTimer = setTimeout(function() {
+    if (s.over) return;
+
+    const captures = sriTgGetTigerCaptures();
+
+    // Any goat captured means immediate failure
+    if (captures.length > 0) {
+      const capture = captures[Math.floor(Math.random() * captures.length)];
+
+      s.tiger = capture.landing;
+
+      sriTgDrawBoard();
+      sriTgFinish(false);
+      return;
+    }
+
+    // Otherwise, tiger makes a normal move
+    const moves = sriTgGetTigerMoves();
+
+    if (moves.length > 0) {
+      s.tiger = moves[Math.floor(Math.random() * moves.length)];
+    }
+
+    s.phase = s.goats.length < 5 ? "placing" : "moving";
+
+    sriTgDrawBoard();
+
+    document.getElementById("sriTgStatus").textContent =
+      s.phase === "placing"
+        ? (isZH
+            ? "继续放置剩余的山羊。"
+            : "Continue placing the remaining goats.")
+        : (isZH
+            ? "移动山羊，继续躲避老虎！"
+            : "Move your goats and keep avoiding the tiger!");
+
+  }, 450);
+}
+
+function sriTgStartTimer() {
+  const s = window.sriTgState;
+
+  s.timer = setInterval(function() {
+    if (s.over) return;
+
+    s.timeLeft--;
+
+    const minutes = Math.floor(s.timeLeft / 60);
+    const seconds = s.timeLeft % 60;
+
+    const timer = document.getElementById("sriTgTimer");
+
+    if (timer) {
+      timer.textContent =
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+    }
+
+    if (s.timeLeft <= 0) {
+      s.timeLeft = 0;
+      sriTgFinish(true);
+    }
+  }, 1000);
+}
+
+function sriTgFinish(success) {
+  const s = window.sriTgState;
+  if (!s || s.over) return;
+
+  s.over = true;
+
+  clearInterval(s.timer);
+  clearTimeout(s.aiTimer);
+
+  const isZH = document.body.getAttribute("data-language") === "zh";
+
+  const status = document.getElementById("sriTgStatus");
+
+  if (success) {
+    status.innerHTML = `
+      <div style="color:#8fe0a0;font-size:20px;font-weight:bold;">
+        ${isZH ? "挑战成功！" : "CHALLENGE COMPLETED!"}
+      </div>
+      <div>
+        ${isZH
+          ? "恭喜！你成功撑过了2分钟，没有让老虎吃掉任何山羊。"
+          : "Congratulations! You survived the full 2 minutes without losing a goat."}
+      </div>
+    `;
+  } else {
+    status.innerHTML = `
+      <div style="color:#ff8585;font-size:20px;font-weight:bold;">
+        ${isZH ? "挑战失败！" : "CHALLENGE FAILED!"}
+      </div>
+      <div>
+        ${isZH
+          ? "老虎吃掉了一只山羊。请重新开始，挑战完整的2分钟。"
+          : "The tiger captured a goat. Restart and survive the full 2 minutes."}
+      </div>
+    `;
+  }
+
+  document.getElementById("sriTgRestart").style.display = "block";
+    if (success) {
+    setTimeout(function() {
+      if (typeof window.showSriMariammanFunFactQuiz === "function") {
+        window.showSriMariammanFunFactQuiz();
+      }
+    }, 1200);
+  }
 
 }
