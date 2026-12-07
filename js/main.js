@@ -3261,3 +3261,19 @@ function renderChallenges() {
 
 // INITIAL RENDER
 renderChallenges();
+
+// OPEN CHALLENGE
+function openChallenge(id) {
+  const challenge = normalChallenges.find(function(item) {
+    return item.id === id;
+  });
+
+  if (!challenge) return;
+
+  const lang = document.body.dataset.language || "en";
+
+  document.getElementById("challenge-detail-title").textContent =
+    challenge[lang];
+
+  showPage("challenge-detail-page");
+}
