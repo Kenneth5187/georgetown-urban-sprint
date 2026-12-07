@@ -3248,7 +3248,6 @@ function renderChallenges() {
       </button>
     `;
   }).join("");
-}
 
   // CLICK CHALLENGE
   list.querySelectorAll(".challenge-card").forEach(function(button) {
@@ -3274,6 +3273,18 @@ function openChallenge(id) {
 
   document.getElementById("challenge-detail-title").textContent =
     challenge[lang];
+
+  const content = document.getElementById("challenge-detail-content");
+
+  content.innerHTML = `
+    <h3>${lang === "en" ? "INSTRUCTIONS" : "游戏说明"}</h3>
+    <ol>
+      ${challenge.instructions[lang].map(function(item) {
+        return `<li>${item}</li>`;
+      }).join("")}
+    </ol>
+    <p>${challenge.important[lang]}</p>
+  `;
 
   showPage("challenge-detail-page");
 }
