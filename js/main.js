@@ -550,7 +550,19 @@ function showHowToPlay() {
 } else if (currentLandmarkId === "sri-mahamariamman-temple") {
   instructions = `
     <p>
-      Find the hidden QR code, read the fun facts, and complete the challenge to proceed to the next station.
+      // SRI MAHAMARIAMMAN TEMPLE
+} else if (currentLandmarkId === "sri-mahamariamman-temple") {
+  const isZH = document.body.dataset.language === "zh";
+
+  instructions = `
+    <p>
+      ${isZH
+        ? "寻找隐藏的二维码，阅读趣味知识，并完成挑战，才能前往下一站。"
+        : "Find the hidden QR code, read the fun facts, and complete the challenge to proceed to the next station."}
+    </p>
+
+    <div id="sri-tg-game-container"></div>
+  `;
     </p>
 
     <div id="sri-tg-game-container"></div>
@@ -1279,18 +1291,28 @@ window.showSriMariammanFunFactQuiz = function() {
       explanationZH: "Gopuram 入口塔楼上共有 38 尊手工雕塑的印度教神祇像。"
     },
     {
-      en: "During the Navarathri festival, how is the goddess's statue taken on its night procession?",
-      zh: "在 Navarathri 节庆期间，女神神像乘坐什么进行夜间巡游？",
-      options: [
-        "A golden palanquin / 金色轿子",
-        "A decorated elephant / 装饰华丽的大象",
-        "A silver chariot / 银色花车",
-        "A flower boat / 鲜花船"
-      ],
-      answer: 2,
-      explanation: "During the Navarathri festival, the goddess's statue is taken on a silver chariot during the night procession.",
-      explanationZH: "在 Navarathri 节庆期间，女神神像会乘坐银色花车进行夜间巡游。"
-    }
+     en: "During the Navarathri festival, how is the goddess's statue taken on its night procession?",
+     zh: "在 Navarathri 节庆期间，女神神像乘坐什么进行夜间巡游？",
+   
+     options: [
+       "A golden palanquin",
+       "A decorated elephant",
+       "A silver chariot",
+       "A flower boat"
+     ],
+   
+     optionsZH: [
+       "金色轿子",
+       "装饰华丽的大象",
+       "银色花车",
+       "鲜花船"
+     ],
+   
+     answer: 2,
+   
+     explanation: "During the Navarathri festival, the goddess's statue is taken on a silver chariot during the night procession.",
+     explanationZH: "在 Navarathri 节庆期间，女神神像会乘坐银色花车进行夜间巡游。"
+   }
   ];
 
   const question = questions[
