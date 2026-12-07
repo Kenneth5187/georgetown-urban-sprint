@@ -1,0 +1,514 @@
+<div class="app">
+
+  <!-- ==============================
+       HEADER
+  =============================== -->
+  <header class="topbar">
+
+    <div class="brand">TRAVELOOP</div>
+
+    <div class="event-name">
+      GEORGETOWN URBAN SPRINT
+    </div>
+
+    <div class="language-switch">
+      <button type="button" id="lang-en">EN</button>
+      <span>|</span>
+      <button type="button" id="lang-zh">中文</button>
+    </div>
+
+  </header>
+
+  <!-- ==============================
+       MAIN CONTENT
+  =============================== -->
+  <main id="app-content">
+
+    <!-- ==============================
+         HOME PAGE
+    =============================== -->
+    <section id="home-page" class="page">
+
+      <div class="welcome-section">
+
+        <p class="welcome-label">WELCOME PARTICIPANTS</p>
+
+        <h1>
+          GEORGETOWN<br>
+          URBAN SPRINT
+        </h1>
+
+        <p class="welcome-description">
+          Discover the heritage. Take on the challenges.
+          Experience George Town differently.
+        </p>
+
+      </div>
+
+      <div class="main-menu">
+
+        <button
+          type="button"
+          id="btn-landmarks"
+          class="menu-card"
+          data-page="landmarks-page"
+        >
+          <span class="menu-icon">🏛️</span>
+          <span class="menu-title">LANDMARKS</span>
+          <span class="menu-description">
+            Discover heritage locations and missions
+          </span>
+        </button>
+
+        <button
+          type="button"
+          id="btn-challenges"
+          class="menu-card"
+          data-page="challenges-page"
+        >
+          <span class="menu-icon">⚡</span>
+          <span class="menu-title">CHALLENGE</span>
+          <span class="menu-description">
+            Explore games and complete challenges
+          </span>
+        </button>
+
+      </div>
+
+    </section>
+
+<!-- ==============================
+     LANDMARKS PAGE
+=============================== -->
+<section id="landmarks-page" class="page">
+
+  <div class="page-heading">
+    <p class="landmark-eyebrow">EXPLORE GEORGE TOWN</p>
+    <h2>LANDMARKS</h2>
+    <p>Explore the heritage landmarks of George Town.</p>
+  </div>
+
+  <div id="landmark-list" class="landmark-list">
+
+    <button type="button" class="landmark-card"
+      data-landmark="acheen-street-mosque">
+      <span class="landmark-number">01</span>
+      <span class="landmark-name">Acheen Street Mosque</span>
+    </button>
+
+    <button type="button" class="landmark-card"
+      data-landmark="fort-cornwallis">
+      <span class="landmark-number">02</span>
+      <span class="landmark-name">Fort Cornwallis</span>
+    </button>
+
+    <button type="button" class="landmark-card"
+      data-landmark="penang-town-hall">
+      <span class="landmark-number">03</span>
+      <span class="landmark-name">Penang Town Hall</span>
+    </button>
+
+    <button type="button" class="landmark-card"
+      data-landmark="st-georges-church">
+      <span class="landmark-number">04</span>
+      <span class="landmark-name">St. George's Church</span>
+    </button>
+
+    <button type="button" class="landmark-card"
+      data-landmark="sri-mahamariamman-temple">
+      <span class="landmark-number">05</span>
+      <span class="landmark-name">Sri Mahamariamman Temple</span>
+    </button>
+
+    <button type="button" class="landmark-card"
+      data-landmark="clan-jetties">
+      <span class="landmark-number">06</span>
+      <span class="landmark-name">Clan Jetties</span>
+    </button>
+
+    <button type="button" class="landmark-card"
+      data-landmark="masjid-kapitan-keling">
+      <span class="landmark-number">07</span>
+      <span class="landmark-name">Masjid Kapitan Keling</span>
+    </button>
+
+  </div>
+
+  <button type="button" class="back-button" data-page="home-page">
+    BACK TO MAIN PAGE
+  </button>
+
+</section>
+
+
+<!-- ==============================
+     LANDMARK DETAIL PAGE
+=============================== -->
+<section id="landmark-detail-page" class="page">
+
+  <div class="page-heading">
+    <h2 id="landmark-detail-title">
+      LANDMARK INFORMATION
+    </h2>
+  </div>
+
+  <h1 id="landmark-name">
+    Acheen Street Mosque
+  </h1>
+
+  <div class="landmark-detail">
+
+    <p id="landmark-detail-description">
+      Welcome to this landmark station. Please select below to understand the requirements before completing your mission.
+    </p>
+
+    <div class="landmark-actions">
+
+      <button type="button" id="btn-game-rules">
+        GAME RULES & REGULATIONS
+      </button>
+
+      <button type="button" id="btn-how-to-play">
+        HOW TO PLAY
+      </button>
+
+    </div>
+
+  </div>
+
+  <button type="button" class="back-button" data-page="home-page">
+    BACK TO MAIN PAGE
+  </button>
+
+  <button type="button"
+    class="back-button"
+    id="btn-back-landmark-detail">
+    BACK TO PREVIOUS PAGE
+  </button>
+
+</section>
+
+    <!-- ==============================
+         GAME RULES PAGE
+    =============================== -->
+    <section id="game-rules-page" class="page">
+
+      <div class="page-heading">
+        <h2>GAME RULES & REGULATIONS</h2>
+      </div>
+
+      <div id="game-rules-content">
+
+        <!-- STATION 01 -->
+        <div class="station-rules" id="rules-acheen-street-mosque">
+
+          <h2>Count or Squat</h2>
+
+          <!-- ENGLISH CONTENT -->
+          <div class="lang-en">
+
+            <ol>
+              <li>Locate the hidden QR Code and scan it.</li>
+              <li>All team members must hold hands and form a circle, facing outward.</li>
+              <li>Count aloud from 1 to 20 in sequence. Only one person may say a number at a time. If two or more players speak simultaneously, it counts as one mistake.</li>
+              <li>For every mistake, the entire team must perform 3 squats.</li>
+              <li>The game ends when the team reaches 5 mistakes.</li>
+              <li>After completing the challenge, the team must answer a randomly generated question on the system before proceeding to the next station.</li>
+            </ol>
+
+            <p><strong>IMPORTANT:</strong> The Game Master's decision is final.</p>
+
+          </div>
+
+          <!-- CHINESE CONTENT -->
+          <div class="lang-zh">
+
+            <ol>
+              <li>寻找隐藏的二维码并扫描。</li>
+              <li>所有队员必须手牵手围成一个圆圈，并面向外侧。</li>
+              <li>队员必须依照顺序从 1 数到 20，每次只能由一名队员说出一个数字。如果两名或以上队员同时说话，即算一次失误。</li>
+              <li>每发生一次失误，全队必须一起完成 3 次深蹲。</li>
+              <li>当团队累计达到 5 次失误时，游戏结束。</li>
+              <li>完成挑战后，团队必须回答系统随机生成的问题，才能前往下一个站点。</li>
+            </ol>
+
+            <p><strong>重要提示：</strong> 游戏主持人的决定为最终决定。</p>
+
+          </div>
+
+        </div>
+
+
+        <!-- STATION 02 -->
+        <div class="station-rules" id="rules-fort-cornwallis" hidden>
+          <h2>Mission: Airborne</h2>
+
+          <div class="lang-en">
+            <ol>
+              <li>Locate the hidden QR Code and scan it.</li>
+              <li>Take a group photo with all team members' feet off the ground.</li>
+              <li>After completing the challenge, the team must answer a randomly generated question on the system before proceeding to the next station.</li>
+            </ol>
+            <p><strong>IMPORTANT:</strong> The Game Master's decision is final.</p>
+          </div>
+
+          <div class="lang-zh">
+            <ol>
+              <li>寻找隐藏的二维码并扫描。</li>
+              <li>全体队员一起拍摄一张团队照片，照片中所有人的双脚必须同时离开地面。</li>
+              <li>完成挑战后，团队必须回答系统随机生成的问题，才能前往下一个站点。</li>
+            </ol>
+            <p><strong>重要提示：</strong> 游戏主持人的决定为最终决定。</p>
+          </div>
+        </div>
+
+
+        <!-- STATION 03 -->
+        <div class="station-rules" id="rules-penang-town-hall" hidden>
+          <h2>Duck, Duck, Walk!</h2>
+
+          <div class="lang-en">
+            <ol>
+              <li>Locate the hidden QR Code and scan it.</li>
+              <li>All team members must take turns duck-walking from the QR Code location to Jalan Tun Syed Sheh Barakbah (Beach Side).</li>
+              <li>After completing the challenge, the team must answer a randomly generated question on the system before proceeding to the next station.</li>
+            </ol>
+            <p><strong>IMPORTANT:</strong> The Game Master's decision is final.</p>
+          </div>
+
+          <div class="lang-zh">
+            <ol>
+              <li>寻找隐藏的二维码并扫描。</li>
+              <li>所有队员必须轮流以鸭子步的姿势，从二维码所在位置走到 Jalan Tun Syed Sheh Barakbah（海滨一侧）。</li>
+              <li>完成挑战后，团队必须回答系统随机生成的问题，才能前往下一个站点。</li>
+            </ol>
+            <p><strong>重要提示：</strong> 游戏主持人的决定为最终决定。</p>
+          </div>
+        </div>
+
+
+        <!-- STATION 04 -->
+        <div class="station-rules" id="rules-st-georges-church" hidden>
+          <h2>VST Platinum Sponsor Challenge</h2>
+
+          <div class="lang-en">
+            <ol>
+              <li>Locate the hidden QR Code and scan it.</li>
+              <li>Assign one team member to select the number of lucky participants who will take part in this challenge.</li>
+              <li>After completing the challenge, the team must answer a randomly generated question on the system before proceeding to the next station.</li>
+            </ol>
+            <p><strong>IMPORTANT:</strong> The Game Master's decision is final.</p>
+          </div>
+
+          <div class="lang-zh">
+            <ol>
+              <li>寻找隐藏的二维码并扫描。</li>
+              <li>指定一名队员，选择参与这项挑战的幸运队员人数。</li>
+              <li>完成挑战后，团队必须回答系统随机生成的问题，才能前往下一个站点。</li>
+            </ol>
+            <p><strong>重要提示：</strong> 游戏主持人的决定为最终决定。</p>
+          </div>
+        </div>
+
+
+        <!-- STATION 05 -->
+        <div class="station-rules" id="rules-sri-mahamariamman-temple" hidden>
+          <h2>Tiger &amp; Goat</h2>
+
+          <div class="lang-en">
+            <ol>
+              <li>Locate the hidden QR Code and scan it.</li>
+              <li>All team members must work together to prevent the tiger from eating the goats within 2 minutes.</li>
+              <li>The tiger can only capture a goat when there is an empty space immediately behind it.</li>
+              <li>After completing the challenge, the team must answer a randomly generated question on the system before proceeding to the next station.</li>
+            </ol>
+            <p><strong>IMPORTANT:</strong> The Game Master's decision is final.</p>
+          </div>
+
+          <div class="lang-zh">
+            <ol>
+              <li>寻找隐藏的二维码并扫描。</li>
+              <li>所有队员必须齐心协力，在 2 分钟内阻止老虎吃掉山羊。</li>
+              <li>只有当山羊正后方紧邻的位置为空格时，老虎才能捕捉该山羊。</li>
+              <li>完成挑战后，团队必须回答系统随机生成的问题，才能前往下一个站点。</li>
+            </ol>
+            <p><strong>重要提示：</strong> 游戏主持人的决定为最终决定。</p>
+          </div>
+        </div>
+
+
+        <!-- STATION 06 -->
+        <div class="station-rules" id="rules-clan-jetties" hidden>
+          <h2>Discover the Jetty Life</h2>
+
+          <div class="lang-en">
+            <ol>
+              <li>Locate the hidden QR Code and scan it.</li>
+              <li>Team members must work together to solve the mystery and uncover the password.</li>
+              <li>After completing the challenge, the team must answer a randomly generated question on the system before proceeding to the next station.</li>
+            </ol>
+            <p><strong>IMPORTANT:</strong> The Game Master's decision is final.</p>
+          </div>
+
+          <div class="lang-zh">
+            <ol>
+              <li>寻找隐藏的二维码并扫描。</li>
+              <li>所有队员必须齐心协力，解开谜题并找出密码。</li>
+              <li>完成挑战后，团队必须回答系统随机生成的问题，才能前往下一个站点。</li>
+            </ol>
+            <p><strong>重要提示：</strong> 游戏主持人的决定为最终决定。</p>
+          </div>
+        </div>
+
+
+        <!-- STATION 07 -->
+        <div class="station-rules" id="rules-masjid-kapitan-keling" hidden>
+          <h2>The Perfect Replica</h2>
+
+          <div class="lang-en">
+            <ol>
+              <li>Locate the hidden QR Code and scan it.</li>
+              <li>Choose ONE of the three sample poses and recreate it with your entire team.</li>
+              <li>After completing the challenge, the team must answer a randomly generated question on the system before proceeding to the next station.</li>
+            </ol>
+            <p><strong>IMPORTANT:</strong> The Game Master's decision is final.</p>
+          </div>
+
+          <div class="lang-zh">
+            <ol>
+              <li>寻找隐藏的二维码并扫描。</li>
+              <li>从三张示范照片中选择其中一个姿势，并由全体队员一起模仿重现。</li>
+              <li>完成挑战后，团队必须回答系统随机生成的问题，才能前往下一个站点。</li>
+            </ol>
+            <p><strong>重要提示：</strong> 游戏主持人的决定为最终决定。</p>
+          </div>
+        </div>
+
+      </div>
+
+      <button type="button"
+        class="back-button"
+        id="btn-back-previous">
+        BACK TO PREVIOUS PAGE
+      </button>
+
+    </section>
+
+    <!-- ==============================
+         HOW TO PLAY PAGE
+    =============================== -->
+    <section id="how-to-play-page" class="page">
+
+      <div class="page-heading">
+        <h2>HOW TO PLAY</h2>
+      </div>
+
+      <div id="how-to-play-content">
+
+        <!-- Instructions, photos and videos will be added later -->
+
+      </div>
+
+      <button type="button" class="back-button" data-page="landmark-detail-page">
+        BACK
+      </button>
+
+    </section>
+
+    <!-- ==============================
+         CHALLENGES PAGE
+    =============================== -->
+    <section id="challenges-page" class="page">
+
+      <div class="page-heading">
+        <h2>CHALLENGES</h2>
+        <p>Choose your challenge and complete your mission.</p>
+      </div>
+
+      <div id="challenge-list" class="challenge-list">
+
+        <button type="button" class="challenge-card"
+          data-challenge="trishaw-rope">
+          <span class="challenge-number">01</span>
+          <span class="challenge-name">Trishaw Rope</span>
+        </button>
+
+        <button type="button" class="challenge-card"
+          data-challenge="hidden-message-lebuh-f">
+          <span class="challenge-number">02</span>
+          <span class="challenge-name">Hidden Message Lebuh F</span>
+        </button>
+
+        <button type="button" class="challenge-card"
+          data-challenge="amahs-never-ending-day">
+          <span class="challenge-number">03</span>
+          <span class="challenge-name">Amah's Never-Ending Day</span>
+        </button>
+
+        <button type="button" class="challenge-card"
+          data-challenge="my-guess-your-choice">
+          <span class="challenge-number">04</span>
+          <span class="challenge-name">My Guess, Your Choice</span>
+        </button>
+
+        <button type="button" class="challenge-card"
+          data-challenge="vst">
+          <span class="challenge-number">05</span>
+          <span class="challenge-name">VST</span>
+        </button>
+
+        <button type="button" class="challenge-card"
+          data-challenge="language-genius">
+          <span class="challenge-number">06</span>
+          <span class="challenge-name">Language Genius</span>
+        </button>
+
+      </div>
+
+      <button type="button" class="back-button" data-page="home-page">
+        BACK TO MAIN PAGE
+      </button>
+
+    </section>
+
+    <!-- ==============================
+         CHALLENGE DETAIL PAGE
+         JavaScript will load each game here.
+    =============================== -->
+    <section id="challenge-detail-page" class="page">
+
+      <div class="page-heading">
+        <h2 id="challenge-detail-title">CHALLENGE</h2>
+      </div>
+
+      <div id="challenge-detail-content">
+
+        <!-- Challenge instructions and game content -->
+
+      </div>
+
+      <div id="challenge-game-container">
+
+        <!-- Special game functions will be added later -->
+
+      </div>
+
+      <button type="button" class="back-button" data-page="challenges-page">
+        BACK TO CHALLENGES
+      </button>
+
+    </section>
+
+
+  </main>
+
+  <!-- ==============================
+       FOOTER
+  =============================== -->
+  <footer id="app-footer">
+
+    YOUR JOURNEY, OUR PASSION
+
+  </footer>
+
+</div>
