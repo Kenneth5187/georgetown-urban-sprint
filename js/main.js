@@ -695,11 +695,8 @@ content.innerHTML = `
         type="button"
         id="btn-start-challenge"
         style="${["clan-jetties", "sri-mahamariamman-temple"].includes(currentLandmarkId) ? "display:none;" : ""}"
+      >
         ${isZH ? "开始挑战" : "START CHALLENGE"}
-      </button>
-
-      <button type="button" id="btn-how-to-play-back">
-        ${isZH ? "返回" : "BACK"}
       </button>
 
     </div>
