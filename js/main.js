@@ -690,14 +690,14 @@ content.innerHTML = `
     ${instructions}
 
     <div class="how-to-play-buttons">
-
+      
       <button
         type="button"
         id="btn-start-challenge"
         style="${["clan-jetties", "sri-mahamariamman-temple"].includes(currentLandmarkId) ? "display:none;" : ""}"
+      >
         ${isZH ? "开始挑战" : "START CHALLENGE"}
       </button>
-
       <button type="button" id="btn-how-to-play-back">
         ${isZH ? "返回" : "BACK"}
       </button>
@@ -2707,8 +2707,8 @@ function startMasjidKapitanKelingQuiz() {
 
 /* =========================================
    SRI MAHAMARIAMMAN TEMPLE
-   NEW TIGER & GOAT SURVIVAL CHALLENGE
-   Independent version - 2 minutes
+   TIGER & GOAT SURVIVAL CHALLENGE
+   2 Minutes
 ========================================= */
 
 window.sriTgState = null;
@@ -2732,8 +2732,6 @@ function sriTgAdjacent(a, b) {
     return false;
   }
 
-  // Diagonal connections are allowed only
-  // when either point is on a main diagonal.
   if (dr === 1 && dc === 1) {
     return sriTgIsMainDiagonal(a) || sriTgIsMainDiagonal(b);
   }
@@ -2743,7 +2741,6 @@ function sriTgAdjacent(a, b) {
 
 function sriTgOccupied(index) {
   const s = window.sriTgState;
-
   return s.tiger === index || s.goats.includes(index);
 }
 
@@ -2845,11 +2842,32 @@ function renderSriTigerGoatGame() {
         ">
         ${isZH ? "重新开始" : "RESTART"}
       </button>
+
+      <button type="button" id="sriTgStartChallenge"
+        style="
+          display:none;
+          margin:16px auto 0;
+          padding:11px 24px;
+          border:2px solid #c6a45c;
+          border-radius:6px;
+          background:#101c2b;
+          color:#e4c477;
+          font-weight:bold;
+          cursor:pointer;
+        ">
+        ${isZH ? "开始历史挑战" : "START HISTORY CHALLENGE"}
+      </button>
     </div>
   `;
 
   document.getElementById("sriTgRestart").addEventListener("click", function() {
     sriTgReset();
+  });
+
+  document.getElementById("sriTgStartChallenge").addEventListener("click", function() {
+    if (typeof window.showSriMariammanFunFactQuiz === "function") {
+      window.showSriMariammanFunFactQuiz();
+    }
   });
 
   sriTgReset();
@@ -2877,11 +2895,15 @@ function sriTgReset() {
   };
 
   document.getElementById("sriTgRestart").style.display = "none";
+  document.getElementById("sriTgStartChallenge").style.display = "none";
 
   document.getElementById("sriTgStatus").textContent =
     isZH
       ? "点击棋盘上的空位，放置5只山羊。"
       : "Click empty points on the board to place all 5 goats.";
+
+  const timer = document.getElementById("sriTgTimer");
+  if (timer) timer.textContent = "02:00";
 
   sriTgDrawBoard();
   sriTgStartTimer();
@@ -2892,11 +2914,8 @@ function sriTgDrawBoard() {
   if (!svg) return;
 
   const s = window.sriTgState;
-  const isZH = document.body.getAttribute("data-language") === "zh";
-
   let html = "";
 
-  // Draw connections
   for (let a = 0; a < 25; a++) {
     for (let b of sriTgNeighbours(a)) {
       if (b <= a) continue;
@@ -2914,7 +2933,6 @@ function sriTgDrawBoard() {
     }
   }
 
-  // Draw points
   for (let i = 0; i < 25; i++) {
     const x = 40 + (i % 5) * 80;
     const y = 40 + Math.floor(i / 5) * 80;
@@ -2968,7 +2986,6 @@ function sriTgClickPoint(index) {
 
   const isZH = document.body.getAttribute("data-language") === "zh";
 
-  // Goat placement phase
   if (s.phase === "placing") {
     if (sriTgOccupied(index)) return;
 
@@ -2983,7 +3000,6 @@ function sriTgClickPoint(index) {
     return;
   }
 
-  // Goat movement phase
   if (s.phase === "moving") {
     if (s.selectedGoat === null) {
       if (s.goats.includes(index)) {
@@ -2994,7 +3010,6 @@ function sriTgClickPoint(index) {
           isZH
             ? "现在点击相邻的空位移动山羊。"
             : "Now click an adjacent empty point to move the goat.";
-
       }
       return;
     }
@@ -3100,7 +3115,6 @@ function sriTgTigerTurn() {
 
     const captures = sriTgGetTigerCaptures();
 
-    // Any goat captured means immediate failure
     if (captures.length > 0) {
       const capture = captures[Math.floor(Math.random() * captures.length)];
 
@@ -3111,7 +3125,6 @@ function sriTgTigerTurn() {
       return;
     }
 
-    // Otherwise, tiger makes a normal move
     const moves = sriTgGetTigerMoves();
 
     if (moves.length > 0) {
@@ -3170,7 +3183,6 @@ function sriTgFinish(success) {
   clearTimeout(s.aiTimer);
 
   const isZH = document.body.getAttribute("data-language") === "zh";
-
   const status = document.getElementById("sriTgStatus");
 
   if (success) {
@@ -3184,6 +3196,10 @@ function sriTgFinish(success) {
           : "Congratulations! You survived the full 2 minutes without losing a goat."}
       </div>
     `;
+
+    document.getElementById("sriTgRestart").style.display = "none";
+    document.getElementById("sriTgStartChallenge").style.display = "block";
+
   } else {
     status.innerHTML = `
       <div style="color:#ff8585;font-size:20px;font-weight:bold;">
@@ -3195,15 +3211,8 @@ function sriTgFinish(success) {
           : "The tiger captured a goat. Restart and survive the full 2 minutes."}
       </div>
     `;
-  }
 
-  document.getElementById("sriTgRestart").style.display = "block";
-    if (success) {
-    setTimeout(function() {
-      if (typeof window.showSriMariammanFunFactQuiz === "function") {
-        window.showSriMariammanFunFactQuiz();
-      }
-    }, 1200);
+    document.getElementById("sriTgRestart").style.display = "block";
+    document.getElementById("sriTgStartChallenge").style.display = "none";
   }
-
 }
