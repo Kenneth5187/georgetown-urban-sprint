@@ -746,37 +746,39 @@ content.innerHTML = `
     renderSriTigerGoatGame();
   }
 
-  document.getElementById("btn-start-challenge")
-    .addEventListener("click", function () {
+const startChallengeButton = document.getElementById("btn-start-challenge");
 
-      if (currentLandmarkId === "st-georges-church") {
-        startVSTMissionGame();
+if (startChallengeButton) {
+  startChallengeButton.addEventListener("click", function () {
 
-      } else if (currentLandmarkId === "acheen-street-mosque") {
-        startAcheenQuiz();
+    if (currentLandmarkId === "st-georges-church") {
+      startVSTMissionGame();
 
-      } else if (currentLandmarkId === "penang-town-hall") {
-        startPenangTownHallQuiz();
+    } else if (currentLandmarkId === "acheen-street-mosque") {
+      startAcheenQuiz();
 
-      } else if (currentLandmarkId === "clan-jetties") {
-        showClanJettiesQuiz();
+    } else if (currentLandmarkId === "penang-town-hall") {
+      startPenangTownHallQuiz();
 
-      } else if (currentLandmarkId === "fort-cornwallis") {
-        startFortCornwallisQuiz();
+    } else if (currentLandmarkId === "clan-jetties") {
+      showClanJettiesQuiz();
 
-      } else if (currentLandmarkId === "masjid-kapitan-keling") {
-        startMasjidKapitanKelingQuiz();
+    } else if (currentLandmarkId === "fort-cornwallis") {
+      startFortCornwallisQuiz();
 
-      } else {
-        console.log("Challenge not yet configured:", currentLandmarkId);
-      }
+    } else if (currentLandmarkId === "masjid-kapitan-keling") {
+      startMasjidKapitanKelingQuiz();
+    }
 
-    });
+  });
+}
 
-  document.getElementById("btn-how-to-play-back")
-    .addEventListener("click", function () {
-      showPage("landmark-detail-page");
-    });
+const backButton = document.getElementById("btn-how-to-play-back");
+
+if (backButton) {
+  backButton.addEventListener("click", function () {
+    showPage("landmark-detail-page");
+  });
 }
 
 /* =====================================
