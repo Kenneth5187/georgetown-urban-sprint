@@ -1249,6 +1249,7 @@ window.showSriMariammanFunFactQuiz = function() {
       en: "In which year was a small shrine dedicated to Mariamman first established?",
       zh: "供奉 Mariamman 女神的小神龛最早于哪一年建立？",
       options: ["1801", "1833", "1980", "1901"],
+      optionsZH: ["1801", "1833", "1980", "1901"],
       answer: 0,
       explanation: "A small shrine dedicated to Mariamman was first established in 1801.",
       explanationZH: "供奉 Mariamman 女神的小神龛最早于 1801 年建立。"
@@ -1257,6 +1258,7 @@ window.showSriMariammanFunFactQuiz = function() {
       en: "In which year was the shrine enlarged into a proper temple?",
       zh: "这座神龛于哪一年扩建成为正式的寺庙？",
       options: ["1801", "1833", "1883", "1980"],
+      optionsZH: ["1801", "1833", "1883", "1980"],
       answer: 1,
       explanation: "The original shrine was enlarged into a proper temple in 1833.",
       explanationZH: "原有的神龛于 1833 年扩建成为正式的寺庙。"
@@ -1270,6 +1272,12 @@ window.showSriMariammanFunFactQuiz = function() {
         "Sri Arulmigu Mahamariamman Temple",
         "Sri Mariamman Heritage Temple"
       ],
+      optionsZH: [
+        "Sri Muthu Mariamman Temple",
+        "Sri Mahamariamman Shrine",
+        "Sri Arulmigu Mahamariamman Temple",
+        "Sri Mariamman Heritage Temple"
+      ],
       answer: 2,
       explanation: "In 1980, the temple adopted the name Sri Arulmigu Mahamariamman Temple.",
       explanationZH: "寺庙于 1980 年正式采用 Sri Arulmigu Mahamariamman Temple 这个名称。"
@@ -1278,6 +1286,7 @@ window.showSriMariammanFunFactQuiz = function() {
       en: "How many hand-sculpted Hindu deities are featured on the Gopuram?",
       zh: "寺庙的 Gopuram 入口塔楼上，雕刻了多少尊印度教神祇像？",
       options: ["28", "38", "48", "58"],
+      optionsZH: ["28", "38", "48", "58"],
       answer: 1,
       explanation: "The Gopuram features 38 hand-sculpted Hindu deities.",
       explanationZH: "Gopuram 入口塔楼上共有 38 尊手工雕塑的印度教神祇像。"
@@ -1292,7 +1301,6 @@ window.showSriMariammanFunFactQuiz = function() {
        "A silver chariot",
        "A flower boat"
      ],
-   
      optionsZH: [
        "金色轿子",
        "装饰华丽的大象",
@@ -1351,7 +1359,7 @@ window.showSriMariammanFunFactQuiz = function() {
 
       <div id="sri-tg-quiz-options"
         style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
-        ${question.options.map((option, index) => `
+        ${(isZH && question.optionsZH ? question.optionsZH : question.options).map((option, index) => `
           <button type="button"
             class="sri-tg-quiz-option"
             data-answer="${index}"
@@ -1373,7 +1381,11 @@ window.showSriMariammanFunFactQuiz = function() {
       const selectedAnswer = Number(this.dataset.answer);
       const isCorrect = selectedAnswer === question.answer;
 
-      const correctOption = question.options[question.answer];
+      const currentOptions = isZH && question.optionsZH
+        ? question.optionsZH
+        : question.options;
+      
+      const correctOption = currentOptions[question.answer];
       const explanation = isZH
         ? question.explanationZH
         : question.explanation;
