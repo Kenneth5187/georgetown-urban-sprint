@@ -1476,26 +1476,52 @@ body[data-language="zh"] .lang-en {
   font-family: 'Montserrat', sans-serif;
 }
 
-/* SCENE 1 - DOOR */
+/* SCENE 1 - GOLDEN DOOR OPENING */
 
 .gallery-door-scene {
   position: absolute;
   inset: 0;
   z-index: 5;
   overflow: hidden;
-  background: #02050d;
+  background: #b87918;
   animation: galleryDoorScene 3s ease forwards;
 }
 
 .gallery-door-image {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: galleryDoorZoom 3s ease forwards;
+  transform: none;
+  animation: none;
+}
+
+/* GOLDEN LIGHT SPREADS ACROSS THE SCREEN */
+
+.gallery-door-scene::after {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  z-index: 2;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 250, 215, 1) 0%,
+    rgba(255, 224, 145, 0.98) 22%,
+    rgba(255, 190, 65, 0.95) 48%,
+    rgba(226, 143, 24, 0.9) 72%,
+    rgba(120, 65, 8, 0.85) 100%
+  );
+  opacity: 0;
+  transform: scale(0.02);
+  mix-blend-mode: screen;
+  animation: galleryGoldBurst 2.8s ease-in forwards;
 }
 
 @keyframes galleryDoorScene {
-  0%, 65% {
+  0%, 80% {
     opacity: 1;
     visibility: visible;
   }
@@ -1505,15 +1531,27 @@ body[data-language="zh"] .lang-en {
   }
 }
 
-@keyframes galleryDoorZoom {
-  from {
-    transform: scale(1);
+@keyframes galleryGoldBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.02);
   }
-  to {
-    transform: scale(1.35);
+
+  30% {
+    opacity: 0.85;
+    transform: scale(0.65);
+  }
+
+  75% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(2.2);
   }
 }
-
 
 /* SCENE 2 - GOLDEN TIME VORTEX */
 
