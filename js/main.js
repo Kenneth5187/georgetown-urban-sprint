@@ -3245,6 +3245,50 @@ const normalChallenges = [
       en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
       zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
     }
+  },
+
+  {
+    id: "penang-history-gallery",
+    en: "Penang History Gallery Museum",
+    zh: "槟城历史画廊博物馆",
+
+    type: "interactive-gallery",
+
+    subtitle: {
+      en: "DISCOVER THE GALLERY",
+      zh: "探索历史画廊"
+    },
+
+    instructions: {
+      en: [
+        "Complete the Interactive Gallery challenge by dragging the three correct keywords into their matching blanks.",
+        "Unlock the museum introduction and read it together as a team."
+      ],
+      zh: [
+        "通过拖放游戏，将三个正确的关键词放入对应的空格。",
+        "成功解锁博物馆介绍后，与队友一起阅读内容。"
+      ]
+    },
+
+    keywords: [
+      {
+        en: "INTERACTIVE GALLERY",
+        zh: "互动式画廊"
+      },
+      {
+        en: "CULTURAL HERITAGE",
+        zh: "文化遗产"
+      },
+      {
+        en: "INTANGIBLE",
+        zh: "非物质"
+      }
+    ],
+
+    important: {
+      en: "IMPORTANT: All three keywords must be placed correctly to unlock the museum introduction. The GM must record a video as proof that the team has successfully completed the challenge.",
+      zh: "重要提醒：三个关键词必须全部放置正确，才能解锁博物馆介绍。游戏管理员（GM）必须录制视频，作为队伍成功完成挑战的证明。"
+    }
   }
 ];
 
