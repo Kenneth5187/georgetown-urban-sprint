@@ -1463,9 +1463,12 @@ body[data-language="zh"] .lang-en {
 ================================= */
 
 #gallery-opening {
-  position: relative;
-  width: 100%;
-  min-height: 600px;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  width: 100vw;
+  height: 100vh;
+  min-height: 100vh;
   overflow: hidden;
   background: #050b18;
   color: #ffffff;
