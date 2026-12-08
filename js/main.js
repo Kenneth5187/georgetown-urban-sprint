@@ -3376,43 +3376,28 @@ function startGalleryOpening() {
   if (!container) return;
 
   container.innerHTML = `
-    <div id="gallery-opening">
-
-      <!-- 0–1 SECOND: DOOR -->
-      <div class="gallery-door-scene">
-        <img
-          src="${galleryAssets.door}"
-          alt="A woman opening a door"
-          class="gallery-door-image"
-        />
-      </div>
-
-      <!-- 1–3 SECONDS: TIME TUNNEL -->
-      <div class="gallery-tunnel-scene">
-        <div class="gallery-tunnel">
-          <div class="gallery-tunnel-track">
-            ${Array.from({ length: 10 }, (_, index) => `
-              <img src="${galleryAssets.door}" alt="Historical photo ${index + 1}" />
-            `).join("")}
-          </div>
-        </div>
-      </div>
-
-      <!-- 3–4 SECONDS: LOGO -->
-      <div class="gallery-logo-scene">
-        <img
-          src="${galleryAssets.logo}"
-          alt="Penang History Gallery Museum"
-          class="gallery-logo-image"
-        />
-      </div>
-
+    <div id="gallery-opening" style="
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      width: 100vw;
+      height: 100vh;
+      background: #050b18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    ">
+      <img
+        src="${galleryAssets.door}"
+        alt="Gallery Cover"
+        style="
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+        "
+      />
     </div>
   `;
-
-  setTimeout(function() {
-    startGalleryKeywordGame();
-  }, 4000);
 }
 
 function startGalleryKeywordGame() {
