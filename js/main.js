@@ -3609,35 +3609,27 @@ const article = lang === "en"
     : "拖放至此";
 
   container.innerHTML = `
-    <div id="gallery-keyword-game">
-      <h2>${heading}</h2>
-      <p>${instruction}</p>
-
-      <div class="gallery-question">
-        ${article}
-      </div>
-          <p>
-            ${question.before}
-            <span class="gallery-dropzone"
-              data-answer="${keywords[index]}">${dropText}</span>
-            ${question.after}
-          </p>
-        `).join("")}
-      </div>
-
-      <div class="gallery-keyword-bank">
-        ${shuffled.map(word => `
-          <div class="gallery-keyword"
-            draggable="true"
-            data-word="${word}">
-            ${word}
-          </div>
-        `).join("")}
-      </div>
-
-      <p id="gallery-game-message"></p>
-    </div>
-  `;
+     <div id="gallery-keyword-game">
+       <h2>${heading}</h2>
+       <p>${instruction}</p>
+   
+       <div class="gallery-question">
+         ${article}
+       </div>
+   
+       <div class="gallery-keyword-bank">
+         ${shuffled.map(word => `
+           <div class="gallery-keyword"
+             draggable="true"
+             data-word="${word}">
+             ${word}
+           </div>
+         `).join("")}
+       </div>
+   
+       <p id="gallery-game-message"></p>
+     </div>
+   `;
 
   const dropzones = container.querySelectorAll(".gallery-dropzone");
   const message = document.getElementById("gallery-game-message");
