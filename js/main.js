@@ -3371,6 +3371,7 @@ const galleryAssets = {
 
 
 function startGalleryOpening() {
+  alert("Gallery Opening Started!");
   const container = document.getElementById("challenge-game-container");
 
   if (!container) return;
