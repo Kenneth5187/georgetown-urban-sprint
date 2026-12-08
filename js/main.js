@@ -3413,4 +3413,132 @@ function startGalleryOpening() {
       </div>
     </div>
   `;
+
+  const startButton = document.getElementById("gallery-start-button");
+
+  if (startButton) {
+    startButton.addEventListener("click", function() {
+      startGalleryKeywordGame();
+    });
+  }
+}
+
+
+function startGalleryKeywordGame() {
+  const container = document.getElementById("challenge-game-container");
+
+  if (!container) return;
+
+  const lang = document.body.dataset.language || "en";
+
+  const keywords = [
+    "INTERACTIVE GALLERY",
+    "CULTURAL HERITAGE",
+    "INTANGIBLE"
+  ];
+
+  const shuffled = [...keywords].sort(() => Math.random() - 0.5);
+
+  container.innerHTML = `
+    <div id="gallery-keyword-game">
+      <h2>UNLOCK THE GALLERY</h2>
+      <p>Drag the correct keywords into the matching blanks.</p>
+
+      <div class="gallery-question">
+        <p>1. The museum features an
+          <span class="gallery-dropzone" data-answer="INTERACTIVE GALLERY">DROP HERE</span>.
+        </p>
+
+        <p>2. It preserves Penang's
+          <span class="gallery-dropzone" data-answer="CULTURAL HERITAGE">DROP HERE</span>.
+        </p>
+
+        <p>3. Some traditions are considered
+          <span class="gallery-dropzone" data-answer="INTANGIBLE">DROP HERE</span>
+          heritage.
+        </p>
+      </div>
+
+      <div class="gallery-keyword-bank">
+        ${shuffled.map(word => `
+          <div class="gallery-keyword" draggable="true" data-word="${word}">
+            ${word}
+          </div>
+        `).join("")}
+      </div>
+
+      <p id="gallery-game-message"></p>
+    </div>
+  `;
+
+  const dropzones = container.querySelectorAll(".gallery-dropzone");
+  const message = document.getElementById("gallery-game-message");
+
+  container.querySelectorAll(".gallery-keyword").forEach(keyword => {
+    keyword.addEventListener("dragstart", function(event) {
+      event.dataTransfer.setData("text/plain", keyword.dataset.word);
+    });
+  });
+
+  dropzones.forEach(zone => {
+    zone.addEventListener("dragover", function(event) {
+      event.preventDefault();
+    });
+
+    zone.addEventListener("drop", function(event) {
+      event.preventDefault();
+
+      const word = event.dataTransfer.getData("text/plain");
+      const keyword = container.querySelector(
+        `.gallery-keyword[data-word="${word}"]`
+      );
+
+      if (!keyword || zone.dataset.completed === "true") return;
+
+      if (word === zone.dataset.answer) {
+        zone.textContent = word;
+        zone.dataset.completed = "true";
+        zone.classList.add("correct");
+        keyword.remove();
+
+        const allCorrect = [...dropzones].every(
+          item => item.dataset.completed === "true"
+        );
+
+        if (allCorrect) {
+          container.innerHTML = `
+            <div id="gallery-museum-intro">
+              <h2>${lang === "en" ? "WHAT IS THIS PLACE?" : "这是什么地方？"}</h2>
+
+              ${
+                lang === "en"
+                  ? `
+                    <p>Penang History Gallery is an interactive gallery that takes you on a journey through 171 years of Penang’s rich history and cultural heritage.</p>
+                    <p>Step back in time as you explore life-sized historical scenes, discover wartime stories, play traditional games, experience intangible cultural heritage workshops, and even step inside an old tram.</p>
+                    <p>Relive the past and rediscover the stories that shaped Penang.</p>
+                    <p>You don’t just learn about Penang. You walk into its story.</p>
+                  `
+                  : `
+                    <p>槟城历史画廊是一座互动式展馆，带领你展开一段穿越时光的旅程，探索槟城171年的悠久历史与丰富文化遗产。</p>
+                    <p>踏入时光，探索真实比例的历史场景，了解战时故事，体验传统游戏，参与非物质文化遗产工作坊，甚至走进一辆旧式电车。</p>
+                    <p>重温过去，重新发现那些塑造槟城今日面貌的历史故事。</p>
+                    <p>你不只是认识槟城，而是真正走进它的故事。</p>
+                  `
+              }
+
+              <p class="gallery-gm-reminder">
+                ${lang === "en"
+                  ? "IMPORTANT: The Game Master must record a video as proof of successful completion."
+                  : "重要提醒：游戏管理员（GM）必须录制视频，作为队伍成功完成挑战的证明。"}
+              </p>
+            </div>
+          `;
+        }
+      } else {
+        message.textContent = lang === "en"
+          ? "Not quite! Try another keyword."
+          : "不正确哦！请再试一次。";
+      }
+    });
+  });
 }
