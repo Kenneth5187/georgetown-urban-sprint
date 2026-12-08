@@ -3349,6 +3349,15 @@ function openChallenge(id) {
       detailPage.style.display = "block";
     }
 
+    // CLEAR PREVIOUS CHALLENGE INSTRUCTIONS
+    document.getElementById("challenge-detail-title").textContent = "";
+   
+    document.getElementById("challenge-detail-content").innerHTML = "";
+   
+    document.getElementById("challenge-detail-title").style.display = "none";
+   
+    document.getElementById("challenge-detail-content").style.display = "none";
+   
     // Clear previous content
     gameContainer.innerHTML = "";
 
@@ -3359,6 +3368,9 @@ function openChallenge(id) {
   }
 
   // NORMAL CHALLENGES: KEEP ORIGINAL FLOW
+  document.getElementById("challenge-detail-title").style.display = "";
+
+  document.getElementById("challenge-detail-content").style.display = "";
   const lang = document.body.dataset.language || "en";
 
   document.getElementById("challenge-detail-title").textContent =
@@ -3535,6 +3547,7 @@ doorPreload.src = galleryAssets.door;
 
 }
 
+
 function startGalleryKeywordGame() {
   const container = document.getElementById("challenge-game-container");
 
@@ -3542,37 +3555,77 @@ function startGalleryKeywordGame() {
 
   const lang = document.body.dataset.language || "en";
 
-  const keywords = [
-    "INTERACTIVE GALLERY",
-    "CULTURAL HERITAGE",
-    "INTANGIBLE"
-  ];
+  const challenge = normalChallenges.find(
+    item => item.id === "penang-history-gallery"
+  );
+
+  const keywords = challenge.keywords.map(item => item[lang]);
+
+  const questions = lang === "en"
+    ? [
+        {
+          before: "1. The museum features an",
+          after: "."
+        },
+        {
+          before: "2. It preserves Penang's",
+          after: "."
+        },
+        {
+          before: "3. Some traditions are considered",
+          after: " heritage."
+        }
+      ]
+    : [
+        {
+          before: "1. 博物馆设有一个",
+          after: "。"
+        },
+        {
+          before: "2. 它保存着槟城的",
+          after: "。"
+        },
+        {
+          before: "3. 一些传统属于",
+          after: "文化遗产。"
+        }
+      ];
 
   const shuffled = [...keywords].sort(() => Math.random() - 0.5);
 
+  const heading = lang === "en"
+    ? "UNLOCK THE GALLERY"
+    : "解锁历史画廊";
+
+  const instruction = lang === "en"
+    ? "Drag the correct keywords into the matching blanks."
+    : "将正确的关键词拖放到对应的空格中。";
+
+  const dropText = lang === "en"
+    ? "DROP HERE"
+    : "拖放至此";
+
   container.innerHTML = `
     <div id="gallery-keyword-game">
-      <h2>UNLOCK THE GALLERY</h2>
-      <p>Drag the correct keywords into the matching blanks.</p>
+      <h2>${heading}</h2>
+      <p>${instruction}</p>
 
       <div class="gallery-question">
-        <p>1. The museum features an
-          <span class="gallery-dropzone" data-answer="INTERACTIVE GALLERY">DROP HERE</span>.
-        </p>
-
-        <p>2. It preserves Penang's
-          <span class="gallery-dropzone" data-answer="CULTURAL HERITAGE">DROP HERE</span>.
-        </p>
-
-        <p>3. Some traditions are considered
-          <span class="gallery-dropzone" data-answer="INTANGIBLE">DROP HERE</span>
-          heritage.
-        </p>
+        ${questions.map((question, index) => `
+          <p>
+            ${question.before}
+            <span class="gallery-dropzone"
+              data-answer="${keywords[index]}">${dropText}</span>
+            ${question.after}
+          </p>
+        `).join("")}
       </div>
 
       <div class="gallery-keyword-bank">
         ${shuffled.map(word => `
-          <div class="gallery-keyword" draggable="true" data-word="${word}">
+          <div class="gallery-keyword"
+            draggable="true"
+            data-word="${word}">
             ${word}
           </div>
         `).join("")}
@@ -3600,9 +3653,9 @@ function startGalleryKeywordGame() {
       event.preventDefault();
 
       const word = event.dataTransfer.getData("text/plain");
-      const keyword = container.querySelector(
-        `.gallery-keyword[data-word="${word}"]`
-      );
+
+      const keyword = [...container.querySelectorAll(".gallery-keyword")]
+        .find(item => item.dataset.word === word);
 
       if (!keyword || zone.dataset.completed === "true") return;
 
@@ -3610,6 +3663,7 @@ function startGalleryKeywordGame() {
         zone.textContent = word;
         zone.dataset.completed = "true";
         zone.classList.add("correct");
+
         keyword.remove();
 
         const allCorrect = [...dropzones].every(
@@ -3645,6 +3699,7 @@ function startGalleryKeywordGame() {
             </div>
           `;
         }
+
       } else {
         message.textContent = lang === "en"
           ? "Not quite! Try another keyword."
