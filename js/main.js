@@ -3369,6 +3369,7 @@ const galleryAssets = {
   logo: getDriveImageUrl("1ySrbbtRh7ZjKQ-UtL6YGw-VrYdKT3qQ0")
 };
 
+
 function startGalleryOpening() {
   const container = document.getElementById("challenge-game-container");
 
@@ -3376,53 +3377,43 @@ function startGalleryOpening() {
 
   container.innerHTML = `
     <div id="gallery-opening">
+
+      <!-- 0–1 SECOND: DOOR -->
       <div class="gallery-door-scene">
         <img
           src="${galleryAssets.door}"
           alt="A woman opening a door"
           class="gallery-door-image"
         />
-        <div class="gallery-opening-text">
-          <h2>TIME TO DISCOVER</h2>
-          <p>Step into the past...</p>
-        </div>
       </div>
 
+      <!-- 1–3 SECONDS: TIME TUNNEL -->
       <div class="gallery-tunnel-scene">
         <div class="gallery-tunnel">
           <div class="gallery-tunnel-track">
-            <img src="${galleryAssets.door}" alt="" />
-            <img src="${galleryAssets.door}" alt="" />
-            <img src="${galleryAssets.door}" alt="" />
-            <img src="${galleryAssets.door}" alt="" />
-            <img src="${galleryAssets.door}" alt="" />
+            ${Array.from({ length: 10 }, (_, index) => `
+              <img src="${galleryAssets.door}" alt="Historical photo ${index + 1}" />
+            `).join("")}
           </div>
         </div>
       </div>
 
+      <!-- 3–4 SECONDS: LOGO -->
       <div class="gallery-logo-scene">
         <img
           src="${galleryAssets.logo}"
           alt="Penang History Gallery Museum"
           class="gallery-logo-image"
         />
-        <h2>DISCOVER THE GALLERY</h2>
-        <button type="button" id="gallery-start-button">
-          START CHALLENGE
-        </button>
       </div>
+
     </div>
   `;
 
-  const startButton = document.getElementById("gallery-start-button");
-
-  if (startButton) {
-    startButton.addEventListener("click", function() {
-      startGalleryKeywordGame();
-    });
-  }
+  setTimeout(function() {
+    startGalleryKeywordGame();
+  }, 4000);
 }
-
 
 function startGalleryKeywordGame() {
   const container = document.getElementById("challenge-game-container");
