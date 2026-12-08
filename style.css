@@ -1484,7 +1484,7 @@ body[data-language="zh"] .lang-en {
   inset: 0;
   z-index: 5;
   overflow: hidden;
-  background: #b87918;
+  background: transparent;
   animation: galleryDoorScene 5s ease forwards;
 }
 
