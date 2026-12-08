@@ -3354,7 +3354,7 @@ function openChallenge(id) {
    
     document.getElementById("challenge-detail-content").innerHTML = "";
    
-    document.getElementById("challenge-detail-title").style.display = "none";
+    document.getElementById("challenge-page-heading").style.display = "none";
    
     document.getElementById("challenge-detail-content").style.display = "none";
    
@@ -3368,6 +3368,8 @@ function openChallenge(id) {
   }
 
   // NORMAL CHALLENGES: KEEP ORIGINAL FLOW
+  document.getElementById("challenge-page-heading").style.display = "";
+   
   document.getElementById("challenge-detail-title").style.display = "";
 
   document.getElementById("challenge-detail-content").style.display = "";
