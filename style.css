@@ -1459,6 +1459,7 @@ body[data-language="zh"] .lang-en {
 }
 
 
+
 /* =================================
    CHALLENGE 02 - GALLERY OPENING
 ================================= */
@@ -1466,106 +1467,39 @@ body[data-language="zh"] .lang-en {
 #gallery-opening {
   position: fixed;
   inset: 0;
-  z-index: 99999;
+  z-index: 999999;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background: #050b18;
-  color: #ffffff;
+  background: #02050d;
+  color: #fff;
   font-family: 'Montserrat', sans-serif;
 }
 
-/* DOOR SCENE: 0–1 SECOND */
+/* SCENE 1 - DOOR */
 
 .gallery-door-scene {
   position: absolute;
   inset: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #050b18;
-  animation: galleryDoorFade 1s ease forwards;
+  z-index: 5;
+  overflow: hidden;
+  background: #02050d;
+  animation: galleryDoorScene 3s ease forwards;
 }
 
 .gallery-door-image {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: galleryDoorZoom 1s ease forwards;
+  animation: galleryDoorZoom 3s ease forwards;
 }
 
-/* TIME TUNNEL: 1–3 SECONDS */
-
-.gallery-tunnel-scene {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 800px;
-  background:
-    radial-gradient(circle, #253b60 0%, #0b1428 45%, #02050d 100%);
-}
-
-.gallery-tunnel {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  transform-style: preserve-3d;
-}
-
-.gallery-tunnel-track {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 35px;
-  width: max-content;
-  height: 100%;
-  animation: galleryTunnelTravel 2s ease-in-out 1s forwards;
-}
-
-.gallery-tunnel-track img {
-  flex-shrink: 0;
-  width: 280px;
-  height: 380px;
-  object-fit: cover;
-  border: 3px solid #d6b45c;
-  box-shadow: 0 0 35px rgba(230, 195, 106, 0.5);
-  transform: rotateY(-12deg);
-}
-
-/* LOGO: 3–4 SECONDS */
-
-.gallery-logo-scene {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #050b18;
-  opacity: 0;
-  animation: galleryLogoReveal 1s ease 3s forwards;
-}
-
-.gallery-logo-image {
-  width: min(75%, 420px);
-  max-height: 300px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 25px rgba(230, 195, 106, 0.65));
-}
-
-/* ANIMATIONS */
-
-@keyframes galleryDoorFade {
-  from {
+@keyframes galleryDoorScene {
+  0%, 65% {
     opacity: 1;
     visibility: visible;
   }
-  to {
+  100% {
     opacity: 0;
     visibility: hidden;
   }
@@ -1576,26 +1510,193 @@ body[data-language="zh"] .lang-en {
     transform: scale(1);
   }
   to {
-    transform: scale(1.2);
+    transform: scale(1.35);
   }
 }
 
-@keyframes galleryTunnelTravel {
-  from {
-    transform: translateX(0) scale(0.7);
-  }
-  to {
-    transform: translateX(-65%) scale(1.5);
-  }
+/* SCENE 2 - TIME TUNNEL */
+
+.gallery-tunnel-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1000px;
+  background:
+    radial-gradient(ellipse at center,
+      #344d70 0%,
+      #14243e 35%,
+      #050b18 75%,
+      #01030a 100%);
+  animation: galleryTunnelReveal 1.5s ease 2.2s both;
 }
 
-@keyframes galleryLogoReveal {
+.gallery-tunnel-light {
+  position: absolute;
+  width: 35vw;
+  height: 35vw;
+  max-width: 450px;
+  max-height: 450px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(178, 207, 255, 0.12);
+  filter: blur(70px);
+  box-shadow: 0 0 100px rgba(140, 185, 255, 0.2);
+}
+
+.gallery-tunnel-track {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+/* HISTORICAL PHOTO CARDS */
+
+.gallery-history-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(150px, 23vw, 300px);
+  height: clamp(190px, 29vw, 380px);
+  object-fit: cover;
+  border: 3px solid #d6b45c;
+  border-radius: 5px;
+  box-shadow:
+    0 0 20px rgba(230, 195, 106, 0.3),
+    0 15px 45px rgba(0, 0, 0, 0.6);
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
+  animation: galleryPhotoTravel 5s linear infinite;
+  animation-delay: var(--card-delay);
+  will-change: transform, opacity;
+}
+
+/* LEFT AND RIGHT PERSPECTIVE */
+
+.gallery-history-card:nth-child(odd) {
+  transform-origin: center;
+}
+
+.gallery-history-card:nth-child(even) {
+  transform-origin: center;
+}
+
+.gallery-tunnel-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right,
+      rgba(0, 0, 0, 0.65),
+      transparent 20%,
+      transparent 80%,
+      rgba(0, 0, 0, 0.65)),
+    radial-gradient(ellipse at center,
+      transparent 35%,
+      rgba(0, 0, 0, 0.55) 100%);
+}
+
+@keyframes galleryTunnelReveal {
   from {
     opacity: 0;
-    transform: scale(0.75);
   }
   to {
     opacity: 1;
+  }
+}
+
+/* PHOTOS MOVE FROM DISTANCE TOWARDS CAMERA */
+
+@keyframes galleryPhotoTravel {
+  0% {
+    opacity: 0;
+    transform:
+      translate3d(
+        calc(-50% + var(--card-x) * 0.15),
+        calc(-50% + var(--card-y) * 0.15),
+        -1100px
+      )
+      rotateY(var(--card-angle))
+      scale(0.15);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate3d(
+        calc(-50% + var(--card-x)),
+        calc(-50% + var(--card-y)),
+        450px
+      )
+      rotateY(var(--card-angle))
+      scale(1.8);
+  }
+}
+
+/* SCENE 3 - MUSEUM LOGO */
+
+.gallery-logo-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle,
+      #243c5c 0%,
+      #081326 65%,
+      #02050d 100%);
+  opacity: 0;
+  visibility: hidden;
+  animation: galleryLogoReveal 2s ease 9.5s forwards;
+}
+
+.gallery-logo-image {
+  width: min(75%, 480px);
+  max-height: 65vh;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 20px rgba(230, 195, 106, 0.55))
+    drop-shadow(0 0 50px rgba(230, 195, 106, 0.25));
+}
+
+@keyframes galleryLogoReveal {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.7);
+  }
+
+  100% {
+    opacity: 1;
+    visibility: visible;
     transform: scale(1);
+  }
+}
+
+/* MOBILE ADJUSTMENT */
+
+@media (max-width: 600px) {
+  .gallery-history-card {
+    width: 155px;
+    height: 205px;
+  }
+
+  .gallery-tunnel-scene {
+    perspective: 700px;
+  }
+
+  .gallery-logo-image {
+    width: 85%;
   }
 }
