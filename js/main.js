@@ -3366,9 +3366,22 @@ function getDriveImageUrl(fileId) {
 // Challenge 02 opening assets
 const galleryAssets = {
   door: "https://drive.google.com/thumbnail?id=1h0V0jU-JqF9VfaHfhrOwcPestaIX0M7w&sz=w1000",
-  logo: "https://drive.google.com/thumbnail?id=1ySrbbtRh7ZjKQ-UtL6YGw-VrYdKT3qQ0&sz=w1000"
-};
 
+  logo: "https://drive.google.com/thumbnail?id=1ySrbbtRh7ZjKQ-UtL6YGw-VrYdKT3qQ0&sz=w1000",
+
+  history: [
+    "1NW4ul9z282HqLrbYOT93X3Lyt2wxNF6f",
+    "1pw4wIAr72J0s95hAQwCorXUspvNEBldf",
+    "1AyKoKR7qhSGqWMzSxow62Cc0AnQb44g-",
+    "1mRXtAgOeslSbWwKM9Jd5xRCOw3wauEcO",
+    "1Z5uFmijSaFuINgDzHP5l93ic74ZXQA-x",
+    "1y2Ug55rV8SLO38TPDJ9JpOuRJfiwetYR",
+    "1M3puf56o9ROBpXycHYL1Xpc8Iu8z2wwd",
+    "10WtpKbWN1vDmgi5YczR2oZ3iZb_cph_D",
+    "1ESQtbD8ClnmjcMWcfknOFhBuqRnwDuTG",
+    "1rdslaMtcPzlLwQUbNqqE89W34HJf96iJ"
+  ].map(id => `https://drive.google.com/thumbnail?id=${id}&sz=w1000`)
+};
 
 function startGalleryOpening() {
   const container = document.getElementById("challenge-game-container");
