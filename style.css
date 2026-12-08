@@ -1422,3 +1422,38 @@ body[data-language="zh"] .lang-en {
   color: var(--white);
   font-weight: 600;
 }
+
+/* =====================================
+   CHALLENGES PAGE - DARK NAVY THEME
+===================================== */
+
+#challenges-page.page {
+  background: #071426 !important;
+  color: #f7f5ef !important;
+}
+
+#challenges-page .page-heading h2 {
+  color: #f1d99e !important;
+}
+
+#challenges-page .page-heading p {
+  color: #aab4c2 !important;
+}
+
+#challenges-page .challenge-list {
+  background: transparent !important;
+}
+
+#challenges-page .challenge-card {
+  background: linear-gradient(145deg, #10233c, #071426) !important;
+  color: #f7f5ef !important;
+  border: 1px solid rgba(215,180,106,.55) !important;
+}
+
+#challenges-page .challenge-name {
+  color: #f7f5ef !important;
+}
+
+#challenges-page .challenge-number {
+  color: #d7b46a !important;
+}
