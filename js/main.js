@@ -141,10 +141,24 @@ function setLanguage(lang) {
 // 4. LANGUAGE BUTTONS
 document.getElementById("lang-en").addEventListener("click", function() {
   setLanguage("en");
+
+  if (
+    document.getElementById("challenge-detail-page").style.display !== "none" &&
+    currentChallengeId !== ""
+  ) {
+    openChallenge(currentChallengeId);
+  }
 });
 
 document.getElementById("lang-zh").addEventListener("click", function() {
   setLanguage("zh");
+
+  if (
+    document.getElementById("challenge-detail-page").style.display !== "none" &&
+    currentChallengeId !== ""
+  ) {
+    openChallenge(currentChallengeId);
+  }
 });
 
 
@@ -3207,6 +3221,8 @@ function sriTgFinish(success) {
   }
 }
 
+let currentChallengeId = "";
+
 // NORMAL CHALLENGES
 const normalChallenges = [
   {
@@ -3268,7 +3284,7 @@ function openChallenge(id) {
   });
 
   if (!challenge) return;
-
+  currentChallengeId = id;
   const lang = document.body.dataset.language || "en";
 
   document.getElementById("challenge-detail-title").textContent =
