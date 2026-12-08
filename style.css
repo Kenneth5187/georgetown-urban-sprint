@@ -1827,7 +1827,7 @@ body[data-language="zh"] .lang-en {
 
 /* Scene 1: Door photo */
 .gallery-door-scene {
-  background: transparent;
+  background: #02050d;
   animation: none;
 }
 
