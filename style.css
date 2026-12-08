@@ -1821,3 +1821,52 @@ body[data-language="zh"] .lang-en {
     width: 85%;
   }
 }
+
+
+/* ===== SEQUENCE CONTROL ===== */
+
+/* Scene 1: Door photo */
+.gallery-door-scene {
+  background: transparent;
+  animation: none;
+}
+
+.gallery-door-scene::after {
+  animation: none;
+}
+
+.gallery-door-scene.gold-start::after {
+  animation: galleryGoldBurst 2.8s ease-out forwards;
+}
+
+.gallery-door-scene.fade-out {
+  animation: galleryDoorFade 0.5s ease forwards;
+}
+
+@keyframes galleryDoorFade {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* Scene 2: Tunnel stays hidden until called */
+.gallery-tunnel-scene {
+  opacity: 0;
+  animation: none;
+}
+
+.gallery-tunnel-scene.show {
+  animation: galleryTunnelReveal 0.5s ease forwards;
+}
+
+/* Scene 3: Logo stays hidden until called */
+.gallery-logo-scene {
+  opacity: 0;
+  visibility: hidden;
+  animation: none;
+}
+
+.gallery-logo-scene.show {
+  animation: galleryLogoReveal 1.2s ease forwards;
+}
