@@ -3365,8 +3365,8 @@ function getDriveImageUrl(fileId) {
 
 // Challenge 02 opening assets
 const galleryAssets = {
-  door: "https://drive.google.com/uc?export=view&id=1h0V0jU-JqF9VfaHfhrOwcPestaIX0M7w",
-  logo: "https://drive.google.com/file/d/1ySrbbtRh7ZjKQ-UtL6YGw-VrYdKT3qQ0/view"
+  door: "https://drive.google.com/thumbnail?id=1h0V0jU-JqF9VfaHfhrOwcPestaIX0M7w&sz=w1000",
+  logo: "https://drive.google.com/thumbnail?id=1ySrbbtRh7ZjKQ-UtL6YGw-VrYdKT3qQ0&sz=w1000"
 };
 
 
