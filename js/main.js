@@ -3563,35 +3563,36 @@ function startGalleryKeywordGame() {
 
   const keywords = challenge.keywords.map(item => item[lang]);
 
-  const questions = lang === "en"
-    ? [
-        {
-          before: "1. The museum features an",
-          after: "."
-        },
-        {
-          before: "2. It preserves Penang's",
-          after: "."
-        },
-        {
-          before: "3. Some traditions are considered",
-          after: " heritage."
-        }
-      ]
-    : [
-        {
-          before: "1. 博物馆设有一个",
-          after: "。"
-        },
-        {
-          before: "2. 它保存着槟城的",
-          after: "。"
-        },
-        {
-          before: "3. 一些传统属于",
-          after: "文化遗产。"
-        }
-      ];
+  
+const article = lang === "en"
+  ? `
+    <p>
+      Penang History Gallery is an
+      <span class="gallery-dropzone" data-answer="${keywords[0]}">DROP HERE</span>
+      that takes visitors on a journey through 171 years of Penang's rich history and
+      <span class="gallery-dropzone" data-answer="${keywords[1]}">DROP HERE</span>.
+    </p>
+
+    <p>
+      Visitors can explore historical scenes, discover wartime stories, play traditional games and experience workshops that preserve
+      <span class="gallery-dropzone" data-answer="${keywords[2]}">DROP HERE</span>
+      cultural heritage.
+    </p>
+  `
+  : `
+    <p>
+      槟城历史画廊是一座
+      <span class="gallery-dropzone" data-answer="${keywords[0]}">拖放至此</span>，
+      带领访客展开一段穿越时光的旅程，探索槟城171年的悠久历史与
+      <span class="gallery-dropzone" data-answer="${keywords[1]}">拖放至此</span>。
+    </p>
+
+    <p>
+      访客可以探索历史场景、了解战时故事、体验传统游戏，以及参与保存
+      <span class="gallery-dropzone" data-answer="${keywords[2]}">拖放至此</span>
+      文化遗产的工作坊。
+    </p>
+  `;
 
   const shuffled = [...keywords].sort(() => Math.random() - 0.5);
 
@@ -3613,7 +3614,8 @@ function startGalleryKeywordGame() {
       <p>${instruction}</p>
 
       <div class="gallery-question">
-        ${questions.map((question, index) => `
+        ${article}
+      </div>
           <p>
             ${question.before}
             <span class="gallery-dropzone"
