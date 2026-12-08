@@ -3493,21 +3493,45 @@ function startGalleryOpening() {
 
   `;
 
-  // ADD DIRECTLY TO THE WHOLE WEBSITE
+  
+// WAIT FOR THE DOOR PHOTO TO LOAD FIRST
+const doorPreload = new Image();
+
+function beginGallerySequence() {
+
   document.body.appendChild(intro);
 
-  // AUTOMATICALLY ENTER THE KEYWORD GAME
+  const door = intro.querySelector(".gallery-door-scene");
+  const tunnel = intro.querySelector(".gallery-tunnel-scene");
+  const logo = intro.querySelector(".gallery-logo-scene");
+
+  // 0.8s: Start golden light
   setTimeout(() => {
+    door.classList.add("gold-start");
+  }, 800);
 
-    const opening = document.getElementById("gallery-opening");
+  // 3.6s: Gold finishes, tunnel appears
+  setTimeout(() => {
+    door.classList.add("fade-out");
+    tunnel.classList.add("show");
+  }, 3600);
 
-    if (opening) {
-      opening.remove();
-    }
+  // 6.6s: Historical photos finish, logo appears
+  setTimeout(() => {
+    tunnel.classList.remove("show");
+    logo.classList.add("show");
+  }, 6600);
 
+  // 8.6s: Enter keyword game
+  setTimeout(() => {
+    intro.remove();
     startGalleryKeywordGame();
+  }, 8600);
+}
 
-  }, 6000);
+doorPreload.onload = beginGallerySequence;
+doorPreload.onerror = beginGallerySequence;
+doorPreload.src = galleryAssets.door;
 
 }
 
