@@ -3347,4 +3347,70 @@ function openChallenge(id) {
   `;
 
   showPage("challenge-detail-page");
+   
+  const gameContainer = document.getElementById("challenge-game-container");
+
+  if (gameContainer) {
+    gameContainer.innerHTML = "";
+  }
+
+  if (id === "penang-history-gallery") {
+    startGalleryOpening();
+  }  
+}
+
+function getDriveImageUrl(fileId) {
+  return `https://drive.google.com/uc?export=view&id=${fileId}`;
+}
+
+// Challenge 02 opening assets
+const galleryAssets = {
+  door: getDriveImageUrl("1h0V0jU-JqF9VfaHfhrOwcPestaIX0M7w"),
+  logo: getDriveImageUrl("1ySrbbtRh7ZjKQ-UtL6YGw-VrYdKT3qQ0")
+};
+
+function startGalleryOpening() {
+  const container = document.getElementById("challenge-game-container");
+
+  if (!container) return;
+
+  container.innerHTML = `
+    <div id="gallery-opening">
+      <div class="gallery-door-scene">
+        <img
+          src="${galleryAssets.door}"
+          alt="A woman opening a door"
+          class="gallery-door-image"
+        />
+        <div class="gallery-opening-text">
+          <h2>TIME TO DISCOVER</h2>
+          <p>Step into the past...</p>
+        </div>
+      </div>
+
+      <div class="gallery-tunnel-scene">
+        <div class="gallery-tunnel">
+          <div class="gallery-tunnel-track">
+            <img src="${galleryAssets.door}" alt="" />
+            <img src="${galleryAssets.door}" alt="" />
+            <img src="${galleryAssets.door}" alt="" />
+            <img src="${galleryAssets.door}" alt="" />
+            <img src="${galleryAssets.door}" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-logo-scene">
+        <img
+          src="${galleryAssets.logo}"
+          alt="Penang History Gallery Museum"
+          class="gallery-logo-image"
+        />
+        <h2>DISCOVER THE GALLERY</h2>
+        <button type="button" id="gallery-start-button">
+          START CHALLENGE
+        </button>
+      </div>
+    </div>
+  `;
 }
