@@ -3331,16 +3331,28 @@ function openChallenge(id) {
 
   currentChallengeId = id;
 
-  // CHALLENGE 02: GO DIRECTLY TO OPENING
+  // CHALLENGE 02: FULLSCREEN OPENING DIRECTLY
   if (id === "penang-history-gallery") {
     const gameContainer = document.getElementById("challenge-game-container");
 
-    if (gameContainer) {
-      gameContainer.innerHTML = "";
+    if (!gameContainer) return;
+
+    // Hide all normal pages first
+    pages.forEach(function(page) {
+      page.style.display = "none";
+    });
+
+    // Show the challenge page as the fullscreen host
+    const detailPage = document.getElementById("challenge-detail-page");
+
+    if (detailPage) {
+      detailPage.style.display = "block";
     }
 
-    showPage("challenge-detail-page");
+    // Clear previous content
+    gameContainer.innerHTML = "";
 
+    // Start the opening effect immediately
     startGalleryOpening();
 
     return;
