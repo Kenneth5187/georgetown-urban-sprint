@@ -1566,7 +1566,7 @@ body[data-language="zh"] .lang-en {
       #251707 22%,
       #090704 55%,
       #010101 100%);
-  animation: galleryTunnelReveal 1.5s ease 2.2s both;
+  animation: galleryTunnelReveal 1.5s ease 1.5s both;
 }
 
 /* OUTER ROTATING ENERGY RING */
@@ -1670,7 +1670,7 @@ body[data-language="zh"] .lang-en {
     0 15px 45px rgba(0, 0, 0, 0.6);
   backface-visibility: hidden;
   transform-style: preserve-3d;
-  animation: galleryPhotoTravel 5s linear infinite;
+  animation: galleryPhotoTravel 3s linear infinite;
   animation-delay: var(--card-delay);
   will-change: transform, opacity;
 }
@@ -1793,7 +1793,7 @@ body[data-language="zh"] .lang-en {
       #02050d 100%);
   opacity: 0;
   visibility: hidden;
-  animation: galleryLogoReveal 2s ease 9.5s forwards;
+  animation: galleryLogoReveal 2s ease 4s forwards;
 }
 
 .gallery-logo-image {
