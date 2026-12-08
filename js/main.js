@@ -3388,29 +3388,91 @@ function startGalleryOpening() {
 
   if (!container) return;
 
-  container.innerHTML = `
-    <div id="gallery-opening" style="
-      position: fixed;
-      inset: 0;
-      z-index: 999999;
-      width: 100vw;
-      height: 100vh;
-      background: #050b18;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    ">
-      <img
-        src="https://drive.google.com/thumbnail?id=1h0V0jU-JqF9VfaHfhrOwcPestaIX0M7w&sz=w1000"
-        alt="Gallery Cover"
-        style="
-          width: 100%;
-          height: 100%;
-          object-fit: contain;
-        "
-      />
-    </div>
-  `;
+  // PRELOAD ALL IMAGES
+  const allImages = [
+    galleryAssets.door,
+    galleryAssets.logo,
+    ...galleryAssets.history
+  ];
+
+  const preloadImages = allImages.map(src => {
+    return new Promise(resolve => {
+      const img = new Image();
+      img.onload = resolve;
+      img.onerror = resolve;
+      img.src = src;
+    });
+  });
+
+  Promise.all(preloadImages).then(() => {
+
+    // CREATE THE 10 HISTORICAL PHOTO CARDS
+    const historyCards = galleryAssets.history.map((src, index) => {
+      const isLeft = index % 2 === 0;
+
+      const side = isLeft ? "-430px" : "430px";
+      const angle = isLeft ? "32deg" : "-32deg";
+      const vertical = (index % 3 - 1) * 70;
+
+      return `
+        <img
+          src="${src}"
+          alt="Penang Historical Photo ${index + 1}"
+          class="gallery-history-card"
+          style="
+            --card-x: ${side};
+            --card-y: ${vertical}px;
+            --card-angle: ${angle};
+            --card-delay: -${index * 0.8}s;
+          "
+        />
+      `;
+    }).join("");
+
+    // DISPLAY OPENING SEQUENCE
+    container.innerHTML = `
+      <div id="gallery-opening">
+
+        <!-- SCENE 1: OPEN THE DOOR -->
+        <div class="gallery-door-scene">
+          <img
+            src="${galleryAssets.door}"
+            alt="A woman opening a door"
+            class="gallery-door-image"
+          />
+        </div>
+
+        <!-- SCENE 2: TRAVEL THROUGH HISTORY -->
+        <div class="gallery-tunnel-scene">
+
+          <div class="gallery-tunnel-light"></div>
+
+          <div class="gallery-tunnel-track">
+            ${historyCards}
+          </div>
+
+          <div class="gallery-tunnel-vignette"></div>
+
+        </div>
+
+        <!-- SCENE 3: MUSEUM LOGO -->
+        <div class="gallery-logo-scene">
+          <img
+            src="${galleryAssets.logo}"
+            alt="Penang History Gallery Museum"
+            class="gallery-logo-image"
+          />
+        </div>
+
+      </div>
+    `;
+
+    // AUTOMATICALLY ENTER THE KEYWORD GAME
+    setTimeout(() => {
+      startGalleryKeywordGame();
+    }, 12000);
+
+  });
 }
 
 function startGalleryKeywordGame() {
