@@ -3328,7 +3328,25 @@ function openChallenge(id) {
   });
 
   if (!challenge) return;
+
   currentChallengeId = id;
+
+  // CHALLENGE 02: GO DIRECTLY TO OPENING
+  if (id === "penang-history-gallery") {
+    const gameContainer = document.getElementById("challenge-game-container");
+
+    if (gameContainer) {
+      gameContainer.innerHTML = "";
+    }
+
+    showPage("challenge-detail-page");
+
+    startGalleryOpening();
+
+    return;
+  }
+
+  // NORMAL CHALLENGES: KEEP ORIGINAL FLOW
   const lang = document.body.dataset.language || "en";
 
   document.getElementById("challenge-detail-title").textContent =
@@ -3347,16 +3365,12 @@ function openChallenge(id) {
   `;
 
   showPage("challenge-detail-page");
-   
+
   const gameContainer = document.getElementById("challenge-game-container");
 
   if (gameContainer) {
     gameContainer.innerHTML = "";
   }
-
-  if (id === "penang-history-gallery") {
-    startGalleryOpening();
-  }  
 }
 
 function getDriveImageUrl(fileId) {
