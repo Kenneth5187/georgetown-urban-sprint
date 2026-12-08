@@ -1514,41 +1514,106 @@ body[data-language="zh"] .lang-en {
   }
 }
 
-/* SCENE 2 - TIME TUNNEL */
+
+/* SCENE 2 - GOLDEN TIME VORTEX */
 
 .gallery-tunnel-scene {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  perspective: 1000px;
+  perspective: 1200px;
   background:
     radial-gradient(ellipse at center,
-      #344d70 0%,
-      #14243e 35%,
-      #050b18 75%,
-      #01030a 100%);
+      #6b4618 0%,
+      #251707 22%,
+      #090704 55%,
+      #010101 100%);
   animation: galleryTunnelReveal 1.5s ease 2.2s both;
 }
 
+/* OUTER ROTATING ENERGY RING */
+
+.gallery-tunnel-scene::before {
+  content: "";
+  position: absolute;
+  width: 75vmin;
+  height: 75vmin;
+  left: 50%;
+  top: 50%;
+  border: 3px solid rgba(255, 211, 125, 0.65);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 15px #ffcc70,
+    0 0 35px rgba(255, 166, 47, 0.8),
+    0 0 80px rgba(255, 145, 20, 0.5),
+    inset 0 0 30px rgba(255, 190, 80, 0.45);
+  animation:
+    galleryVortexSpin 8s linear infinite,
+    galleryVortexPulse 3s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+/* ROTATING PARTICLES AND INNER RINGS */
+
+.gallery-tunnel-scene::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background:
+    radial-gradient(circle, transparent 18%, rgba(255, 194, 91, 0.08) 19%, transparent 20%),
+    radial-gradient(circle, transparent 28%, rgba(255, 211, 130, 0.12) 28.5%, transparent 29%),
+    radial-gradient(circle, transparent 38%, rgba(255, 166, 50, 0.1) 38.5%, transparent 39%),
+    radial-gradient(circle at 20% 30%, #fff2c0 0 1px, transparent 2px),
+    radial-gradient(circle at 70% 20%, #ffca70 0 2px, transparent 3px),
+    radial-gradient(circle at 40% 75%, #fff0c2 0 1px, transparent 2px),
+    radial-gradient(circle at 85% 65%, #ffb84d 0 2px, transparent 3px),
+    radial-gradient(circle at 15% 80%, #ffd98e 0 1px, transparent 2px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    180px 180px,
+    230px 230px,
+    160px 160px,
+    210px 210px,
+    190px 190px;
+  animation: galleryVortexParticles 18s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* CENTRAL LIGHT */
+
 .gallery-tunnel-light {
   position: absolute;
-  width: 35vw;
-  height: 35vw;
-  max-width: 450px;
-  max-height: 450px;
+  width: 45vw;
+  height: 45vw;
+  max-width: 550px;
+  max-height: 550px;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: rgba(178, 207, 255, 0.12);
-  filter: blur(70px);
-  box-shadow: 0 0 100px rgba(140, 185, 255, 0.2);
+  background: radial-gradient(circle,
+    #fff8d9 0%,
+    #ffd47a 5%,
+    rgba(255, 166, 44, 0.65) 18%,
+    rgba(255, 130, 20, 0.2) 40%,
+    transparent 70%);
+  filter: blur(25px);
+  box-shadow: 0 0 100px rgba(255, 174, 54, 0.6);
+  animation: galleryCorePulse 2s ease-in-out infinite alternate;
+  z-index: 2;
 }
+
+/* HISTORICAL PHOTO TRACK */
 
 .gallery-tunnel-track {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
+  z-index: 3;
 }
 
 /* HISTORICAL PHOTO CARDS */
@@ -1572,37 +1637,73 @@ body[data-language="zh"] .lang-en {
   will-change: transform, opacity;
 }
 
-/* LEFT AND RIGHT PERSPECTIVE */
-
-.gallery-history-card:nth-child(odd) {
-  transform-origin: center;
-}
-
+.gallery-history-card:nth-child(odd),
 .gallery-history-card:nth-child(even) {
   transform-origin: center;
 }
+
+/* DARK EDGES AND LIGHT FOCUS */
 
 .gallery-tunnel-vignette {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(to right,
-      rgba(0, 0, 0, 0.65),
-      transparent 20%,
-      transparent 80%,
-      rgba(0, 0, 0, 0.65)),
     radial-gradient(ellipse at center,
-      transparent 35%,
-      rgba(0, 0, 0, 0.55) 100%);
+      transparent 20%,
+      rgba(0, 0, 0, 0.2) 55%,
+      rgba(0, 0, 0, 0.85) 100%);
+  z-index: 4;
 }
 
+/* REVEAL TUNNEL */
+
 @keyframes galleryTunnelReveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ROTATING VORTEX */
+
+@keyframes galleryVortexSpin {
   from {
-    opacity: 0;
+    transform: translate(-50%, -50%) rotate(0deg) rotateX(62deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg) rotateX(62deg);
+  }
+}
+
+@keyframes galleryVortexPulse {
+  from {
+    box-shadow:
+      0 0 15px #ffcc70,
+      0 0 35px rgba(255, 166, 47, 0.5),
+      0 0 80px rgba(255, 145, 20, 0.3),
+      inset 0 0 30px rgba(255, 190, 80, 0.3);
+  }
+  to {
+    box-shadow:
+      0 0 30px #fff0bd,
+      0 0 65px rgba(255, 166, 47, 0.9),
+      0 0 120px rgba(255, 145, 20, 0.7),
+      inset 0 0 50px rgba(255, 220, 150, 0.7);
+  }
+}
+
+@keyframes galleryVortexParticles {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1.15); }
+}
+
+@keyframes galleryCorePulse {
+  from {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.8);
   }
   to {
     opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
   }
 }
 
@@ -1621,13 +1722,9 @@ body[data-language="zh"] .lang-en {
       scale(0.15);
   }
 
-  15% {
-    opacity: 1;
-  }
+  15% { opacity: 1; }
 
-  65% {
-    opacity: 1;
-  }
+  65% { opacity: 1; }
 
   100% {
     opacity: 0;
