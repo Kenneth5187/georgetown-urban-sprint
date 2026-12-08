@@ -3389,7 +3389,7 @@ function startGalleryOpening() {
       justify-content: center;
     ">
       <img
-        src="${galleryAssets.door}"
+        src="https://drive.google.com/thumbnail?id=1h0V0jU-JqF9VfaHfhrOwcPestaIX0M7w&sz=w1000"
         alt="Gallery Cover"
         style="
           width: 100%;
