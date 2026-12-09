@@ -3562,7 +3562,7 @@ function startGalleryOpening() {
        autoplay
        muted
        playsinline
-       preload="auto"
+       preload="metadata"
      >
        <source
          src="https://www.dropbox.com/scl/fi/44xih2nzjrmiu3mh3je0t/eeae5c03-a8ea-4ea3-aeaa-d7ab050868a1.mp4?rlkey=n9d42pwngcgb84c5l1nv573m3&st=6wxmx389&raw=1"
