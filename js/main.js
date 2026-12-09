@@ -3411,7 +3411,7 @@ const normalChallenges = [
 
   {
     id: "penang-history-gallery",
-    en: "Penang History Gallery Museum",
+    en: "penang history gallery",
     zh: "槟城历史体验馆",
     type: "interactive-gallery",
 
@@ -3814,7 +3814,7 @@ function startGalleryOpening() {
     <div class="gallery-logo-scene">
       <img
         src="${galleryAssets.logo}"
-        alt="Penang History Gallery Museum"
+        alt="penang history gallery"
         class="gallery-logo-image"
       />
     </div>
