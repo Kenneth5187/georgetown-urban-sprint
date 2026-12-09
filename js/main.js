@@ -3889,48 +3889,53 @@ const article = lang === "en"
         );
 
         if (allCorrect) {
-          container.innerHTML = `
-            <div id="gallery-museum-intro">
-              <h2>${lang === "en" ? "WHAT IS THIS PLACE?" : "这是什么地方？"}</h2>
 
-              ${
-                lang === "en"
-                  ? `
-                    <p>Penang History Gallery is an interactive gallery that takes you on a journey through 171 years of Penang’s rich history and cultural heritage.</p>
-                    <p>Step back in time as you explore life-sized historical scenes, discover wartime stories, play traditional games, experience intangible cultural heritage workshops, and even step inside an old tram.</p>
-                    <p>Relive the past and rediscover the stories that shaped Penang.</p>
-                    <p>You don’t just learn about Penang. You walk into its story.</p>
-                  `
-                  : `
-                    <p>槟城历史体验馆是一座互动式展馆，带领你展开一段穿越时光的旅程，探索槟城171年的悠久历史与丰富文化遗产。</p>
-                    <p>踏入时光，探索真实比例的历史场景，了解战时故事，体验传统游戏，参与非物质文化遗产工作坊，甚至走进一辆旧式电车。</p>
-                    <p>重温过去，重新发现那些塑造槟城今日面貌的历史故事。</p>
-                    <p>你不只是认识槟城，而是真正走进它的故事。</p>
-                  `
-              }
-
-               <div class="gallery-gm-reminder">
-                 ${
-                   lang === "en"
-                     ? `
-                       <p><strong>SHARE YOUR GALLERY EXPERIENCE!</strong></p>
-                       <p>After reading the museum introduction, your team must publish a social media post using:</p>
-                       <p><strong>#PenangHistoryGallery</strong></p>
-                       <p><strong>#GeorgetownUrbanSprint</strong></p>
-                       <p><strong>@traveloopmy</strong></p>
-                       <p>The Game Master will verify that your team has published the post.</p>
-                     `
-                     : `
-                       <p><strong>分享你们的历史体验！</strong></p>
-                       <p>阅读完博物馆介绍后，队伍必须发布社交媒体贴文，并使用以下指定标签：</p>
-                       <p><strong>#PenangHistoryGallery</strong></p>
-                       <p><strong>#GeorgetownUrbanSprint</strong></p>
-                       <p><strong>@traveloopmy</strong></p>
-                       <p>游戏管理员（GM）将负责确认队伍是否已经发布贴文。</p>
-                     `
-                 }
-               </div>
-            </div>
+         container.innerHTML = `
+           <div id="gallery-museum-intro" class="gallery-scroll">
+             <div class="gallery-scroll-content">
+         
+               <h2>WHAT IS THIS PLACE?</h2>
+         
+               ${
+                 lang === "en"
+                   ? `
+                     <p>Penang History Gallery is an interactive gallery that takes you on a journey through 171 years of Penang’s rich history and cultural heritage.</p>
+         
+                     <p>Step back in time as you explore life-sized historical scenes, discover wartime stories, play traditional games, experience intangible cultural heritage workshops, and even step inside an old tram.</p>
+         
+                     <p>Relive the past and rediscover the stories that shaped Penang.</p>
+         
+                     <p><em>You don’t just learn about Penang. You walk into its story.</em></p>
+         
+                     <h3>SHARE YOUR GALLERY EXPERIENCE!</h3>
+                     <p>After reading the museum introduction, your team must publish a social media post using:</p>
+                   `
+                   : `
+                     <p>槟城历史体验馆是一座互动式展馆，带领你展开一段穿越时光的旅程，探索槟城171年的悠久历史与丰富文化遗产。</p>
+         
+                     <p>踏入时光，探索真实比例的历史场景，了解战时故事，体验传统游戏，参与非物质文化遗产工作坊，甚至走进一辆旧式电车。</p>
+         
+                     <p>重温过去，重新发现那些塑造槟城今日面貌的历史故事。</p>
+         
+                     <p><em>你不只是认识槟城，而是真正走进它的故事。</em></p>
+         
+                     <h3>分享你们的历史体验！</h3>
+                     <p>阅读完博物馆介绍后，队伍必须发布社交媒体贴文，并使用以下指定标签：</p>
+                   `
+               }
+         
+               <p><strong>#PenangHistoryGallery</strong></p>
+               <p><strong>#GeorgetownUrbanSprint</strong></p>
+               <p><strong>@traveloopmy</strong></p>
+         
+               <p>
+                 ${lang === "en"
+                   ? "The Game Master will verify that your team has published the post."
+                   : "游戏管理员（GM）将确认队伍是否已经发布贴文。"}
+               </p>
+         
+             </div>
+           </div>
           `;
         }
 
