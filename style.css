@@ -2056,3 +2056,10 @@ body[data-language="zh"] .lang-en {
     font-size: 15px;
   }
 }
+
+.gallery-door-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
