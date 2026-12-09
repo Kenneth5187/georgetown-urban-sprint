@@ -3717,10 +3717,10 @@ function startGalleryOpening() {
        door.classList.add("fade-out");
        tunnel.classList.add("show");
    
-       setTimeout(() => {
-         tunnel.classList.remove("show");
-         logo.classList.add("show");
-       }, 3000);
+      setTimeout(() => {
+        tunnel.classList.add("fade-out");
+        logo.classList.add("show");
+      }, 3000);
    
        setTimeout(() => {
          intro.remove();
