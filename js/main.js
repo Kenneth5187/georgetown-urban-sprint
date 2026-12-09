@@ -3500,10 +3500,8 @@ function openChallenge(id) {
      <img
        src="${challenge.image}"
        alt="${challenge.en}"
-       referrerpolicy="no-referrer"
-       onload="console.log('Sole Mates image loaded')"
-       onerror="console.error('Sole Mates image failed to load:', this.src)"
-       style="width:100%; height:auto; max-width:600px; display:block; margin:15px auto;"
+       onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb&sz=w1000';"
+       style="width:100%; max-width:600px; height:auto; border-radius:12px; margin:15px auto; display:block;"
      >
    ` : ""}
 
