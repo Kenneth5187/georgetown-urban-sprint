@@ -3533,6 +3533,33 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
      },
      image: "https://drive.google.com/thumbnail?id=1w0PW9ORuHkM95jTCAUXJwWrdh00UoL21&sz=w1000"
    },
+   {
+     id: "mystery-describer",
+     en: "Mystery Describer",
+     zh: "神秘物品猜猜看",
+     instructions: {
+       en: [
+         "The team selects the first player to draw a mystery card.",
+         "The selected player must describe the item using words only, without mentioning its actual name.",
+         "The other team members must guess what the item is.",
+         "If the team cannot guess correctly, the player may skip the card and draw another one.",
+         "Once an item is guessed correctly, one of the players who guessed it must take the next turn as the describer.",
+         "The team must not repeat any previously drawn or correctly guessed items."
+       ],
+       zh: [
+         "队伍选出第一位队员抽取一张神秘卡。",
+         "抽卡的队员只能通过语言描述卡片上的内容，不得直接说出物品名称。",
+         "其余队员必须猜出该物品是什么。",
+         "如果队伍无法猜出正确答案，该队员可以跳过该卡，并重新抽取另一张。",
+         "成功猜出答案后，由其中一位猜对的队员接替，进行下一轮描述。",
+         "队伍不得重复抽取或猜测之前已经出现过的内容。"
+       ]
+     },
+     important: {
+       en: "IMPORTANT: The actual name of the item must not be mentioned during the description. Previously drawn or correctly guessed items cannot be repeated.",
+       zh: "重要提醒：描述过程中不得直接说出物品名称。已经抽取或成功猜出的物品不得重复使用。"
+     }
+   },
 ];
 
 
@@ -4193,7 +4220,7 @@ function startMemoryRelay() {
         font-size: 19px;
         line-height: 1.8;
         color: #ffffff;
-        transform: translateY(340px);
+        transform: translateY(170px);
       }
 
       #memory-relay-passage p {
@@ -4225,7 +4252,7 @@ function startMemoryRelay() {
 
     if (!viewport || !passageElement) return;
 
-    const startPosition = viewport.clientHeight;
+    const startPosition = viewport.clientHeight / 2;
     const endPosition = -passageElement.scrollHeight;
 
     passageElement.style.transition =
