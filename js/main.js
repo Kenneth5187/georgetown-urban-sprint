@@ -3555,21 +3555,21 @@ function startGalleryOpening() {
 
   intro.innerHTML = `
 
-    <!-- SCENE 1: GOLDEN DOOR -->
-    <div class="gallery-door-scene">
-      <video
-        class="gallery-door-image"
-        autoplay
-        muted
-        playsinline
-        preload="auto"
-      >
-        <source
-          src="https://www.dropbox.com/scl/fi/44xih2nzjrmiu3mh3je0t/eeae5c03-a8ea-4ea3-aeaa-d7ab050868a1.mp4?rlkey=n9d42pwngcgb84c5l1nv573m3&st=6wxmx389&raw=1"
-          type="video/mp4"
-        >
-      </video>
-    </div>
+   <!-- SCENE 1: GOLDEN DOOR -->
+   <div class="gallery-door-scene">
+     <video
+       class="gallery-door-image"
+       autoplay
+       muted
+       playsinline
+       preload="auto"
+     >
+       <source
+         src="https://www.dropbox.com/scl/fi/44xih2nzjrmiu3mh3je0t/eeae5c03-a8ea-4ea3-aeaa-d7ab050868a1.mp4?rlkey=n9d42pwngcgb84c5l1nv573m3&st=6wxmx389&raw=1"
+         type="video/mp4"
+       >
+     </video>
+   </div>
 
     <!-- SCENE 2: GOLDEN TIME VORTEX -->
     <div class="gallery-tunnel-scene">
@@ -3597,35 +3597,39 @@ function startGalleryOpening() {
 
   
 // WAIT FOR THE DOOR PHOTO TO LOAD FIRST
-function beginGallerySequence() {
-
-  document.body.appendChild(intro);
-
-  const door = intro.querySelector(".gallery-door-scene");
-  const tunnel = intro.querySelector(".gallery-tunnel-scene");
-  const logo = intro.querySelector(".gallery-logo-scene");
-
-  // 3.6s: Gold finishes, tunnel appears
-  setTimeout(() => {
-    door.classList.add("fade-out");
-    tunnel.classList.add("show");
-  }, 3600);
-
-  // 6.6s: Historical photos finish, logo appears
-  setTimeout(() => {
-    tunnel.classList.remove("show");
-    logo.classList.add("show");
-  }, 6600);
-
-  // 8.6s: Enter keyword game
-  setTimeout(() => {
-    intro.remove();
-    startGalleryKeywordGame();
-  }, 8600);
-}
-
-beginGallerySequence();
+   function beginGallerySequence() {
+     document.body.appendChild(intro);
    
+     const door = intro.querySelector(".gallery-door-scene");
+     const video = intro.querySelector(".gallery-door-image");
+     const tunnel = intro.querySelector(".gallery-tunnel-scene");
+     const logo = intro.querySelector(".gallery-logo-scene");
+   
+     function enterTunnel() {
+       door.classList.add("fade-out");
+       tunnel.classList.add("show");
+   
+       setTimeout(() => {
+         tunnel.classList.remove("show");
+         logo.classList.add("show");
+       }, 3000);
+   
+       setTimeout(() => {
+         intro.remove();
+         startGalleryKeywordGame();
+       }, 5000);
+     }
+   
+     video.addEventListener("ended", enterTunnel, { once: true });
+   
+     video.play().catch(() => {
+       video.addEventListener("canplay", () => {
+         video.play();
+       }, { once: true });
+     });
+   }
+   
+   beginGallerySequence();   
 }
 
 
