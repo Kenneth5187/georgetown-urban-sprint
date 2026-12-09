@@ -3946,13 +3946,13 @@ function startGalleryKeywordGame() {
                 <p>
                   ${lang === "en"
                     ? "Penang History Gallery is an interactive gallery that takes you on a journey through 171 years of Penang’s rich history and cultural heritage."
-                    : "槟城历史馆是一座互动式历史文化展馆，带领你穿越时光，探索槟城长达171年的丰富历史与文化遗产。"}
+                    : "槟城历史体验馆是一座互动式历史文化展馆，带领访客穿越时光的旅程，探索槟城长达171年的丰富历史与文化遗产。"}
                 </p>
             
                 <p>
                   ${lang === "en"
                     ? "Step back in time as you explore life-sized historical scenes, discover wartime stories, play traditional games, experience intangible cultural heritage workshops, and even step inside an old tram."
-                    : "走进时光长廊，探索栩栩如生的历史场景，了解战乱时期的故事，体验传统游戏与非物质文化遗产工作坊，甚至亲自走进一辆旧式电车。"}
+                    : "走进时光长廊，探索栩栩如生的历史故事，了解战乱时期的场景，体验传统游戏与非物质文化遗产工作坊，甚至亲自走进一辆旧式电车。"}
                 </p>
             
                 <p>
