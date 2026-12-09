@@ -3471,6 +3471,64 @@ const normalChallenges = [
       zh: "重要提醒：三个关键词必须全部放置正确，才能解锁博物馆介绍。游戏管理员（GM）将录制视频，作为队伍成功完成挑战的证明。"
     }
   }
+  {
+     id: "memory-relay",
+     en: "The Memory Relay",
+     zh: "记忆接力挑战",
+   
+     type: "memory-relay",
+   
+     instructions: {
+       en: [
+         "The first player must read the secret message displayed on the Traveloop App within the given time.",
+         "After reading, the first player must verbally pass the message to the second player. The message must then be passed down the line until it reaches the sixth player.",
+         "Only verbal communication is allowed. Writing, recording or showing the original message to other players is strictly prohibited.",
+         "The sixth player must recall and retell as much of the original message as possible to the Game Master."
+       ],
+       zh: [
+         "第一位队员必须在指定时间内，阅读 Traveloop App 上显示的秘密讯息。",
+         "阅读结束后，第一位队员必须将讯息口头传达给第二位队员，再依序传递，直到第六位队员。",
+         "过程中只允许口头传递，严禁写下、录音或向其他队员展示原始讯息。",
+         "最后一位队员必须尽可能完整地向游戏管理员（GM）复述所记得的内容。"
+       ]
+     },
+   
+     memoryRelay: {
+       readingTime: 90,
+       scrollDirection: "up",
+   
+       passage: {
+         en: `Ahmad, Selva and Ah Chong went to Kopitiam to celebrate Selva's birthday.
+   
+   They ordered 1 Kopi Ice with less ice, 2 Teh Tarik Hot and 5 cups of Air Bandung.
+   
+   Because Ah Chong was very hungry, they also ordered 1 Pasembur without cucumber, 3 Roti Telur with Fish Curry and 2 bowls of Assam Laksa, less spicy.
+   
+   While eating, they discussed taking the Tram to Penang Hill or visiting Komtar.
+   
+   Ahmad suggested going to Batu Ferringhi for the Fire Show at night.
+   
+   Finally, they decided to visit Spice Garden.`,
+   
+        zh: `Ahmad、Selva 和 Ah Chong 一起去 Kopitiam 庆祝 Selva 的生日。
+   
+   他们点了 1 杯少冰的咖啡冰、2 杯茶热，以及 5 杯红糖水。
+   
+   因为 Ah Chong 很饿，他们还点了 1 份不要黄瓜的 Pasembur、3 份 Roti Telur 配咖喱鱼，以及 2 碗少辣的叻沙。
+   
+   吃东西的时候，他们讨论了搭缆车上升旗山，还是去光大。
+   
+   Ahmad 提议晚上去峇都丁宜看火焰表演。
+   
+   最后，他们决定去香料园。`
+       }
+     },
+   
+     important: {
+       en: "IMPORTANT: Only the first player is allowed to view the original message. The Game Master will compare the sixth player's retelling with the original message to determine the team's score.",
+       zh: "重要提醒：只有第一位队员可以查看原始讯息。游戏管理员（GM）将根据第六位队员的复述内容与原始讯息进行核对，并评定队伍成绩。"
+     }
+   }
 ];
 
 // RENDER NORMAL CHALLENGES
@@ -3918,7 +3976,6 @@ const article = lang === "en"
              </p>
            </div>
          `;
-
       } else {
         message.textContent = lang === "en"
           ? "Not quite! Try another keyword."
