@@ -3326,7 +3326,7 @@ const normalChallenges = [
       zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
     },
 
-      image: "https://drive.google.com/thumbnail?id=1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb&sz=w1000"
+      image: "https://drive.google.com/uc?export=view&id=1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb"
   },
   {
      id: "reel-to-real",
@@ -3496,16 +3496,16 @@ function openChallenge(id) {
       }).join("")}
     </ol>
 
-    ${challenge.image ? `
-      <img
-        src="${challenge.image}"
-        alt="${challenge.en}"
-        style="width:100%; max-width:600px; border-radius:12px; margin:15px auto; display:block;"
-      >
-    ` : ""}
-
-    <p>${challenge.important[lang]}</p>
-  `;
+   ${challenge.image ? `
+     <img
+       src="${challenge.image}"
+       alt="${challenge.en}"
+       referrerpolicy="no-referrer"
+       onload="console.log('Sole Mates image loaded')"
+       onerror="console.error('Sole Mates image failed to load:', this.src)"
+       style="width:100%; height:auto; max-width:600px; display:block; margin:15px auto;"
+     >
+   ` : ""}
 
   showPage("challenge-detail-page");
 
