@@ -3223,6 +3223,7 @@ function sriTgFinish(success) {
 
 let currentChallengeId = "";
 
+
 // NORMAL CHALLENGES
 const normalChallenges = [
   {
@@ -3242,69 +3243,71 @@ const normalChallenges = [
     },
 
     important: {
-      en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
-      zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
-     }
+      en: "IMPORTANT: The Game Master will take the required team photo and record the skipping challenge for verification. This challenge involves physical activity. Please participate within your comfort level and stop if you feel unwell.",
+      zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，并录制跳绳挑战过程，以确认队伍完成任务。本挑战涉及体力活动，请量力而为，如感到不适，请停止挑战。"
+    }
+  },
+
+  {
+    id: "growing-up-together",
+    en: "Growing Up Together",
+    zh: "一起成长",
+
+    instructions: {
+      en: [
+        "Take one creative team photo with the Brother & Sister on Swing mural."
+      ],
+      zh: [
+        "以 Brother & Sister on Swing 壁画为背景，拍摄一张创意团队照片。"
+      ]
     },
-    {
-      id: "growing-up-together",
-      en: "Growing Up Together",
-      zh: "一起成长",
-   
-      instructions: {
-        en: [
-          "Take one creative team photo with the Brother & Sister on Swing mural."
-        ],
-        zh: [
-          "以 Brother & Sister on Swing 壁画为背景，拍摄一张创意团队照片。"
-        ]
-     },
-   
-      important: {
-        en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
-        zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
-      }
-     },
-     {
-       id: "never-ending-ride",
-       en: "The Never-Ending Ride",
-       zh: "永不结束的骑行",
-   
-       instructions: {
-         en: [
-           "Form a human train with your team.",
-           "Take a creative photo that makes your team look like an extension of the Children on a Bicycle mural."
-         ],
-         zh: [
-           "全队排成一列，组成一条人体火车。",
-           "拍摄一张创意照片，让队伍看起来像是 Children on a Bicycle 壁画的延伸。"
-         ]
-       },
-   
-       important: {
-         en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
-         zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
-       }
-     },
-   
-     {
-       id: "wheely-funny",
-       en: "Wheely Funny!",
-       zh: "骑趣十足！",
-   
-       instructions: {
-         en: [
-           "Interact with the Boy on Motorbike mural through a fun and creative team pose."
-         ],
-         zh: [
-           "通过有趣又有创意的团队姿势，与 Boy on Motorbike 壁画进行互动拍照。"
-         ]
-       },
-   
-       important: {
-         en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
-         zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
-       }
+
+    important: {
+      en: "IMPORTANT: The Game Master will take the required team photo to verify your team's completion.",
+      zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，以确认队伍完成任务。"
+    }
+  },
+
+  {
+    id: "never-ending-ride",
+    en: "The Never-Ending Ride",
+    zh: "永不结束的骑行",
+
+    instructions: {
+      en: [
+        "Form a human train with your team.",
+        "Take a creative photo that makes your team look like an extension of the Children on a Bicycle mural."
+      ],
+      zh: [
+        "全队排成一列，组成一条人体火车。",
+        "拍摄一张创意照片，让队伍看起来像是 Children on a Bicycle 壁画的延伸。"
+      ]
+    },
+
+    important: {
+      en: "IMPORTANT: The Game Master will take the required team photo to verify your team's completion.",
+      zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，以确认队伍完成任务。"
+    }
+  },
+
+  {
+    id: "wheely-funny",
+    en: "Wheely Funny!",
+    zh: "骑趣十足！",
+
+    instructions: {
+      en: [
+        "Interact with the Boy on Motorbike mural through a fun and creative team pose."
+      ],
+      zh: [
+        "通过有趣又有创意的团队姿势，与 Boy on Motorbike 壁画进行互动拍照。"
+      ]
+    },
+
+    important: {
+      en: "IMPORTANT: The Game Master will take the required team photo to verify your team's completion.",
+      zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，以确认队伍完成任务。"
+    }
   },
 
   {
@@ -3322,92 +3325,107 @@ const normalChallenges = [
     },
 
     important: {
-      en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
-      zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
+      en: "IMPORTANT: The Game Master will take the required team photo to verify your team's completion.",
+      zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，以确认队伍完成任务。"
     },
 
-      image: "https://drive.google.com/uc?export=view&id=1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb"
+    image: "https://drive.google.com/uc?export=view&id=1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb"
   },
+
   {
-     id: "reel-to-real",
-     en: "Reel to Real",
-     zh: "舞动真实",
-   
-     instructions: {
-       en: [
-         "Find a viral dance video online.",
-         "Discuss and choose a dance together with your team.",
-         "Work together to recreate the dance movements.",
-         "Perform the dance as a team.",
-         "The Game Master will record your team's performance as proof of completion."
-       ],
-       zh: [
-         "在网上寻找一段热门舞蹈视频。",
-         "与队友一起讨论并选定一段舞蹈。",
-         "全队合作，模仿并练习舞蹈动作。",
-         "以团队形式完成舞蹈表演。",
-         "游戏管理员（GM）将录制团队表演，作为完成任务的证明。"
-       ]
-     },
-   
-     important: {
-       en: "IMPORTANT: Your team may choose any viral dance. Be creative, work together and have fun!",
-       zh: "重要提醒：队伍可以自由选择任何热门舞蹈。发挥创意、团队合作，尽情享受表演的乐趣！"
-      }
-     },
-     {
-     id: "mingle-around",
-     en: "Mingle Around",
-     zh: "轮流接龙",
-     instructions: {
-       en: [
-         "Each team member takes turns reading one word from the sculpture while the Game Master records a video.",
-         "No discussion is allowed during the challenge.",
-         "If anyone makes a mistake, the entire team must start again.",
-         "The Game Master will record your team's performance to verify completion."
-       ],
-       zh: [
-         "每位队员轮流读出雕塑上的一个单词，同时由游戏管理员（GM）录制视频。",
-         "挑战过程中不允许讨论。",
-         "如果任何一位队员出错，整队必须重新开始。",
-         "游戏管理员（GM）将录制团队表现，以确认挑战完成。"
-       ]
-     }
-   },
-   {
-     id: "five-foot-way-shuffle",
-     en: "The Five-Foot Way Shuffle",
-     zh: "五脚基同步舞",
-     instructions: {
-       en: [
-         "The whole team must perform a synchronized dance along a historical five-foot way.",
-         "Everyone must move in sync as a team.",
-         "The Game Master will record your team's performance to verify completion."
-       ],
-       zh: [
-         "全队必须在历史悠久的五脚基上完成一段同步舞蹈。",
-         "所有队员必须保持一致的节奏与动作。",
-         "游戏管理员（GM）将录制团队表现，以确认挑战完成。"
-       ]
-     }
-   },
-   {
-     id: "resting-tiger",
-     en: "Tiger's Pounce",
-     zh: "猛虎扑跃",
-     instructions: {
-       en: [
-         "All team members must perform 5 synchronized squat jumps, inspired by a tiger's powerful pounce.",
-         "Everyone must jump and land together.",
-         "The Game Master will record your team's performance to verify completion."
-       ],
-       zh: [
-         "全队成员必须模仿老虎强而有力的扑跃动作，同时完成 5 次深蹲跳。",
-         "所有队员必须同时起跳、同时落地。",
-         "游戏管理员（GM）将录制团队表现，以确认挑战完成。"
-       ]
-     }
-   },
+    id: "reel-to-real",
+    en: "Reel to Real",
+    zh: "舞动真实",
+
+    instructions: {
+      en: [
+        "Find a viral dance video online.",
+        "Discuss and choose a dance together with your team.",
+        "Work together to recreate the dance movements.",
+        "Perform the dance as a team."
+      ],
+      zh: [
+        "在网上寻找一段热门舞蹈视频。",
+        "与队友一起讨论并选定一段舞蹈。",
+        "全队合作，模仿并练习舞蹈动作。",
+        "以团队形式完成舞蹈表演。"
+      ]
+    },
+
+    important: {
+      en: "IMPORTANT: The Game Master will record your team's performance for verification. Your team may choose any viral dance. Be creative and have fun! Please perform within your comfort level and stop if you feel unwell.",
+      zh: "重要提醒：游戏管理员（GM）将录制团队表演，以确认任务完成。队伍可以自由选择任何热门舞蹈，发挥创意，尽情享受表演的乐趣！请根据自身身体状况参与，如感到不适，请停止挑战。"
+    }
+  },
+
+  {
+    id: "mingle-around",
+    en: "Mingle Around",
+    zh: "轮流接龙",
+
+    instructions: {
+      en: [
+        "Each team member takes turns reading one word from the sculpture.",
+        "No discussion is allowed during the challenge.",
+        "If anyone makes a mistake, the entire team must start again."
+      ],
+      zh: [
+        "每位队员轮流读出雕塑上的一个单词。",
+        "挑战过程中不允许讨论。",
+        "如果任何一位队员出错，整队必须重新开始。"
+      ]
+    },
+
+    important: {
+      en: "IMPORTANT: The Game Master will record a video of your team's performance for verification purposes. This recording is part of the official challenge procedure.",
+      zh: "重要提醒：游戏管理员（GM）将录制团队挑战过程，作为完成任务的确认依据。此录像属于活动的正式流程。"
+    }
+  },
+
+  {
+    id: "five-foot-way-shuffle",
+    en: "The Five-Foot Way Shuffle",
+    zh: "五脚基同步舞",
+
+    instructions: {
+      en: [
+        "The whole team must perform a synchronized dance along a historical five-foot way.",
+        "Everyone must move in sync as a team."
+      ],
+      zh: [
+        "全队必须在历史悠久的五脚基上完成一段同步舞蹈。",
+        "所有队员必须保持一致的节奏与动作。"
+      ]
+    },
+
+    important: {
+      en: "IMPORTANT: The Game Master will record a video of your team's synchronized dance for verification purposes. Please perform within your comfort level and stop if you feel unwell.",
+      zh: "重要提醒：游戏管理员（GM）将录制团队同步舞蹈过程，以确认任务完成。请根据自身身体状况参与，如感到不适，请停止挑战。"
+    }
+  },
+
+  {
+    id: "resting-tiger",
+    en: "Tiger's Pounce",
+    zh: "猛虎扑跃",
+
+    instructions: {
+      en: [
+        "All team members must perform 5 synchronized squat jumps, inspired by a tiger's powerful pounce.",
+        "Everyone must jump and land together."
+      ],
+      zh: [
+        "全队成员必须模仿老虎强而有力的扑跃动作，同时完成 5 次深蹲跳。",
+        "所有队员必须同时起跳、同时落地。"
+      ]
+    },
+
+    important: {
+      en: "IMPORTANT: The Game Master will record a video of your team's 5 synchronized squat jumps for verification purposes. This challenge involves physical activity. Please perform within your comfort level and stop immediately if you feel unwell.",
+      zh: "重要提醒：游戏管理员（GM）将录制团队完成5次同步深蹲跳的过程，以确认任务完成。本挑战涉及体力活动，请量力而为，如感到不适，请立即停止。"
+    }
+  },
+
   {
     id: "penang-history-gallery",
     en: "Penang History Gallery Museum",
@@ -3447,8 +3465,8 @@ const normalChallenges = [
     ],
 
     important: {
-      en: "IMPORTANT: All three keywords must be placed correctly to unlock the museum introduction. The GM must record a video as proof that the team has successfully completed the challenge.",
-      zh: "重要提醒：三个关键词必须全部放置正确，才能解锁博物馆介绍。游戏管理员（GM）必须录制视频，作为队伍成功完成挑战的证明。"
+      en: "IMPORTANT: All three keywords must be placed correctly to unlock the museum introduction. The Game Master will record a video as proof that the team has successfully completed the challenge.",
+      zh: "重要提醒：三个关键词必须全部放置正确，才能解锁博物馆介绍。游戏管理员（GM）将录制视频，作为队伍成功完成挑战的证明。"
     }
   }
 ];
