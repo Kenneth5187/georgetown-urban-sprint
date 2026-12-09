@@ -3470,7 +3470,7 @@ const normalChallenges = [
       en: "IMPORTANT: All three keywords must be placed correctly to unlock the museum introduction. The Game Master will record a video as proof that the team has successfully completed the challenge.",
       zh: "重要提醒：三个关键词必须全部放置正确，才能解锁博物馆介绍。游戏管理员（GM）将录制视频，作为队伍成功完成挑战的证明。"
     }
-  }
+  },
   {
      id: "memory-relay",
      en: "The Memory Relay",
