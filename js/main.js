@@ -3515,6 +3515,24 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
        zh: "重要提醒：三种不同类型的交通工具必须同时出现在同一张照片中。请时刻留意周围环境，并以人身安全为先。"
      }
    },
+   {
+     id: "trick-the-eye",
+     en: "Trick the Eye!",
+     zh: "视觉错觉",
+     instructions: {
+       en: [
+         "Use creative perspectives and camera angles to create an amusing optical illusion with the sculpture."
+       ],
+       zh: [
+         "利用创意视角与拍摄角度，与雕塑创造有趣的视觉错觉照片。"
+       ]
+     },
+     important: {
+       en: "IMPORTANT: The Game Master's (GM) decision is final. Always be aware of your surroundings and put safety first when taking photos.",
+       zh: "重要提醒：最终评判结果以游戏管理员（GM）的决定为准。拍摄时请时刻留意周围环境，并以人身安全为先。"
+     },
+     image: "https://drive.google.com/thumbnail?id=1w0PW9ORuHkM95jTCAUXJwWrdh00UoL21&sz=w1000"
+   },
 ];
 
 
