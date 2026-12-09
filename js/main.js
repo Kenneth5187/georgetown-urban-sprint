@@ -3432,7 +3432,7 @@ const normalChallenges = [
     },
 
     keywords: [
-      { en: "INTERACTIVE GALLERY", zh: "互动式体验馆" },
+      { en: "INTERACTIVE GALLERY", zh: "互动式博物馆" },
       { en: "CULTURAL HERITAGE", zh: "文化遗产" },
       { en: "INTANGIBLE", zh: "非物质" }
     ],
