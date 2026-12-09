@@ -3244,7 +3244,7 @@ const normalChallenges = [
     important: {
       en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
       zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
-      }
+     }
     },
     {
       id: "growing-up-together",
