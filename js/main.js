@@ -4010,8 +4010,7 @@ const article = lang === "en"
              ? "Not quite! Try another keyword."
              : "不正确哦！请再试一次。";
         }
-      });
-    });
+     });
   });
 }
 
