@@ -3411,7 +3411,7 @@ const normalChallenges = [
 
   {
     id: "penang-history-gallery",
-    en: "penang history gallery",
+    en: "Penang History Gallery",
     zh: "槟城历史体验馆",
     type: "interactive-gallery",
 
@@ -3715,6 +3715,28 @@ function showMemoryRelayInstructions() {
 
   title.textContent = challenge[lang];
 
+  // MEMORY RELAY START BUTTON STYLE
+   if (!document.getElementById("memory-relay-button-style")) {
+     const style = document.createElement("style");
+     style.id = "memory-relay-button-style";
+   
+     style.textContent = `
+       #start-memory-relay-button {
+         background: #d4af37 !important;
+         color: #101827 !important;
+         border: 2px solid #d4af37 !important;
+         font-weight: bold !important;
+       }
+   
+       #start-memory-relay-button:hover {
+         background: #f0cf62 !important;
+         color: #101827 !important;
+       }
+     `;
+   
+     document.head.appendChild(style);
+   }
+   
   content.innerHTML = `
     <h3>${lang === "en" ? "INSTRUCTIONS" : "游戏说明"}</h3>
 
@@ -3841,7 +3863,7 @@ function startGalleryOpening() {
     <div class="gallery-logo-scene">
       <img
         src="${galleryAssets.logo}"
-        alt="penang history gallery"
+        alt="Penang History Gallery"
         class="gallery-logo-image"
       />
     </div>
