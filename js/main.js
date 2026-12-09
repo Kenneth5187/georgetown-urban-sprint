@@ -3704,3 +3704,66 @@ const article = lang === "en"
     });
   });
 }
+  {
+    id: "growing-up-together",
+    en: "Growing Up Together",
+    zh: "一起成长",
+
+    instructions: {
+      en: [
+        "Take one creative team photo with the Brother & Sister on Swing mural."
+      ],
+      zh: [
+        "以 Brother & Sister on Swing 壁画为背景，拍摄一张创意团队照片。"
+      ]
+    }
+  },
+
+  {
+    id: "never-ending-ride",
+    en: "The Never-Ending Ride",
+    zh: "永不结束的骑行",
+
+    instructions: {
+      en: [
+        "Form a human train with your team.",
+        "Take a creative photo that makes your team look like an extension of the Children on a Bicycle mural."
+      ],
+      zh: [
+        "全队排成一列，组成一条人体火车。",
+        "拍摄一张创意照片，让队伍看起来像是 Children on a Bicycle 壁画的延伸。"
+      ]
+    }
+  },
+
+  {
+    id: "wheely-funny",
+    en: "Wheely Funny!",
+    zh: "骑趣十足！",
+
+    instructions: {
+      en: [
+        "Interact with the Boy on Motorbike mural through a fun and creative team pose."
+      ],
+      zh: [
+        "通过有趣又有创意的团队姿势，与 Boy on Motorbike 壁画进行互动拍照。"
+      ]
+    }
+  },
+
+  {
+    id: "sole-mates",
+    en: "Sole Mates",
+    zh: "鞋友集合",
+
+    instructions: {
+      en: [
+        "Take a creative team photo showcasing everyone's shoes."
+      ],
+      zh: [
+        "拍摄一张创意团队照片，展示所有队员的鞋子。"
+      ]
+    },
+
+    image: "https://drive.google.com/file/d/1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb/preview"
+  },
