@@ -3431,7 +3431,7 @@ const normalChallenges = [
   {
     id: "penang-history-gallery",
     en: "Penang History Gallery Museum",
-    zh: "槟城历史体验馆博物馆",
+    zh: "槟城历史体验馆",
 
     type: "interactive-gallery",
 
@@ -3812,7 +3812,7 @@ const article = lang === "en"
     </p>
 
     <p>
-      访客可以探索历史场景、了解战时故事、体验传统游戏，以及参与保存
+      访客可以探索历史故事、了解战时场景、体验传统游戏，以及参与保存
       <span class="gallery-dropzone" data-answer="${keywords[2]}">拖放至此</span>
       文化遗产的工作坊。
     </p>
@@ -3897,6 +3897,7 @@ const article = lang === "en"
              <div class="gallery-scroll-content">
          
                <h2>WHAT IS THIS PLACE?</h2>
+               <h2>这里究竟是什么地方？</h2>
          
                ${
                  lang === "en"
@@ -3915,7 +3916,7 @@ const article = lang === "en"
                    : `
                      <p>槟城历史体验馆是一座互动式展馆，带领你展开一段穿越时光的旅程，探索槟城171年的悠久历史与丰富文化遗产。</p>
          
-                     <p>踏入时光，探索真实比例的历史场景，了解战时故事，体验传统游戏，参与非物质文化遗产工作坊，甚至走进一辆旧式电车。</p>
+                     <p>踏入时光，探索真实比例的历史故事，了解战时场景，体验传统游戏，参与非物质文化遗产工作坊，甚至走进一辆旧式电车。</p>
          
                      <p>重温过去，重新发现那些塑造槟城今日面貌的历史故事。</p>
          
