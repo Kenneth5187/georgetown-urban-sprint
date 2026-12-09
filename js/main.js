@@ -3429,13 +3429,13 @@ const normalChallenges = [
   {
     id: "penang-history-gallery",
     en: "Penang History Gallery Museum",
-    zh: "槟城历史画廊博物馆",
+    zh: "槟城历史体验馆博物馆",
 
     type: "interactive-gallery",
 
     subtitle: {
       en: "DISCOVER THE GALLERY",
-      zh: "探索历史画廊"
+      zh: "探索历史体验馆"
     },
 
     instructions: {
@@ -3452,7 +3452,7 @@ const normalChallenges = [
     keywords: [
       {
         en: "INTERACTIVE GALLERY",
-        zh: "互动式画廊"
+        zh: "互动式体验馆"
       },
       {
         en: "CULTURAL HERITAGE",
@@ -3510,42 +3510,36 @@ function openChallenge(id) {
 
   currentChallengeId = id;
 
-  // CHALLENGE 02: FULLSCREEN OPENING DIRECTLY
-  if (id === "penang-history-gallery") {
-    const gameContainer = document.getElementById("challenge-game-container");
-
-    if (!gameContainer) return;
-
-    // Hide all normal pages first
-    pages.forEach(function(page) {
-      page.style.display = "none";
-    });
-
-    // Show the challenge page as the fullscreen host
-    const detailPage = document.getElementById("challenge-detail-page");
-
-    if (detailPage) {
-      detailPage.style.display = "block";
-    }
-
-    // CLEAR PREVIOUS CHALLENGE INSTRUCTIONS
-    document.getElementById("challenge-detail-title").textContent = "";
+// CHALLENGE 02: START OPENING FIRST
+   if (id === "penang-history-gallery") {
    
-    document.getElementById("challenge-detail-content").innerHTML = "";
+     const gameContainer = document.getElementById("challenge-game-container");
    
-    document.querySelector("#challenge-detail-page .page-heading").style.display = "none";
+     if (!gameContainer) return;
    
-    document.getElementById("challenge-detail-content").style.display = "none";
+     pages.forEach(function(page) {
+       page.style.display = "none";
+     });
    
-    // Clear previous content
-    gameContainer.innerHTML = "";
-
-    // Start the opening effect immediately
-    startGalleryOpening();
-
-    return;
-  }
-
+     const detailPage = document.getElementById("challenge-detail-page");
+   
+     if (detailPage) {
+       detailPage.style.display = "block";
+     }
+   
+     document.getElementById("challenge-detail-title").textContent = "";
+     document.getElementById("challenge-detail-content").innerHTML = "";
+   
+     document.querySelector("#challenge-detail-page .page-heading").style.display = "none";
+     document.getElementById("challenge-detail-content").style.display = "none";
+   
+     gameContainer.innerHTML = "";
+   
+     startGalleryOpening();
+   
+     return;
+   }
+      
   // NORMAL CHALLENGES: KEEP ORIGINAL FLOW
   document.querySelector("#challenge-detail-page .page-heading").style.display = "";
    
@@ -3722,11 +3716,10 @@ function startGalleryOpening() {
         logo.classList.add("show");
       }, 3000);
    
-       setTimeout(() => {
-         intro.remove();
-         startGalleryKeywordGame();
-       }, 5000);
-     }
+      setTimeout(() => {
+        intro.remove();
+        showGalleryInstructions();
+      }, 5000);
    
      video.addEventListener("ended", enterTunnel, { once: true });
    
@@ -3740,6 +3733,52 @@ function startGalleryOpening() {
    beginGallerySequence();   
 }
 
+function showGalleryInstructions() {
+
+  const lang = document.body.dataset.language || "en";
+
+  const challenge = normalChallenges.find(
+    item => item.id === "penang-history-gallery"
+  );
+
+  const title = document.getElementById("challenge-detail-title");
+  const content = document.getElementById("challenge-detail-content");
+  const gameContainer = document.getElementById("challenge-game-container");
+
+  document.querySelector("#challenge-detail-page .page-heading").style.display = "";
+
+  title.style.display = "";
+  title.textContent = challenge[lang];
+
+  content.style.display = "";
+  gameContainer.innerHTML = "";
+
+  content.innerHTML = `
+    <h3>${lang === "en" ? "INSTRUCTIONS" : "游戏说明"}</h3>
+
+    <ol>
+      ${challenge.instructions[lang].map(function(item) {
+        return `<li>${item}</li>`;
+      }).join("")}
+    </ol>
+
+    <p class="gallery-gm-reminder">
+      ${challenge.important[lang]}
+    </p>
+
+    <button type="button" id="start-gallery-keyword-button" class="primary-btn">
+      ${lang === "en" ? "START CHALLENGE" : "开始挑战"}
+    </button>
+  `;
+
+  document.getElementById("start-gallery-keyword-button").addEventListener("click", function() {
+    document.querySelector("#challenge-detail-page .page-heading").style.display = "none";
+    title.style.display = "none";
+    content.style.display = "none";
+
+    startGalleryKeywordGame();
+  });
+}   
 
 function startGalleryKeywordGame() {
   const container = document.getElementById("challenge-game-container");
@@ -3772,7 +3811,7 @@ const article = lang === "en"
   `
   : `
     <p>
-      槟城历史画廊是一座
+      槟城历史体验馆是一座
       <span class="gallery-dropzone" data-answer="${keywords[0]}">拖放至此</span>，
       带领访客展开一段穿越时光的旅程，探索槟城171年的悠久历史与
       <span class="gallery-dropzone" data-answer="${keywords[1]}">拖放至此</span>。
@@ -3789,7 +3828,7 @@ const article = lang === "en"
 
   const heading = lang === "en"
     ? "UNLOCK THE GALLERY"
-    : "解锁历史画廊";
+    : "解锁历史体验馆";
 
   const instruction = lang === "en"
     ? "Drag the correct keywords into the matching blanks."
@@ -3871,18 +3910,34 @@ const article = lang === "en"
                     <p>You don’t just learn about Penang. You walk into its story.</p>
                   `
                   : `
-                    <p>槟城历史画廊是一座互动式展馆，带领你展开一段穿越时光的旅程，探索槟城171年的悠久历史与丰富文化遗产。</p>
+                    <p>槟城历史体验馆是一座互动式展馆，带领你展开一段穿越时光的旅程，探索槟城171年的悠久历史与丰富文化遗产。</p>
                     <p>踏入时光，探索真实比例的历史场景，了解战时故事，体验传统游戏，参与非物质文化遗产工作坊，甚至走进一辆旧式电车。</p>
                     <p>重温过去，重新发现那些塑造槟城今日面貌的历史故事。</p>
                     <p>你不只是认识槟城，而是真正走进它的故事。</p>
                   `
               }
 
-              <p class="gallery-gm-reminder">
-                ${lang === "en"
-                  ? "IMPORTANT: The Game Master must record a video as proof of successful completion."
-                  : "重要提醒：游戏管理员（GM）必须录制视频，作为队伍成功完成挑战的证明。"}
-              </p>
+               <div class="gallery-gm-reminder">
+                 ${
+                   lang === "en"
+                     ? `
+                       <p><strong>SHARE YOUR GALLERY EXPERIENCE!</strong></p>
+                       <p>After reading the museum introduction, your team must publish a social media post using:</p>
+                       <p><strong>#PenangHistoryGallery</strong></p>
+                       <p><strong>#GeorgetownUrbanSprint</strong></p>
+                       <p><strong>@traveloopmy</strong></p>
+                       <p>The Game Master will verify that your team has published the post.</p>
+                     `
+                     : `
+                       <p><strong>分享你们的历史体验！</strong></p>
+                       <p>阅读完博物馆介绍后，队伍必须发布社交媒体贴文，并使用以下指定标签：</p>
+                       <p><strong>#PenangHistoryGallery</strong></p>
+                       <p><strong>#GeorgetownUrbanSprint</strong></p>
+                       <p><strong>@traveloopmy</strong></p>
+                       <p>游戏管理员（GM）将负责确认队伍是否已经发布贴文。</p>
+                     `
+                 }
+               </div>
             </div>
           `;
         }
