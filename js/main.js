@@ -3230,7 +3230,6 @@ const normalChallenges = [
     id: "trishaw-rope",
     en: "Trishaw & Rope",
     zh: "三轮车与跳绳",
-
     instructions: {
       en: [
         "Take a team photo with the trishaw mural.",
@@ -3241,7 +3240,6 @@ const normalChallenges = [
         "前往指定区域，全队共同完成总计300次跳绳。"
       ]
     },
-
     important: {
       en: "IMPORTANT: The Game Master will take the required team photo and record the skipping challenge for verification. This challenge involves physical activity. Please participate within your comfort level and stop if you feel unwell.",
       zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，并录制跳绳挑战过程，以确认队伍完成任务。本挑战涉及体力活动，请量力而为，如感到不适，请停止挑战。"
@@ -3252,7 +3250,6 @@ const normalChallenges = [
     id: "growing-up-together",
     en: "Growing Up Together",
     zh: "一起成长",
-
     instructions: {
       en: [
         "Take one creative team photo with the Brother & Sister on Swing mural."
@@ -3261,7 +3258,6 @@ const normalChallenges = [
         "以 Brother & Sister on Swing 壁画为背景，拍摄一张创意团队照片。"
       ]
     },
-
     important: {
       en: "IMPORTANT: The Game Master will take the required team photo to verify your team's completion.",
       zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，以确认队伍完成任务。"
@@ -3272,7 +3268,6 @@ const normalChallenges = [
     id: "never-ending-ride",
     en: "The Never-Ending Ride",
     zh: "永不结束的骑行",
-
     instructions: {
       en: [
         "Form a human train with your team.",
@@ -3283,7 +3278,6 @@ const normalChallenges = [
         "拍摄一张创意照片，让队伍看起来像是 Children on a Bicycle 壁画的延伸。"
       ]
     },
-
     important: {
       en: "IMPORTANT: The Game Master will take the required team photo to verify your team's completion.",
       zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，以确认队伍完成任务。"
@@ -3294,7 +3288,6 @@ const normalChallenges = [
     id: "wheely-funny",
     en: "Wheely Funny!",
     zh: "骑趣十足！",
-
     instructions: {
       en: [
         "Interact with the Boy on Motorbike mural through a fun and creative team pose."
@@ -3303,7 +3296,6 @@ const normalChallenges = [
         "通过有趣又有创意的团队姿势，与 Boy on Motorbike 壁画进行互动拍照。"
       ]
     },
-
     important: {
       en: "IMPORTANT: The Game Master will take the required team photo to verify your team's completion.",
       zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，以确认队伍完成任务。"
@@ -3314,7 +3306,6 @@ const normalChallenges = [
     id: "sole-mates",
     en: "Sole Mates",
     zh: "鞋友集合",
-
     instructions: {
       en: [
         "Take a creative team photo showcasing everyone's shoes."
@@ -3323,12 +3314,10 @@ const normalChallenges = [
         "拍摄一张创意团队照片，展示所有队员的鞋子。"
       ]
     },
-
     important: {
       en: "IMPORTANT: The Game Master will take the required team photo to verify your team's completion.",
       zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，以确认队伍完成任务。"
     },
-
     image: "https://drive.google.com/uc?export=view&id=1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb"
   },
 
@@ -3336,7 +3325,6 @@ const normalChallenges = [
     id: "reel-to-real",
     en: "Reel to Real",
     zh: "舞动真实",
-
     instructions: {
       en: [
         "Find a viral dance video online.",
@@ -3351,7 +3339,6 @@ const normalChallenges = [
         "以团队形式完成舞蹈表演。"
       ]
     },
-
     important: {
       en: "IMPORTANT: The Game Master will record your team's performance for verification. Your team may choose any viral dance. Be creative and have fun! Please perform within your comfort level and stop if you feel unwell.",
       zh: "重要提醒：游戏管理员（GM）将录制团队表演，以确认任务完成。队伍可以自由选择任何热门舞蹈，发挥创意，尽情享受表演的乐趣！请根据自身身体状况参与，如感到不适，请停止挑战。"
@@ -3362,7 +3349,6 @@ const normalChallenges = [
     id: "mingle-around",
     en: "Mingle Around",
     zh: "轮流接龙",
-
     instructions: {
       en: [
         "Each team member takes turns reading one word from the sculpture.",
@@ -3375,7 +3361,6 @@ const normalChallenges = [
         "如果任何一位队员出错，整队必须重新开始。"
       ]
     },
-
     important: {
       en: "IMPORTANT: The Game Master will record a video of your team's performance for verification purposes. This recording is part of the official challenge procedure.",
       zh: "重要提醒：游戏管理员（GM）将录制团队挑战过程，作为完成任务的确认依据。此录像属于活动的正式流程。"
@@ -3386,7 +3371,6 @@ const normalChallenges = [
     id: "five-foot-way-shuffle",
     en: "The Five-Foot Way Shuffle",
     zh: "五脚基曳步舞挑战",
-  
     instructions: {
       en: [
         "Choose a Shuffle Dance style or routine, such as Melbourne Shuffle or Running Man.",
@@ -3399,7 +3383,6 @@ const normalChallenges = [
         "确保每位队员都参与，并跟上音乐节奏！"
       ]
     },
-  
     important: {
       en: "IMPORTANT: Your team may choose its own Shuffle Dance routine. Beginners may perform simplified footwork. The Game Master will record a video of your performance for verification. Please perform within your comfort level and stop if you feel unwell.",
       zh: "重要提醒：队伍可以自由选择曳步舞动作组合。初学者可以使用简化版步法。游戏管理员（GM）将录制表演视频，以确认任务完成。请根据自身身体状况参与，如感到不适，请停止挑战。"
@@ -3410,7 +3393,6 @@ const normalChallenges = [
     id: "resting-tiger",
     en: "Tiger's Pounce",
     zh: "猛虎扑跃",
-
     instructions: {
       en: [
         "All team members must perform 5 synchronized squat jumps, inspired by a tiger's powerful pounce.",
@@ -3421,7 +3403,6 @@ const normalChallenges = [
         "所有队员必须同时起跳、同时落地。"
       ]
     },
-
     important: {
       en: "IMPORTANT: The Game Master will record a video of your team's 5 synchronized squat jumps for verification purposes. This challenge involves physical activity. Please perform within your comfort level and stop immediately if you feel unwell.",
       zh: "重要提醒：游戏管理员（GM）将录制团队完成5次同步深蹲跳的过程，以确认任务完成。本挑战涉及体力活动，请量力而为，如感到不适，请立即停止。"
@@ -3432,7 +3413,6 @@ const normalChallenges = [
     id: "penang-history-gallery",
     en: "Penang History Gallery Museum",
     zh: "槟城历史体验馆",
-
     type: "interactive-gallery",
 
     subtitle: {
@@ -3452,18 +3432,9 @@ const normalChallenges = [
     },
 
     keywords: [
-      {
-        en: "INTERACTIVE GALLERY",
-        zh: "互动式体验馆"
-      },
-      {
-        en: "CULTURAL HERITAGE",
-        zh: "文化遗产"
-      },
-      {
-        en: "INTANGIBLE",
-        zh: "非物质"
-      }
+      { en: "INTERACTIVE GALLERY", zh: "互动式体验馆" },
+      { en: "CULTURAL HERITAGE", zh: "文化遗产" },
+      { en: "INTANGIBLE", zh: "非物质" }
     ],
 
     important: {
@@ -3471,65 +3442,66 @@ const normalChallenges = [
       zh: "重要提醒：三个关键词必须全部放置正确，才能解锁博物馆介绍。游戏管理员（GM）将录制视频，作为队伍成功完成挑战的证明。"
     }
   },
+
   {
-     id: "memory-relay",
-     en: "The Memory Relay",
-     zh: "记忆接力挑战",
-   
-     type: "memory-relay",
-   
-     instructions: {
-       en: [
-         "The first player must read the secret message displayed on the Traveloop App within the given time.",
-         "After reading, the first player must verbally pass the message to the second player. The message must then be passed down the line until it reaches the sixth player.",
-         "Only verbal communication is allowed. Writing, recording or showing the original message to other players is strictly prohibited.",
-         "The sixth player must recall and retell as much of the original message as possible to the Game Master."
-       ],
-       zh: [
-         "第一位队员必须在指定时间内，阅读 Traveloop App 上显示的秘密讯息。",
-         "阅读结束后，第一位队员必须将讯息口头传达给第二位队员，再依序传递，直到第六位队员。",
-         "过程中只允许口头传递，严禁写下、录音或向其他队员展示原始讯息。",
-         "最后一位队员必须尽可能完整地向游戏管理员（GM）复述所记得的内容。"
-       ]
-     },
-   
-     memoryRelay: {
-       readingTime: 90,
-       scrollDirection: "up",
-   
-       passage: {
-         en: `Ahmad, Selva and Ah Chong went to Kopitiam to celebrate Selva's birthday.
-   
-   They ordered 1 Kopi Ice with less ice, 2 Teh Tarik Hot and 5 cups of Air Bandung.
-   
-   Because Ah Chong was very hungry, they also ordered 1 Pasembur without cucumber, 3 Roti Telur with Fish Curry and 2 bowls of Assam Laksa, less spicy.
-   
-   While eating, they discussed taking the Tram to Penang Hill or visiting Komtar.
-   
-   Ahmad suggested going to Batu Ferringhi for the Fire Show at night.
-   
-   Finally, they decided to visit Spice Garden.`,
-   
+    id: "memory-relay",
+    en: "The Memory Relay",
+    zh: "记忆接力挑战",
+    type: "memory-relay",
+
+    instructions: {
+      en: [
+        "The first player must read the secret message displayed on the Traveloop App within the given time.",
+        "After reading, the first player must verbally pass the message to the second player. The message must then be passed down the line until it reaches the sixth player.",
+        "Only verbal communication is allowed. Writing, recording or showing the original message to other players is strictly prohibited.",
+        "The sixth player must recall and retell as much of the original message as possible to the Game Master."
+      ],
+      zh: [
+        "第一位队员必须在指定时间内，阅读 Traveloop App 上显示的秘密讯息。",
+        "阅读结束后，第一位队员必须将讯息口头传达给第二位队员，再依序传递，直到第六位队员。",
+        "过程中只允许口头传递，严禁写下、录音或向其他队员展示原始讯息。",
+        "最后一位队员必须尽可能完整地向游戏管理员（GM）复述所记得的内容。"
+      ]
+    },
+
+    memoryRelay: {
+      readingTime: 90,
+      scrollDirection: "up",
+
+      passage: {
+        en: `Ahmad, Selva and Ah Chong went to Kopitiam to celebrate Selva's birthday.
+
+They ordered 1 Kopi Ice with less ice, 2 Teh Tarik Hot and 5 cups of Air Bandung.
+
+Because Ah Chong was very hungry, they also ordered 1 Pasembur without cucumber, 3 Roti Telur with Fish Curry and 2 bowls of Assam Laksa, less spicy.
+
+While eating, they discussed taking the Tram to Penang Hill or visiting Komtar.
+
+Ahmad suggested going to Batu Ferringhi for the Fire Show at night.
+
+Finally, they decided to visit Spice Garden.`,
+
         zh: `Ahmad、Selva 和 Ah Chong 一起去 Kopitiam 庆祝 Selva 的生日。
-   
-   他们点了 1 杯少冰的咖啡冰、2 杯茶热，以及 5 杯红糖水。
-   
-   因为 Ah Chong 很饿，他们还点了 1 份不要黄瓜的 Pasembur、3 份 Roti Telur 配咖喱鱼，以及 2 碗少辣的叻沙。
-   
-   吃东西的时候，他们讨论了搭缆车上升旗山，还是去光大。
-   
-   Ahmad 提议晚上去峇都丁宜看火焰表演。
-   
-   最后，他们决定去香料园。`
-       }
-     },
-   
-     important: {
-       en: "IMPORTANT: Only the first player is allowed to view the original message. The Game Master will compare the sixth player's retelling with the original message to determine the team's score.",
-       zh: "重要提醒：只有第一位队员可以查看原始讯息。游戏管理员（GM）将根据第六位队员的复述内容与原始讯息进行核对，并评定队伍成绩。"
-     }
-   }
+
+他们点了 1 杯少冰的咖啡冰、2 杯茶热，以及 5 杯红糖水。
+
+因为 Ah Chong 很饿，他们还点了 1 份不要黄瓜的 Pasembur、3 份 Roti Telur 配咖喱鱼，以及 2 碗少辣的叻沙。
+
+吃东西的时候，他们讨论了搭缆车上升旗山，还是去光大。
+
+Ahmad 提议晚上去峇都丁宜看火焰表演。
+
+最后，他们决定去香料园。`
+      }
+    },
+
+    important: {
+      en: "IMPORTANT: Only the first player is allowed to view the original message. The Game Master will compare the sixth player's retelling with the original message to determine the team's score.",
+      zh: "重要提醒：只有第一位队员可以查看原始讯息。游戏管理员（GM）将根据第六位队员的复述内容与原始讯息进行核对，并评定队伍成绩。"
+    }
+  }
 ];
+
 
 // RENDER NORMAL CHALLENGES
 function renderChallenges() {
@@ -3548,7 +3520,6 @@ function renderChallenges() {
     `;
   }).join("");
 
-  // CLICK CHALLENGE
   list.querySelectorAll(".challenge-card").forEach(function(button) {
     button.addEventListener("click", function() {
       const challengeId = button.getAttribute("data-challenge");
@@ -3557,8 +3528,10 @@ function renderChallenges() {
   });
 }
 
+
 // INITIAL RENDER
 renderChallenges();
+
 
 // OPEN CHALLENGE
 function openChallenge(id) {
@@ -3570,76 +3543,68 @@ function openChallenge(id) {
 
   currentChallengeId = id;
 
-// CHALLENGE 02: START OPENING FIRST
-   if (id === "penang-history-gallery") {
-   
-     const gameContainer = document.getElementById("challenge-game-container");
-   
-     if (!gameContainer) return;
-   
-     pages.forEach(function(page) {
-       page.style.display = "none";
-     });
-   
-     const detailPage = document.getElementById("challenge-detail-page");
-   
-     if (detailPage) {
-       detailPage.style.display = "block";
-     }
-   
-     document.getElementById("challenge-detail-title").textContent = "";
-     document.getElementById("challenge-detail-content").innerHTML = "";
-   
-     document.querySelector("#challenge-detail-page .page-heading").style.display = "none";
-     document.getElementById("challenge-detail-content").style.display = "none";
-   
-     gameContainer.innerHTML = "";
-   
-     startGalleryOpening();
-   
-     return;
-   }
-   
-     // MEMORY RELAY: START DIRECTLY
-   if (id === "memory-relay") {
+  // GALLERY: START OPENING FIRST
+  if (id === "penang-history-gallery") {
+    const gameContainer = document.getElementById("challenge-game-container");
 
-     const gameContainer = document.getElementById("challenge-game-container");
+    if (!gameContainer) return;
 
-     if (!gameContainer) return;
+    pages.forEach(function(page) {
+      page.style.display = "none";
+    });
 
-     pages.forEach(function(page) {
-       page.style.display = "none";
-     });
+    const detailPage = document.getElementById("challenge-detail-page");
 
-     const detailPage = document.getElementById("challenge-detail-page");
+    if (detailPage) {
+      detailPage.style.display = "block";
+    }
 
-     if (detailPage) {
-       detailPage.style.display = "block";
-     }
+    document.getElementById("challenge-detail-title").textContent = "";
+    document.getElementById("challenge-detail-content").innerHTML = "";
 
-     document.querySelector("#challenge-detail-page .page-heading").style.display = "none";
+    document.querySelector("#challenge-detail-page .page-heading").style.display = "none";
+    document.getElementById("challenge-detail-content").style.display = "none";
 
-     document.getElementById("challenge-detail-title").style.display = "none";
+    gameContainer.innerHTML = "";
 
-     document.getElementById("challenge-detail-content").style.display = "none";
+    startGalleryOpening();
+    return;
+  }
 
-     gameContainer.innerHTML = "";
+  // MEMORY RELAY: START DIRECTLY
+  if (id === "memory-relay") {
+    const gameContainer = document.getElementById("challenge-game-container");
 
-     startMemoryRelay();
+    if (!gameContainer) return;
 
-     return;
-   }
-   
-  // NORMAL CHALLENGES: KEEP ORIGINAL FLOW
+    pages.forEach(function(page) {
+      page.style.display = "none";
+    });
+
+    const detailPage = document.getElementById("challenge-detail-page");
+
+    if (detailPage) {
+      detailPage.style.display = "block";
+    }
+
+    document.querySelector("#challenge-detail-page .page-heading").style.display = "none";
+    document.getElementById("challenge-detail-title").style.display = "none";
+    document.getElementById("challenge-detail-content").style.display = "none";
+
+    gameContainer.innerHTML = "";
+
+    startMemoryRelay();
+    return;
+  }
+
+  // NORMAL CHALLENGES
   document.querySelector("#challenge-detail-page .page-heading").style.display = "";
-   
   document.getElementById("challenge-detail-title").style.display = "";
-
   document.getElementById("challenge-detail-content").style.display = "";
+
   const lang = document.body.dataset.language || "en";
 
-  document.getElementById("challenge-detail-title").textContent =
-    challenge[lang];
+  document.getElementById("challenge-detail-title").textContent = challenge[lang];
 
   const content = document.getElementById("challenge-detail-content");
 
@@ -3671,11 +3636,14 @@ function openChallenge(id) {
   }
 }
 
+
+// GOOGLE DRIVE IMAGE URL
 function getDriveImageUrl(fileId) {
   return `https://drive.google.com/uc?export=view&id=${fileId}`;
 }
 
-// Challenge 02 opening assets
+
+// GALLERY OPENING ASSETS
 const galleryAssets = {
   door: "https://drive.google.com/thumbnail?id=1h0V0jU-JqF9VfaHfhrOwcPestaIX0M7w&sz=w1000",
 
@@ -3695,16 +3663,15 @@ const galleryAssets = {
   ].map(id => `https://drive.google.com/thumbnail?id=${id}&sz=w1000`)
 };
 
-function startGalleryOpening() {
 
-  // REMOVE ANY PREVIOUS GALLERY OPENING
+// GALLERY OPENING
+function startGalleryOpening() {
   const oldOpening = document.getElementById("gallery-opening");
 
   if (oldOpening) {
     oldOpening.remove();
   }
 
-  // PRELOAD HISTORY PHOTOS AND LOGO
   const backgroundImages = [
     galleryAssets.logo,
     ...galleryAssets.history
@@ -3715,7 +3682,6 @@ function startGalleryOpening() {
     img.src = src;
   });
 
-  // CREATE HISTORY PHOTO CARDS
   const historyCards = galleryAssets.history.map((src, index) => {
     const isLeft = index % 2 === 0;
     const side = isLeft ? "-430px" : "430px";
@@ -3737,12 +3703,10 @@ function startGalleryOpening() {
     `;
   }).join("");
 
-  // CREATE FULLSCREEN OPENING
   const intro = document.createElement("div");
   intro.id = "gallery-opening";
 
   intro.innerHTML = `
-    <!-- SCENE 1: GOLDEN DOOR -->
     <div class="gallery-door-scene">
       <video
         class="gallery-door-image"
@@ -3759,7 +3723,6 @@ function startGalleryOpening() {
       </video>
     </div>
 
-    <!-- SCENE 2: GOLDEN TIME VORTEX -->
     <div class="gallery-tunnel-scene">
       <div class="gallery-tunnel-light"></div>
       <div class="gallery-tunnel-track">
@@ -3768,7 +3731,6 @@ function startGalleryOpening() {
       <div class="gallery-tunnel-vignette"></div>
     </div>
 
-    <!-- SCENE 3: MUSEUM LOGO -->
     <div class="gallery-logo-scene">
       <img
         src="${galleryAssets.logo}"
@@ -3778,7 +3740,6 @@ function startGalleryOpening() {
     </div>
   `;
 
-  // START GALLERY SEQUENCE
   function beginGallerySequence() {
     document.body.appendChild(intro);
 
@@ -3814,8 +3775,9 @@ function startGalleryOpening() {
   beginGallerySequence();
 }
 
-function showGalleryInstructions() {
 
+// GALLERY INSTRUCTIONS
+function showGalleryInstructions() {
   const lang = document.body.dataset.language || "en";
 
   const challenge = normalChallenges.find(
@@ -3859,8 +3821,10 @@ function showGalleryInstructions() {
 
     startGalleryKeywordGame();
   });
-}   
+}
 
+
+// GALLERY KEYWORD GAME
 function startGalleryKeywordGame() {
   const container = document.getElementById("challenge-game-container");
 
@@ -3874,36 +3838,35 @@ function startGalleryKeywordGame() {
 
   const keywords = challenge.keywords.map(item => item[lang]);
 
-  
-const article = lang === "en"
-  ? `
-    <p>
-      Penang History Gallery is an
-      <span class="gallery-dropzone" data-answer="${keywords[0]}">DROP HERE</span>
-      that takes visitors on a journey through 171 years of Penang's rich history and
-      <span class="gallery-dropzone" data-answer="${keywords[1]}">DROP HERE</span>.
-    </p>
+  const article = lang === "en"
+    ? `
+      <p>
+        Penang History Gallery is an
+        <span class="gallery-dropzone" data-answer="${keywords[0]}">DROP HERE</span>
+        that takes visitors on a journey through 171 years of Penang's rich history and
+        <span class="gallery-dropzone" data-answer="${keywords[1]}">DROP HERE</span>.
+      </p>
 
-    <p>
-      Visitors can explore historical scenes, discover wartime stories, play traditional games and experience workshops that preserve
-      <span class="gallery-dropzone" data-answer="${keywords[2]}">DROP HERE</span>
-      cultural heritage.
-    </p>
-  `
-  : `
-    <p>
-      槟城历史体验馆是一座
-      <span class="gallery-dropzone" data-answer="${keywords[0]}">拖放至此</span>，
-      带领访客展开一段穿越时光的旅程，探索槟城171年的悠久历史与
-      <span class="gallery-dropzone" data-answer="${keywords[1]}">拖放至此</span>。
-    </p>
+      <p>
+        Visitors can explore historical scenes, discover wartime stories, play traditional games and experience workshops that preserve
+        <span class="gallery-dropzone" data-answer="${keywords[2]}">DROP HERE</span>
+        cultural heritage.
+      </p>
+    `
+    : `
+      <p>
+        槟城历史体验馆是一座
+        <span class="gallery-dropzone" data-answer="${keywords[0]}">拖放至此</span>，
+        带领访客展开一段穿越时光的旅程，探索槟城171年的悠久历史与
+        <span class="gallery-dropzone" data-answer="${keywords[1]}">拖放至此</span>。
+      </p>
 
-    <p>
-      访客可以探索历史故事、了解战时场景、体验传统游戏，以及参与保存
-      <span class="gallery-dropzone" data-answer="${keywords[2]}">拖放至此</span>
-      文化遗产的工作坊。
-    </p>
-  `;
+      <p>
+        访客可以探索历史故事、了解战时场景、体验传统游戏，以及参与保存
+        <span class="gallery-dropzone" data-answer="${keywords[2]}">拖放至此</span>
+        文化遗产的工作坊。
+      </p>
+    `;
 
   const shuffled = [...keywords].sort(() => Math.random() - 0.5);
 
@@ -3915,32 +3878,28 @@ const article = lang === "en"
     ? "Drag the correct keywords into the matching blanks."
     : "将正确的关键词拖放到对应的空格中。";
 
-  const dropText = lang === "en"
-    ? "DROP HERE"
-    : "拖放至此";
-
   container.innerHTML = `
-     <div id="gallery-keyword-game">
-       <h2>${heading}</h2>
-       <p>${instruction}</p>
-   
-       <div class="gallery-question">
-         ${article}
-       </div>
-   
-       <div class="gallery-keyword-bank">
-         ${shuffled.map(word => `
-           <div class="gallery-keyword"
-             draggable="true"
-             data-word="${word}">
-             ${word}
-           </div>
-         `).join("")}
-       </div>
-   
-       <p id="gallery-game-message"></p>
-     </div>
-   `;
+    <div id="gallery-keyword-game">
+      <h2>${heading}</h2>
+      <p>${instruction}</p>
+
+      <div class="gallery-question">
+        ${article}
+      </div>
+
+      <div class="gallery-keyword-bank">
+        ${shuffled.map(word => `
+          <div class="gallery-keyword"
+            draggable="true"
+            data-word="${word}">
+            ${word}
+          </div>
+        `).join("")}
+      </div>
+
+      <p id="gallery-game-message"></p>
+    </div>
+  `;
 
   const dropzones = container.querySelectorAll(".gallery-dropzone");
   const message = document.getElementById("gallery-game-message");
@@ -3978,42 +3937,44 @@ const article = lang === "en"
         );
 
         if (allCorrect) {
-         container.innerHTML = `
-           <div id="gallery-museum-intro" class="gallery-scroll">
-             <div class="gallery-scroll-content">
-         
-               <!-- 博物馆介绍内容放这里 -->
-         
-             </div>
-           </div>
-         
-           <div class="gallery-social-instructions">
-             <p>
-               ${lang === "en"
-                 ? "After reading the museum introduction, your team must publish a social media post using the following hashtags:"
-                 : "阅读完博物馆介绍后，队伍必须发布社交媒体贴文，并使用以下指定标签："}
-             </p>
-         
-             <p><strong>#PenangHistoryGallery</strong></p>
-             <p><strong>#GeorgetownUrbanSprint</strong></p>
-             <p><strong>@traveloopmy</strong></p>
-         
-             <p>
-               ${lang === "en"
-                 ? "The Game Master will verify that your team has published the post."
-                 : "游戏管理员（GM）将确认队伍是否已经发布贴文。"}
-             </p>
-           </div>
-            `;
-         } else {
-           message.textContent = lang === "en"
-             ? "Not quite! Try another keyword."
-             : "不正确哦！请再试一次。";
+          container.innerHTML = `
+            <div id="gallery-museum-intro" class="gallery-scroll">
+              <div class="gallery-scroll-content">
+                <!-- 博物馆介绍内容放这里 -->
+              </div>
+            </div>
+
+            <div class="gallery-social-instructions">
+              <p>
+                ${lang === "en"
+                  ? "After reading the museum introduction, your team must publish a social media post using the following hashtags:"
+                  : "阅读完博物馆介绍后，队伍必须发布社交媒体贴文，并使用以下指定标签："}
+              </p>
+
+              <p><strong>#PenangHistoryGallery</strong></p>
+              <p><strong>#GeorgetownUrbanSprint</strong></p>
+              <p><strong>@traveloopmy</strong></p>
+
+              <p>
+                ${lang === "en"
+                  ? "The Game Master will verify that your team has published the post."
+                  : "游戏管理员（GM）将确认队伍是否已经发布贴文。"}
+              </p>
+            </div>
+          `;
         }
-     });
+
+      } else {
+        message.textContent = lang === "en"
+          ? "Not quite! Try another keyword."
+          : "不正确哦！请再试一次。";
+      }
+    });
   });
 }
 
+
+// MEMORY RELAY GAME
 function startMemoryRelay() {
   const container = document.getElementById("challenge-game-container");
 
@@ -4033,7 +3994,6 @@ function startMemoryRelay() {
   let remaining = readingTime;
   let timer = null;
 
-  // CREATE MEMORY RELAY SCREEN
   container.innerHTML = `
     <div id="memory-relay-game">
 
@@ -4074,7 +4034,7 @@ function startMemoryRelay() {
     </div>
   `;
 
-  // ADD GAME STYLE
+  // MEMORY RELAY STYLE
   if (!document.getElementById("memory-relay-style")) {
     const style = document.createElement("style");
     style.id = "memory-relay-style";
