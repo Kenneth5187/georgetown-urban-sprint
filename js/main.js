@@ -3558,7 +3558,8 @@ function openChallenge(id) {
     ` : ""}
 
     <p>${challenge.important[lang]}</p>
-    
+  `;
+
   showPage("challenge-detail-page");
 
   const gameContainer = document.getElementById("challenge-game-container");
