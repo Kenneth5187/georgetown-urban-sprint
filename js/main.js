@@ -3245,8 +3245,7 @@ const normalChallenges = [
       en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
       zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
     }
-  },
-    {
+  {
     id: "growing-up-together",
     en: "Growing Up Together",
     zh: "一起成长",
@@ -3258,6 +3257,11 @@ const normalChallenges = [
       zh: [
         "以 Brother & Sister on Swing 壁画为背景，拍摄一张创意团队照片。"
       ]
+    },
+
+    important: {
+      en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
+      zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
     }
   },
 
@@ -3275,6 +3279,11 @@ const normalChallenges = [
         "全队排成一列，组成一条人体火车。",
         "拍摄一张创意照片，让队伍看起来像是 Children on a Bicycle 壁画的延伸。"
       ]
+    },
+
+    important: {
+      en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
+      zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
     }
   },
 
@@ -3290,6 +3299,11 @@ const normalChallenges = [
       zh: [
         "通过有趣又有创意的团队姿势，与 Boy on Motorbike 壁画进行互动拍照。"
       ]
+    },
+
+    important: {
+      en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
+      zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
     }
   },
 
@@ -3305,6 +3319,11 @@ const normalChallenges = [
       zh: [
         "拍摄一张创意团队照片，展示所有队员的鞋子。"
       ]
+    },
+
+    important: {
+      en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
+      zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
     },
 
     image: "https://drive.google.com/file/d/1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb/preview"
