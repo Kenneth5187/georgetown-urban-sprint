@@ -3453,13 +3453,11 @@ const normalChallenges = [
       en: [
         "The first player must read the secret message displayed on the Traveloop App within the given time.",
         "After reading, the first player must verbally pass the message to the second player. The message must then be passed down the line until it reaches the sixth player.",
-        "Only verbal communication is allowed. Writing, recording or showing the original message to other players is strictly prohibited.",
         "The sixth player must recall and retell as much of the original message as possible to the Game Master."
       ],
       zh: [
         "第一位队员必须在指定时间内，阅读 Traveloop App 上显示的秘密讯息。",
         "阅读结束后，第一位队员必须将讯息口头传达给第二位队员，再依序传递，直到第六位队员。",
-        "过程中只允许口头传递，严禁写下、录音或向其他队员展示原始讯息。",
         "最后一位队员必须尽可能完整地向游戏管理员（GM）复述所记得的内容。"
       ]
     },
