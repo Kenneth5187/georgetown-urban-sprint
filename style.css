@@ -1822,10 +1822,9 @@ body[data-language="zh"] .lang-en {
   }
 }
 
-
 /* ===== SEQUENCE CONTROL ===== */
 
-/* Scene 1: Door photo */
+/* SCENE 1: GOLDEN DOOR */
 .gallery-door-scene {
   background: #02050d;
   animation: none;
@@ -1850,7 +1849,7 @@ body[data-language="zh"] .lang-en {
   }
 }
 
-/* Scene 2: Tunnel stays hidden until called */
+/* SCENE 2: GOLDEN TIME VORTEX */
 .gallery-tunnel-scene {
   opacity: 0;
   animation: none;
@@ -1860,7 +1859,20 @@ body[data-language="zh"] .lang-en {
   animation: galleryTunnelReveal 0.5s ease forwards;
 }
 
-/* Scene 3: Logo stays hidden until called */
+.gallery-tunnel-scene.fade-out {
+  animation: galleryTunnelFade 1.2s ease forwards;
+}
+
+@keyframes galleryTunnelFade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* SCENE 3: MUSEUM LOGO */
 .gallery-logo-scene {
   opacity: 0;
   visibility: hidden;
@@ -1871,6 +1883,28 @@ body[data-language="zh"] .lang-en {
   animation: galleryLogoReveal 1.2s ease forwards;
 }
 
+.gallery-logo-image {
+  width: min(92%, 1000px);
+  max-height: 90vh;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 0 25px rgba(230, 195, 106, 0.7))
+    drop-shadow(0 0 60px rgba(230, 195, 106, 0.35));
+}
+
+@keyframes galleryLogoReveal {
+  0% {
+    opacity: 0;
+    visibility: visible;
+    transform: scale(0.75);
+  }
+
+  100% {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+  }
+}
 
 /* =====================================
    CHALLENGE 02 - GALLERY KEYWORD GAME
