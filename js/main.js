@@ -3329,6 +3329,33 @@ const normalChallenges = [
     image: "https://drive.google.com/file/d/1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb/preview"
   },
   {
+     id: "reel-to-real",
+     en: "Reel to Real",
+     zh: "舞动真实",
+   
+     instructions: {
+       en: [
+         "Find a viral dance video online.",
+         "Discuss and choose a dance together with your team.",
+         "Work together to recreate the dance movements.",
+         "Perform the dance as a team.",
+         "The Game Master will record your team's performance as proof of completion."
+       ],
+       zh: [
+         "在网上寻找一段热门舞蹈视频。",
+         "与队友一起讨论并选定一段舞蹈。",
+         "全队合作，模仿并练习舞蹈动作。",
+         "以团队形式完成舞蹈表演。",
+         "游戏管理员（GM）将录制团队表演，作为完成任务的证明。"
+       ]
+     },
+   
+     important: {
+       en: "IMPORTANT: Your team may choose any viral dance. Be creative, work together and have fun!",
+       zh: "重要提醒：队伍可以自由选择任何热门舞蹈。发挥创意、团队合作，尽情享受表演的乐趣！"
+     }
+  },
+  {
     id: "penang-history-gallery",
     en: "Penang History Gallery Museum",
     zh: "槟城历史画廊博物馆",
