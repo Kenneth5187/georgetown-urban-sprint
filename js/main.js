@@ -3974,13 +3974,13 @@ const article = lang === "en"
                  : "游戏管理员（GM）将确认队伍是否已经发布贴文。"}
              </p>
            </div>
-         `;
-      } else {
-        message.textContent = lang === "en"
-          ? "Not quite! Try another keyword."
-          : "不正确哦！请再试一次。";
-      }
+            `;
+         } else {
+           message.textContent = lang === "en"
+             ? "Not quite! Try another keyword."
+             : "不正确哦！请再试一次。";
+        }
+      });
     });
   });
- });
 }
