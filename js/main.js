@@ -3423,11 +3423,11 @@ const normalChallenges = [
     instructions: {
       en: [
         "Complete the Interactive Gallery challenge by dragging the three correct keywords into their matching blanks.",
-        "Unlock the museum introduction and read it together as a team."
+        "Unlock the museum introduction and read it together as a team at the designated location."
       ],
       zh: [
         "通过拖放游戏，将三个正确的关键词放入对应的空格。",
-        "成功解锁博物馆介绍后，与队友一起阅读内容。"
+        "成功解锁博物馆介绍后，与队友在指定地点一起阅读内容。"
       ]
     },
 
@@ -3903,7 +3903,6 @@ function showGalleryInstructions() {
   });
 }
 
-
 // GALLERY KEYWORD GAME
 function startGalleryKeywordGame() {
   const container = document.getElementById("challenge-game-container");
@@ -4060,6 +4059,7 @@ function startGalleryKeywordGame() {
               <p><strong>#PenangHistoryGallery</strong></p>
               <p><strong>#GeorgetownUrbanSprint</strong></p>
               <p><strong>@traveloopmy</strong></p>
+              <p><strong>@penang_history_gallery</strong></p>
 
               <p>
                 ${lang === "en"
