@@ -3353,8 +3353,61 @@ const normalChallenges = [
      important: {
        en: "IMPORTANT: Your team may choose any viral dance. Be creative, work together and have fun!",
        zh: "重要提醒：队伍可以自由选择任何热门舞蹈。发挥创意、团队合作，尽情享受表演的乐趣！"
+      }
+     },
+     {
+     id: "mingle-around",
+     en: "Mingle Around",
+     zh: "轮流接龙",
+     instructions: {
+       en: [
+         "Each team member takes turns reading one word from the sculpture while the Game Master records a video.",
+         "No discussion is allowed during the challenge.",
+         "If anyone makes a mistake, the entire team must start again.",
+         "The Game Master will record your team's performance to verify completion."
+       ],
+       zh: [
+         "每位队员轮流读出雕塑上的一个单词，同时由游戏管理员（GM）录制视频。",
+         "挑战过程中不允许讨论。",
+         "如果任何一位队员出错，整队必须重新开始。",
+         "游戏管理员（GM）将录制团队表现，以确认挑战完成。"
+       ]
      }
-  },
+   },
+   {
+     id: "five-foot-way-shuffle",
+     en: "The Five-Foot Way Shuffle",
+     zh: "五脚基同步舞",
+     instructions: {
+       en: [
+         "The whole team must perform a synchronized dance along a historical five-foot way.",
+         "Everyone must move in sync as a team.",
+         "The Game Master will record your team's performance to verify completion."
+       ],
+       zh: [
+         "全队必须在历史悠久的五脚基上完成一段同步舞蹈。",
+         "所有队员必须保持一致的节奏与动作。",
+         "游戏管理员（GM）将录制团队表现，以确认挑战完成。"
+       ]
+     }
+   },
+   {
+     id: "resting-tiger",
+     en: "Tiger's Pounce",
+     zh: "猛虎扑跃",
+     instructions: {
+       en: [
+         "All team members must perform 5 synchronized squat jumps, inspired by a tiger's powerful pounce.",
+         "Everyone must jump and land together.",
+         "The Game Master will record your team's performance to verify completion."
+       ],
+       zh: [
+         "全队成员必须模仿老虎强而有力的扑跃动作，同时完成 5 次深蹲跳。",
+         "所有队员必须同时起跳、同时落地。",
+         "游戏管理员（GM）将录制团队表现，以确认挑战完成。"
+       ]
+     }
+   },
   {
     id: "penang-history-gallery",
     en: "Penang History Gallery Museum",
