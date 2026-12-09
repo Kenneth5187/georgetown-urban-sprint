@@ -3896,8 +3896,7 @@ const article = lang === "en"
            <div id="gallery-museum-intro" class="gallery-scroll">
              <div class="gallery-scroll-content">
          
-               <h2>WHAT IS THIS PLACE?</h2>
-               <h2>这里究竟是什么地方？</h2>
+               <h2>${currentLang === 'en' ? 'WHAT IS THIS PLACE?' : '这里究竟是什么地方？'}</h2>
          
                ${
                  lang === "en"
