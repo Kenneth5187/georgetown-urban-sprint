@@ -3605,11 +3605,6 @@ function beginGallerySequence() {
   const tunnel = intro.querySelector(".gallery-tunnel-scene");
   const logo = intro.querySelector(".gallery-logo-scene");
 
-  // 0.8s: Start golden light
-  setTimeout(() => {
-    door.classList.add("gold-start");
-  }, 800);
-
   // 3.6s: Gold finishes, tunnel appears
   setTimeout(() => {
     door.classList.add("fade-out");
