@@ -3244,6 +3244,7 @@ const normalChallenges = [
     important: {
       en: "IMPORTANT: The Game Master will take the required photo and verify your team's completion.",
       zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
+      }
     },
     {
       id: "growing-up-together",
@@ -3434,7 +3435,7 @@ function openChallenge(id) {
    
     document.getElementById("challenge-detail-content").innerHTML = "";
    
-    document.getElementById("challenge-page-heading").style.display = "none";
+    document.querySelector("#challenge-detail-page .page-heading").style.display = "none";
    
     document.getElementById("challenge-detail-content").style.display = "none";
    
@@ -3448,7 +3449,7 @@ function openChallenge(id) {
   }
 
   // NORMAL CHALLENGES: KEEP ORIGINAL FLOW
-  document.getElementById("challenge-page-heading").style.display = "";
+  document.querySelector("#challenge-detail-page .page-heading").style.display = "";
    
   document.getElementById("challenge-detail-title").style.display = "";
 
