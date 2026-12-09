@@ -3497,7 +3497,24 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
       en: "IMPORTANT: Only the first player is allowed to view the original message. The Game Master will compare the sixth player's retelling with the original message to determine the team's score.",
       zh: "重要提醒：只有第一位队员可以查看原始讯息。游戏管理员（GM）将根据第六位队员的复述内容与原始讯息进行核对，并评定队伍成绩。"
     }
-  }
+  },
+  {
+     id: "right-place-right-time",
+     en: "Right Place, Right Time",
+     zh: "天时地利",
+     instructions: {
+       en: [
+         "Capture three different types of transport in one single photo at the same time."
+       ],
+       zh: [
+         "在同一时间、同一张照片中捕捉三种不同类型的交通工具。"
+       ]
+     },
+     important: {
+       en: "IMPORTANT: All three types of transport must appear in the same photo. Always be aware of your surroundings and put safety first.",
+       zh: "重要提醒：三种不同类型的交通工具必须同时出现在同一张照片中。请时刻留意周围环境，并以人身安全为先。"
+     }
+   },
 ];
 
 
