@@ -3599,7 +3599,37 @@ function openChallenge(id) {
    
      return;
    }
-      
+   
+     // MEMORY RELAY: START DIRECTLY
+   if (id === "memory-relay") {
+
+     const gameContainer = document.getElementById("challenge-game-container");
+
+     if (!gameContainer) return;
+
+     pages.forEach(function(page) {
+       page.style.display = "none";
+     });
+
+     const detailPage = document.getElementById("challenge-detail-page");
+
+     if (detailPage) {
+       detailPage.style.display = "block";
+     }
+
+     document.querySelector("#challenge-detail-page .page-heading").style.display = "none";
+
+     document.getElementById("challenge-detail-title").style.display = "none";
+
+     document.getElementById("challenge-detail-content").style.display = "none";
+
+     gameContainer.innerHTML = "";
+
+     startMemoryRelay();
+
+     return;
+   }
+   
   // NORMAL CHALLENGES: KEEP ORIGINAL FLOW
   document.querySelector("#challenge-detail-page .page-heading").style.display = "";
    
