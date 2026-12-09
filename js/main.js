@@ -3665,7 +3665,6 @@ const galleryAssets = {
   ].map(id => `https://drive.google.com/thumbnail?id=${id}&sz=w1000`)
 };
 
-
 function startGalleryOpening() {
 
   // REMOVE ANY PREVIOUS GALLERY OPENING
@@ -3983,4 +3982,5 @@ const article = lang === "en"
       }
     });
   });
+ });
 }
