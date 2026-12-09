@@ -3571,31 +3571,27 @@ function openChallenge(id) {
     return;
   }
 
-  // MEMORY RELAY: START DIRECTLY
-  if (id === "memory-relay") {
-    const gameContainer = document.getElementById("challenge-game-container");
-
-    if (!gameContainer) return;
-
-    pages.forEach(function(page) {
-      page.style.display = "none";
-    });
-
-    const detailPage = document.getElementById("challenge-detail-page");
-
-    if (detailPage) {
-      detailPage.style.display = "block";
-    }
-
-    document.querySelector("#challenge-detail-page .page-heading").style.display = "none";
-    document.getElementById("challenge-detail-title").style.display = "none";
-    document.getElementById("challenge-detail-content").style.display = "none";
-
-    gameContainer.innerHTML = "";
-
-    startMemoryRelay();
-    return;
-  }
+   // MEMORY RELAY: SHOW INSTRUCTIONS FIRST
+   if (id === "memory-relay") {
+     const gameContainer = document.getElementById("challenge-game-container");
+   
+     if (!gameContainer) return;
+   
+     pages.forEach(function(page) {
+       page.style.display = "none";
+     });
+   
+     const detailPage = document.getElementById("challenge-detail-page");
+   
+     if (detailPage) {
+       detailPage.style.display = "block";
+     }
+   
+     gameContainer.innerHTML = "";
+   
+     showMemoryRelayInstructions();
+     return;
+   }
 
   // NORMAL CHALLENGES
   document.querySelector("#challenge-detail-page .page-heading").style.display = "";
@@ -3636,6 +3632,57 @@ function openChallenge(id) {
   }
 }
 
+// MEMORY RELAY INSTRUCTIONS
+function showMemoryRelayInstructions() {
+  const lang = document.body.dataset.language || "en";
+
+  const challenge = normalChallenges.find(
+    item => item.id === "memory-relay"
+  );
+
+  if (!challenge) return;
+
+  const heading = document.querySelector(
+    "#challenge-detail-page .page-heading"
+  );
+
+  const title = document.getElementById("challenge-detail-title");
+  const content = document.getElementById("challenge-detail-content");
+
+  heading.style.display = "";
+  title.style.display = "";
+  content.style.display = "";
+
+  title.textContent = challenge[lang];
+
+  content.innerHTML = `
+    <h3>${lang === "en" ? "INSTRUCTIONS" : "游戏说明"}</h3>
+
+    <ol>
+      ${challenge.instructions[lang].map(function(item) {
+        return `<li>${item}</li>`;
+      }).join("")}
+    </ol>
+
+    <button
+      type="button"
+      id="start-memory-relay-button"
+      class="primary-btn"
+    >
+      ${lang === "en" ? "START CHALLENGE" : "开始挑战"}
+    </button>
+  `;
+
+  document.getElementById("start-memory-relay-button")
+    .addEventListener("click", function() {
+
+      heading.style.display = "none";
+      title.style.display = "none";
+      content.style.display = "none";
+
+      startMemoryRelay();
+    });
+}
 
 // GOOGLE DRIVE IMAGE URL
 function getDriveImageUrl(fileId) {
