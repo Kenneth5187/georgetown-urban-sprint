@@ -3476,11 +3476,18 @@ function startGalleryOpening() {
 
     <!-- SCENE 1: GOLDEN DOOR -->
     <div class="gallery-door-scene">
-      <img
-        src="${galleryAssets.door}"
-        alt="A woman opening a door"
+      <video
         class="gallery-door-image"
-      />
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+      >
+  <source
+    src="https://drive.google.com/uc?export=download&id=1uO74LLDeCL36vopDdGqA3cjykvUHAis_"
+    type="video/mp4"
+  />
+</video>
     </div>
 
     <!-- SCENE 2: GOLDEN TIME VORTEX -->
@@ -3509,8 +3516,6 @@ function startGalleryOpening() {
 
   
 // WAIT FOR THE DOOR PHOTO TO LOAD FIRST
-const doorPreload = new Image();
-
 function beginGallerySequence() {
 
   document.body.appendChild(intro);
@@ -3543,10 +3548,8 @@ function beginGallerySequence() {
   }, 8600);
 }
 
-doorPreload.onload = beginGallerySequence;
-doorPreload.onerror = beginGallerySequence;
-doorPreload.src = galleryAssets.door;
-
+beginGallerySequence();
+   
 }
 
 
