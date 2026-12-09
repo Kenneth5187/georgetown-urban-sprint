@@ -3483,11 +3483,8 @@ function startGalleryOpening() {
         playsinline
         preload="auto"
       >
-  <source
-    src="https://drive.google.com/uc?export=download&id=1uO74LLDeCL36vopDdGqA3cjykvUHAis_"
-    type="video/mp4"
-  />
-</video>
+      <source src="assets/gallery-door.mp4" type="video/mp4">
+      </video>
     </div>
 
     <!-- SCENE 2: GOLDEN TIME VORTEX -->
