@@ -3326,7 +3326,7 @@ const normalChallenges = [
       zh: "重要提醒：游戏管理员（GM）将负责拍照并确认队伍完成任务。"
     },
 
-      image: "https://drive.google.com/uc?export=view&id=1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb"
+      image: "https://drive.google.com/thumbnail?id=1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb&sz=w1000"
   },
   {
      id: "reel-to-real",
