@@ -3940,7 +3940,33 @@ function startGalleryKeywordGame() {
           container.innerHTML = `
             <div id="gallery-museum-intro" class="gallery-scroll">
               <div class="gallery-scroll-content">
-                <!-- 博物馆介绍内容放这里 -->
+            
+                <h2>${lang === "en" ? "WHAT IS THIS PLACE?" : "这里是什么地方？"}</h2>
+            
+                <p>
+                  ${lang === "en"
+                    ? "Penang History Gallery is an interactive gallery that takes you on a journey through 171 years of Penang’s rich history and cultural heritage."
+                    : "槟城历史馆是一座互动式历史文化展馆，带领你穿越时光，探索槟城长达171年的丰富历史与文化遗产。"}
+                </p>
+            
+                <p>
+                  ${lang === "en"
+                    ? "Step back in time as you explore life-sized historical scenes, discover wartime stories, play traditional games, experience intangible cultural heritage workshops, and even step inside an old tram."
+                    : "走进时光长廊，探索栩栩如生的历史场景，了解战乱时期的故事，体验传统游戏与非物质文化遗产工作坊，甚至亲自走进一辆旧式电车。"}
+                </p>
+            
+                <p>
+                  ${lang === "en"
+                    ? "Relive the past and rediscover the stories that shaped Penang."
+                    : "重温昔日岁月，重新发现那些塑造今日槟城的历史故事。"}
+                </p>
+            
+                <p class="gallery-highlight">
+                  ${lang === "en"
+                    ? "You don’t just learn about Penang. You walk into its story."
+                    : "你不只是认识槟城，而是亲身走进槟城的故事。"}
+                </p>
+            
               </div>
             </div>
 
