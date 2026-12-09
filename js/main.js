@@ -3385,22 +3385,24 @@ const normalChallenges = [
   {
     id: "five-foot-way-shuffle",
     en: "The Five-Foot Way Shuffle",
-    zh: "五脚基同步舞",
-
+    zh: "五脚基曳步舞挑战",
+  
     instructions: {
       en: [
-        "The whole team must perform a synchronized dance along a historical five-foot way.",
-        "Everyone must move in sync as a team."
+        "Choose a Shuffle Dance style or routine, such as Melbourne Shuffle or Running Man.",
+        "Get your whole team together and perform a synchronized Shuffle Dance routine along the historical five-foot way.",
+        "Make sure everyone participates and keeps up with the rhythm!"
       ],
       zh: [
-        "全队必须在历史悠久的五脚基上完成一段同步舞蹈。",
-        "所有队员必须保持一致的节奏与动作。"
+        "选择一种曳步舞风格或舞步，例如 Melbourne Shuffle（墨尔本曳步舞）或 Running Man（原地跑步步法）。",
+        "全队一起在历史悠久的五脚基上，完成一段整齐同步的曳步舞表演。",
+        "确保每位队员都参与，并跟上音乐节奏！"
       ]
     },
-
+  
     important: {
-      en: "IMPORTANT: The Game Master will record a video of your team's synchronized dance for verification purposes. Please perform within your comfort level and stop if you feel unwell.",
-      zh: "重要提醒：游戏管理员（GM）将录制团队同步舞蹈过程，以确认任务完成。请根据自身身体状况参与，如感到不适，请停止挑战。"
+      en: "IMPORTANT: Your team may choose its own Shuffle Dance routine. Beginners may perform simplified footwork. The Game Master will record a video of your performance for verification. Please perform within your comfort level and stop if you feel unwell.",
+      zh: "重要提醒：队伍可以自由选择曳步舞动作组合。初学者可以使用简化版步法。游戏管理员（GM）将录制表演视频，以确认任务完成。请根据自身身体状况参与，如感到不适，请停止挑战。"
     }
   },
 
