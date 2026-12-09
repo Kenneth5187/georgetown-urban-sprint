@@ -3615,7 +3615,7 @@ function startGalleryOpening() {
     oldOpening.remove();
   }
 
-  // PRELOAD HISTORY PHOTOS AND LOGO IN THE BACKGROUND
+  // PRELOAD HISTORY PHOTOS AND LOGO
   const backgroundImages = [
     galleryAssets.logo,
     ...galleryAssets.history
@@ -3629,7 +3629,6 @@ function startGalleryOpening() {
   // CREATE HISTORY PHOTO CARDS
   const historyCards = galleryAssets.history.map((src, index) => {
     const isLeft = index % 2 === 0;
-
     const side = isLeft ? "-430px" : "430px";
     const angle = isLeft ? "32deg" : "-32deg";
     const vertical = (index % 3 - 1) * 70;
@@ -3651,39 +3650,33 @@ function startGalleryOpening() {
 
   // CREATE FULLSCREEN OPENING
   const intro = document.createElement("div");
-
   intro.id = "gallery-opening";
 
   intro.innerHTML = `
-
-   <!-- SCENE 1: GOLDEN DOOR -->
-   <div class="gallery-door-scene">
-     <video
-       class="gallery-door-image"
-       autoplay
-       muted
-       playsinline
-       preload="auto"
-       poster="${galleryAssets.door}"
-     >
-       <source
-         src="https://www.dropbox.com/scl/fi/44xih2nzjrmiu3mh3je0t/eeae5c03-a8ea-4ea3-aeaa-d7ab050868a1.mp4?rlkey=n9d42pwngcgb84c5l1nv573m3&st=6wxmx389&raw=1"
-         type="video/mp4"
-       >
-     </video>
-   </div>
+    <!-- SCENE 1: GOLDEN DOOR -->
+    <div class="gallery-door-scene">
+      <video
+        class="gallery-door-image"
+        autoplay
+        muted
+        playsinline
+        preload="auto"
+        poster="${galleryAssets.door}"
+      >
+        <source
+          src="https://www.dropbox.com/scl/fi/44xih2nzjrmiu3mh3je0t/eeae5c03-a8ea-4ea3-aeaa-d7ab050868a1.mp4?rlkey=n9d42pwngcgb84c5l1nv573m3&st=6wxmx389&raw=1"
+          type="video/mp4"
+        >
+      </video>
+    </div>
 
     <!-- SCENE 2: GOLDEN TIME VORTEX -->
     <div class="gallery-tunnel-scene">
-
       <div class="gallery-tunnel-light"></div>
-
       <div class="gallery-tunnel-track">
         ${historyCards}
       </div>
-
       <div class="gallery-tunnel-vignette"></div>
-
     </div>
 
     <!-- SCENE 3: MUSEUM LOGO -->
@@ -3694,43 +3687,42 @@ function startGalleryOpening() {
         class="gallery-logo-image"
       />
     </div>
-
   `;
 
-  
-// WAIT FOR THE DOOR PHOTO TO LOAD FIRST
-   function beginGallerySequence() {
-     document.body.appendChild(intro);
-   
-     const door = intro.querySelector(".gallery-door-scene");
-     const video = intro.querySelector(".gallery-door-image");
-     const tunnel = intro.querySelector(".gallery-tunnel-scene");
-     const logo = intro.querySelector(".gallery-logo-scene");
-   
-     function enterTunnel() {
-       door.classList.add("fade-out");
-       tunnel.classList.add("show");
-   
+  // START GALLERY SEQUENCE
+  function beginGallerySequence() {
+    document.body.appendChild(intro);
+
+    const door = intro.querySelector(".gallery-door-scene");
+    const video = intro.querySelector(".gallery-door-image");
+    const tunnel = intro.querySelector(".gallery-tunnel-scene");
+    const logo = intro.querySelector(".gallery-logo-scene");
+
+    function enterTunnel() {
+      door.classList.add("fade-out");
+      tunnel.classList.add("show");
+
       setTimeout(() => {
         tunnel.classList.add("fade-out");
         logo.classList.add("show");
       }, 3000);
-   
+
       setTimeout(() => {
         intro.remove();
         showGalleryInstructions();
       }, 5000);
-   
-     video.addEventListener("ended", enterTunnel, { once: true });
-   
-     video.play().catch(() => {
-       video.addEventListener("canplay", () => {
-         video.play();
-       }, { once: true });
-     });
-   }
-   
-   beginGallerySequence();   
+    }
+
+    video.addEventListener("ended", enterTunnel, { once: true });
+
+    video.play().catch(() => {
+      video.addEventListener("canplay", () => {
+        video.play();
+      }, { once: true });
+    });
+  }
+
+  beginGallerySequence();
 }
 
 function showGalleryInstructions() {
