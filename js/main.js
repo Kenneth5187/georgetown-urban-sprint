@@ -3318,7 +3318,7 @@ const normalChallenges = [
       en: "IMPORTANT: The Game Master will take the required team photo to verify your team's completion.",
       zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，以确认队伍完成任务。"
     },
-    image: "https://drive.google.com/uc?export=view&id=1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb"
+    image: "https://drive.google.com/thumbnail?id=1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb&sz=w1000"
   },
 
   {
