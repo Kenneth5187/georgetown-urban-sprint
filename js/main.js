@@ -3984,3 +3984,191 @@ const article = lang === "en"
     });
   });
 }
+
+function startMemoryRelay() {
+  const container = document.getElementById("challenge-game-container");
+
+  if (!container) return;
+
+  const lang = document.body.dataset.language || "en";
+
+  const challenge = normalChallenges.find(
+    item => item.id === "memory-relay"
+  );
+
+  if (!challenge || !challenge.memoryRelay) return;
+
+  const readingTime = challenge.memoryRelay.readingTime || 90;
+  const passage = challenge.memoryRelay.passage[lang];
+
+  let remaining = readingTime;
+  let timer = null;
+
+  // CREATE MEMORY RELAY SCREEN
+  container.innerHTML = `
+    <div id="memory-relay-game">
+
+      <h2>
+        ${lang === "en" ? "THE MEMORY RELAY" : "记忆接力挑战"}
+      </h2>
+
+      <p>
+        ${lang === "en"
+          ? "MEMORISE THE MESSAGE BEFORE TIME RUNS OUT!"
+          : "在时间结束前，尽可能记住这段讯息！"}
+      </p>
+
+      <div class="memory-relay-timer">
+        <span id="memory-relay-countdown">01:30</span>
+      </div>
+
+      <div class="memory-relay-viewport">
+        <div id="memory-relay-passage">
+          ${passage
+            .split("\n\n")
+            .map(paragraph => `<p>${paragraph}</p>`)
+            .join("")}
+        </div>
+      </div>
+
+      <div id="memory-relay-finished" style="display:none;">
+        <h2>
+          ${lang === "en" ? "TIME'S UP!" : "时间到！"}
+        </h2>
+        <p>
+          ${lang === "en"
+            ? "The original message is now locked. Pass the message verbally to your teammates."
+            : "原始讯息已隐藏。现在开始将讯息口头传递给队友。"}
+        </p>
+      </div>
+
+    </div>
+  `;
+
+  // ADD GAME STYLE
+  if (!document.getElementById("memory-relay-style")) {
+    const style = document.createElement("style");
+    style.id = "memory-relay-style";
+
+    style.textContent = `
+      #memory-relay-game {
+        width: 100%;
+        max-width: 750px;
+        margin: 0 auto;
+        text-align: center;
+        padding: 20px;
+      }
+
+      #memory-relay-game h2 {
+        font-size: 26px;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+      }
+
+      #memory-relay-game > p {
+        font-size: 15px;
+        margin-bottom: 20px;
+      }
+
+      .memory-relay-timer {
+        font-size: 36px;
+        font-weight: bold;
+        letter-spacing: 3px;
+        margin: 15px auto;
+        color: #d4af37;
+      }
+
+      .memory-relay-viewport {
+        position: relative;
+        height: 340px;
+        overflow: hidden;
+        border: 2px solid #d4af37;
+        border-radius: 12px;
+        background: #101827;
+        padding: 20px;
+        text-align: left;
+      }
+
+      #memory-relay-passage {
+        position: absolute;
+        left: 20px;
+        right: 20px;
+        top: 0;
+        white-space: pre-line;
+        font-size: 19px;
+        line-height: 1.8;
+        color: #ffffff;
+        transform: translateY(340px);
+      }
+
+      #memory-relay-passage p {
+        margin: 0 0 22px;
+      }
+
+      #memory-relay-finished {
+        padding: 30px 15px;
+        border: 2px solid #d4af37;
+        border-radius: 12px;
+        margin-top: 20px;
+      }
+
+      #memory-relay-finished h2 {
+        color: #d4af37;
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  const countdown = document.getElementById("memory-relay-countdown");
+  const passageElement = document.getElementById("memory-relay-passage");
+  const finished = document.getElementById("memory-relay-finished");
+
+  // START UPWARD SCROLL
+  requestAnimationFrame(() => {
+    const viewport = container.querySelector(".memory-relay-viewport");
+
+    if (!viewport || !passageElement) return;
+
+    const startPosition = viewport.clientHeight;
+    const endPosition = -passageElement.scrollHeight;
+
+    passageElement.style.transition =
+      `transform ${readingTime}s linear`;
+
+    passageElement.style.transform =
+      `translateY(${startPosition}px)`;
+
+    requestAnimationFrame(() => {
+      passageElement.style.transform =
+        `translateY(${endPosition}px)`;
+    });
+  });
+
+  // COUNTDOWN
+  function updateCountdown() {
+    const minutes = Math.floor(remaining / 60);
+    const seconds = remaining % 60;
+
+    countdown.textContent =
+      `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+  }
+
+  updateCountdown();
+
+  timer = setInterval(() => {
+    remaining--;
+
+    updateCountdown();
+
+    if (remaining <= 0) {
+      clearInterval(timer);
+
+      // HIDE ORIGINAL MESSAGE
+      passageElement.style.display = "none";
+
+      // SHOW TIME'S UP
+      finished.style.display = "block";
+    }
+  }, 1000);
+}
