@@ -3549,14 +3549,16 @@ function openChallenge(id) {
       }).join("")}
     </ol>
 
-      ${challenge.image ? `
-     <img
-       src="${challenge.image}"
-       alt="${challenge.en}"
-       style="width:100%; max-width:600px; height:auto; border-radius:12px; margin:15px auto; display:block;"
-     >
-   ` : ""}
+    ${challenge.image ? `
+      <img
+        src="${challenge.image}"
+        alt="${challenge.en}"
+        style="width:100%; max-width:600px; border-radius:12px; margin:15px auto; display:block;"
+      >
+    ` : ""}
 
+    <p>${challenge.important[lang]}</p>
+    
   showPage("challenge-detail-page");
 
   const gameContainer = document.getElementById("challenge-game-container");
