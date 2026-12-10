@@ -5032,7 +5032,6 @@ function startGhostMuseumAd() {
 // =====================================
 // GHOST MUSEUM - INSTRUCTIONS
 // =====================================
-
 function showGhostMuseumInstructions() {
   const gameContainer = document.getElementById("challenge-game-container");
 
@@ -5049,6 +5048,16 @@ function showGhostMuseumInstructions() {
     return;
   }
 
+  const instructions =
+    challenge.instructions?.[lang] ||
+    challenge.instructions?.en ||
+    [];
+
+  const important =
+    challenge.important?.[lang] ||
+    challenge.important?.en ||
+    "";
+
   gameContainer.innerHTML = `
     <div style="
       width:100%;
@@ -5058,25 +5067,33 @@ function showGhostMuseumInstructions() {
       color:#fff;
       box-sizing:border-box;
     ">
+
       <h2 style="
         color:#d4af37;
         text-align:center;
-        margin-bottom:25px;
+        margin-bottom:30px;
+        font-size:26px;
+        letter-spacing:2px;
       ">
-        ${challenge[lang] || challenge.en}
+        GHOST MUSEUM
       </h2>
+
+      <h3 style="
+        color:#d4af37;
+        text-align:center;
+        margin-bottom:30px;
+      ">
+        FUNNY ACTION POSE
+      </h3>
 
       <h3 style="color:#d4af37;">
         ${lang === "en" ? "YOUR MISSION" : "挑战任务"}
       </h3>
 
-      <ol style="
-        line-height:1.8;
-        padding-left:25px;
-      ">
-        ${(challenge.instructions?.[lang] || challenge.instructions?.en || [])
-          .map(item => `<li style="margin-bottom:12px;">${item}</li>`)
-          .join("")}
+      <ol style="line-height:1.8;padding-left:25px;">
+        ${instructions.map(item =>
+          `<li style="margin-bottom:12px;">${item}</li>`
+        ).join("")}
       </ol>
 
       <p style="
@@ -5085,8 +5102,119 @@ function showGhostMuseumInstructions() {
         line-height:1.7;
         margin-top:25px;
       ">
-        ${(challenge.important?.[lang] || challenge.important?.en || "")}
+        ${important}
       </p>
+
+      <hr style="
+        border:0;
+        border-top:1px solid #80652d;
+        margin:30px 0;
+      ">
+
+      <h3 style="
+        color:#d4af37;
+        text-align:center;
+        margin-bottom:20px;
+      ">
+        ${lang === "en" ? "CREATE YOUR TEAM PHOTO" : "制作团队照片"}
+      </h3>
+
+      <div style="
+        display:flex;
+        gap:12px;
+        flex-wrap:wrap;
+        justify-content:center;
+      ">
+
+        <button id="ghost-take-photo" style="
+          padding:14px 22px;
+          background:#d4af37;
+          color:#111;
+          border:0;
+          border-radius:8px;
+          font-weight:bold;
+          cursor:pointer;
+        ">
+          📷 ${lang === "en" ? "TAKE PHOTO" : "立即拍照"}
+        </button>
+
+        <button id="ghost-upload-photo" style="
+          padding:14px 22px;
+          background:#26364f;
+          color:#fff;
+          border:1px solid #d4af37;
+          border-radius:8px;
+          font-weight:bold;
+          cursor:pointer;
+        ">
+          🖼️ ${lang === "en" ? "UPLOAD PHOTO" : "从相册上传"}
+        </button>
+
+      </div>
+
+      <input
+        type="file"
+        id="ghost-camera-input"
+        accept="image/*"
+        capture="environment"
+        style="display:none;"
+      >
+
+      <input
+        type="file"
+        id="ghost-gallery-input"
+        accept="image/*"
+        style="display:none;"
+      >
+
+      <div id="ghost-photo-preview" style="
+        margin-top:25px;
+        text-align:center;
+      "></div>
+
     </div>
   `;
+
+  const cameraInput = document.getElementById("ghost-camera-input");
+  const galleryInput = document.getElementById("ghost-gallery-input");
+
+  document.getElementById("ghost-take-photo").onclick = () => {
+    cameraInput.click();
+  };
+
+  document.getElementById("ghost-upload-photo").onclick = () => {
+    galleryInput.click();
+  };
+
+  function previewPhoto(file) {
+    if (!file || !file.type.startsWith("image/")) return;
+
+    const preview = document.getElementById("ghost-photo-preview");
+    const imageURL = URL.createObjectURL(file);
+
+    preview.innerHTML = `
+      <h3 style="color:#d4af37;">
+        ${lang === "en" ? "PHOTO PREVIEW" : "照片预览"}
+      </h3>
+
+      <img
+        src="${imageURL}"
+        style="
+          max-width:100%;
+          max-height:500px;
+          object-fit:contain;
+          border:2px solid #d4af37;
+          border-radius:8px;
+        "
+      >
+    `;
+  }
+
+  cameraInput.addEventListener("change", function() {
+    previewPhoto(this.files[0]);
+  });
+
+  galleryInput.addEventListener("change", function() {
+    previewPhoto(this.files[0]);
+  });
 }
