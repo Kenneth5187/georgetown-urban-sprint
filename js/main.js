@@ -5021,7 +5021,7 @@ function startGhostMuseumAd() {
     overlay.remove();
 
     showGhostMuseumInstructions();
-  }, 8000);
+  }, 10000);
 
   video.play().catch(error => {
     console.error("Ghost Museum video playback failed:", error);
