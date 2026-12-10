@@ -4974,75 +4974,29 @@ function startMysteryDescriber() {
   updateScore();
 }
 
-// GHOST MUSEUM INTRO
-function startGhostMuseumIntro() {
+
+// =====================================
+// GHOST MUSEUM - FULLSCREEN AD
+// =====================================
+
+function startGhostMuseumAd() {
   const gameContainer = document.getElementById("challenge-game-container");
 
   if (!gameContainer) return;
 
-  const lang = document.body.dataset.language || "en";
-
-  const challenge = normalChallenges.find(
-    item => item.id === "ghost-museum-funny-pose"
-  );
-
-  if (!challenge) return;
-
-  gameContainer.innerHTML = `
-    <div style="
-      width:100%;
-      max-width:800px;
-      margin:20px auto;
-      text-align:center;
-      color:#fff;
-    ">
-      <h2 style="color:#d4af37;">
-        GHOST MUSEUM
-      </h2>
-
-      <p>
-        ${lang === "en"
-          ? "WELCOME TO THE GHOST MUSEUM!"
-          : "欢迎来到鬼屋博物馆！"}
-      </p>
-
-      <video
-        id="ghost-museum-intro-video"
-        controls
-        playsinline
-        preload="metadata"
-        style="
-          width:100%;
-          border-radius:12px;
-          background:#000;
-          margin:15px auto;
-        "
-      >
-        <source src="${challenge.introVideo}" type="video/quicktime">
-        Your browser does not support video playback.
-      </video>
-    </div>
-  `;
-
-  const video = document.getElementById("ghost-museum-intro-video");
-
-  video.addEventListener("ended", function() {
-    showGhostMuseumInstructions();
-  });
-}
-
-function startGhostMuseumAd() {
   const challenge = normalChallenges.find(
     item => item.id === "ghost-museum-funny-pose"
   );
 
   if (!challenge || !challenge.introVideo) {
-    console.error("Ghost Museum ad video not found.");
-    showGhostMuseumInstructions();
+    console.error("Ghost Museum challenge or video URL not found.");
+    gameContainer.innerHTML = "<p>Ghost Museum video unavailable.</p>";
     return;
   }
 
-  // Create fullscreen ad overlay
+  // Remove any previous ad overlay
+  document.getElementById("ghost-museum-ad")?.remove();
+
   const overlay = document.createElement("div");
   overlay.id = "ghost-museum-ad";
 
@@ -5056,19 +5010,79 @@ function startGhostMuseumAd() {
   overlay.appendChild(video);
   document.body.appendChild(overlay);
 
-  // Start video playback
-  video.play().catch(error => {
-    console.error("Ghost Museum video playback failed:", error);
-  });
-
-  // Automatically proceed after 8 seconds
-  setTimeout(() => {
+  const adTimer = setTimeout(() => {
     video.pause();
     video.removeAttribute("src");
     video.load();
-
     overlay.remove();
 
     showGhostMuseumInstructions();
   }, 8000);
+
+  video.play().catch(error => {
+    console.error("Ghost Museum video playback failed:", error);
+  });
+}
+
+
+// =====================================
+// GHOST MUSEUM - INSTRUCTIONS
+// =====================================
+
+function showGhostMuseumInstructions() {
+  const gameContainer = document.getElementById("challenge-game-container");
+
+  if (!gameContainer) return;
+
+  const lang = document.body.dataset.language || "en";
+
+  const challenge = normalChallenges.find(
+    item => item.id === "ghost-museum-funny-pose"
+  );
+
+  if (!challenge) {
+    console.error("Ghost Museum challenge not found.");
+    return;
+  }
+
+  gameContainer.innerHTML = `
+    <div style="
+      width:100%;
+      max-width:800px;
+      margin:20px auto;
+      padding:20px;
+      color:#fff;
+      box-sizing:border-box;
+    ">
+      <h2 style="
+        color:#d4af37;
+        text-align:center;
+        margin-bottom:25px;
+      ">
+        ${challenge[lang] || challenge.en}
+      </h2>
+
+      <h3 style="color:#d4af37;">
+        ${lang === "en" ? "YOUR MISSION" : "挑战任务"}
+      </h3>
+
+      <ol style="
+        line-height:1.8;
+        padding-left:25px;
+      ">
+        ${(challenge.instructions?.[lang] || challenge.instructions?.en || [])
+          .map(item => `<li style="margin-bottom:12px;">${item}</li>`)
+          .join("")}
+      </ol>
+
+      <p style="
+        color:#d4af37;
+        font-weight:bold;
+        line-height:1.7;
+        margin-top:25px;
+      ">
+        ${(challenge.important?.[lang] || challenge.important?.en || "")}
+      </p>
+    </div>
+  `;
 }
