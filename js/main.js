@@ -5124,22 +5124,24 @@ function showGhostMuseumInstructions() {
 }
 
 async function testGhostFrames() {
-  const ids = {
+  const frames = {
     landscape: "1yuQMB8UqymRp4oxW33_DcRfb5E5sDvOS",
     portrait: "12M4opZbnQdT5-7n0LJg8IjfIvgTu0mF9"
   };
 
-  for (const [name, id] of Object.entries(ids)) {
+  for (const [name, id] of Object.entries(frames)) {
     const img = new Image();
     img.crossOrigin = "anonymous";
-    img.src = getDriveImageUrl(id);
 
-    await new Promise((resolve, reject) => {
-      img.onload = resolve;
-      img.onerror = reject;
-    });
+    img.onload = function() {
+      console.log(name + " SUCCESS:", img.width, img.height);
+    };
 
-    console.log(name, img.width, img.height);
+    img.onerror = function() {
+      console.error(name + " FAILED:", img.src);
+    };
+
+    img.src = `https://drive.google.com/thumbnail?id=${id}&sz=w2000`;
   }
 }
 
