@@ -4062,6 +4062,13 @@ function getDriveImageUrl(fileId) {
   return `https://drive.google.com/uc?export=view&id=${fileId}`;
 }
 
+const landscapeFrame = getDriveImageUrl(
+  "1yuQMB8UqymRp4oxW33_DcRfb5E5sDvOS"
+);
+
+const portraitFrame = getDriveImageUrl(
+  "12M4opZbnQdT5-7n0LJg8IjfIvgTu0mF9"
+);
 
 // GALLERY OPENING ASSETS
 const galleryAssets = {
@@ -5115,3 +5122,25 @@ function showGhostMuseumInstructions() {
     previewPhoto(this.files[0]);
   });
 }
+
+async function testGhostFrames() {
+  const ids = {
+    landscape: "1yuQMB8UqymRp4oxW33_DcRfb5E5sDvOS",
+    portrait: "12M4opZbnQdT5-7n0LJg8IjfIvgTu0mF9"
+  };
+
+  for (const [name, id] of Object.entries(ids)) {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.src = getDriveImageUrl(id);
+
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = reject;
+    });
+
+    console.log(name, img.width, img.height);
+  }
+}
+
+testGhostFrames();
