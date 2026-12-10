@@ -4974,23 +4974,59 @@ function startMysteryDescriber() {
   updateScore();
 }
 
-if (id === "ghost-museum-funny-pose") {
+// GHOST MUSEUM INTRO
+function startGhostMuseumIntro() {
   const gameContainer = document.getElementById("challenge-game-container");
 
   if (!gameContainer) return;
 
-  pages.forEach(function(page) {
-    page.style.display = "none";
+  const lang = document.body.dataset.language || "en";
+
+  const challenge = normalChallenges.find(
+    item => item.id === "ghost-museum-funny-pose"
+  );
+
+  if (!challenge) return;
+
+  gameContainer.innerHTML = `
+    <div style="
+      width:100%;
+      max-width:800px;
+      margin:20px auto;
+      text-align:center;
+      color:#fff;
+    ">
+      <h2 style="color:#d4af37;">
+        GHOST MUSEUM
+      </h2>
+
+      <p>
+        ${lang === "en"
+          ? "WELCOME TO THE GHOST MUSEUM!"
+          : "欢迎来到鬼屋博物馆！"}
+      </p>
+
+      <video
+        id="ghost-museum-intro-video"
+        controls
+        playsinline
+        preload="metadata"
+        style="
+          width:100%;
+          border-radius:12px;
+          background:#000;
+          margin:15px auto;
+        "
+      >
+        <source src="${challenge.introVideo}" type="video/quicktime">
+        Your browser does not support video playback.
+      </video>
+    </div>
+  `;
+
+  const video = document.getElementById("ghost-museum-intro-video");
+
+  video.addEventListener("ended", function() {
+    showGhostMuseumInstructions();
   });
-
-  const detailPage = document.getElementById("challenge-detail-page");
-
-  if (detailPage) {
-    detailPage.style.display = "block";
-  }
-
-  gameContainer.innerHTML = "";
-
-  startGhostMuseumIntro();
-  return;
 }
