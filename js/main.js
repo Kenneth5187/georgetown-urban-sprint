@@ -4996,11 +4996,9 @@ function startMysteryDescriber() {
   updateScore();
 }
 
-
 // =====================================
 // GHOST MUSEUM - FULLSCREEN AD
 // =====================================
-
 function startGhostMuseumAd() {
   const gameContainer = document.getElementById("challenge-game-container");
 
@@ -5009,16 +5007,12 @@ function startGhostMuseumAd() {
   const challenge = normalChallenges.find(
     item => item.id === "ghost-museum-funny-pose"
   );
-  console.log("GHOST MUSEUM CHECK:", challenge);
-  console.log("VIDEO URL:", challenge?.adVideo);
 
   if (!challenge || !challenge.adVideo) {
     console.error("Ghost Museum challenge or video URL not found.");
-    gameContainer.innerHTML = "<p>Ghost Museum video unavailable.</p>";
     return;
   }
 
-  // Remove any previous ad overlay
   document.getElementById("ghost-museum-ad")?.remove();
 
   const overlay = document.createElement("div");
@@ -5034,7 +5028,7 @@ function startGhostMuseumAd() {
   overlay.appendChild(video);
   document.body.appendChild(overlay);
 
-  const adTimer = setTimeout(() => {
+  setTimeout(() => {
     video.pause();
     video.removeAttribute("src");
     video.load();
@@ -5049,17 +5043,65 @@ function startGhostMuseumAd() {
 }
 
 
-
 // =====================================
-// GHOST MUSEUM - PHOTO FUNCTIONS
+// GHOST MUSEUM - INSTRUCTIONS + PHOTO
 // =====================================
 function showGhostMuseumInstructions() {
   const gameContainer = document.getElementById("challenge-game-container");
 
   if (!gameContainer) return;
 
+  const lang = document.body.dataset.language || "en";
+
+  const challenge = normalChallenges.find(
+    item => item.id === "ghost-museum-funny-pose"
+  );
+
+  if (!challenge) return;
+
+  const instructions =
+    challenge.instructions?.[lang] ||
+    challenge.instructions?.en ||
+    [];
+
+  const important =
+    challenge.important?.[lang] ||
+    challenge.important?.en ||
+    "";
+
+  // Keep the original challenge information
   gameContainer.innerHTML = `
-    <div id="ghost-photo-functions">
+    <div style="
+      width:100%;
+      max-width:800px;
+      margin:20px auto;
+      padding:20px;
+      color:#fff;
+      box-sizing:border-box;
+    ">
+
+      <h3>${lang === "en" ? "YOUR MISSION" : "挑战任务"}</h3>
+
+      <ol style="line-height:1.8;padding-left:25px;">
+        ${instructions.map(item =>
+          `<li style="margin-bottom:12px;">${item}</li>`
+        ).join("")}
+      </ol>
+
+      <p style="
+        color:#d4af37;
+        font-weight:bold;
+        line-height:1.7;
+        margin-top:25px;
+      ">
+        ${important}
+      </p>
+
+      <hr style="
+        border:0;
+        border-top:1px solid #80652d;
+        margin:30px 0;
+      ">
 
       <div style="
         display:flex;
