@@ -3715,7 +3715,7 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
          zh: "重要提醒：GM 将拍摄团队合照，作为完成任务的证明。"
        }
     },
-;
+];
 
 // RENDER NORMAL CHALLENGES
 function renderChallenges() {
