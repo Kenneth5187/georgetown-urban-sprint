@@ -3690,10 +3690,10 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
        zh: "鬼屋搞笑动作合照",
    
        adVideo: "https://www.dropbox.com/scl/fi/lc6vrahdju3s4wc48ds10/f7e7f967-711d-4914-88e2-f17b0acb9acf.mov?rlkey=w4lkk4dzu4437flcfq5r47wvy&st=97g66tsh&raw=1",
-   
-       // PHOTO FRAMES
-       landscapeFrame: "1yuQMB8UqymRp4oxW33_DcRfb5E5sDvOS",
-       portraitFrame: "12M4opZbnQdT5-7n0LJg8IjfIvgTu0mF9",
+         
+      // PHOTO FRAMES
+      landscapeFrame: "./images/ghost-landscape.png",
+      portraitFrame: "./images/ghost-portrait.png",
    
        instructions: {
          en: [
@@ -4980,6 +4980,9 @@ function startGhostMuseumAd() {
     console.error("Ghost Museum challenge or video URL not found.");
     return;
   }
+
+  const landscapeFrame = challenge.landscapeFrame;
+  const portraitFrame = challenge.portraitFrame;
 
   document.getElementById("ghost-museum-ad")?.remove();
 
