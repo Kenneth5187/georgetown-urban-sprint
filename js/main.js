@@ -3685,34 +3685,37 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
      }
      },
      {
-    id: "ghost-museum-funny-pose",
-    en: "Ghost Museum Funny Action Pose",
-    zh: "鬼屋搞笑动作合照",
-  
-    introVideo: "https://www.dropbox.com/scl/fi/lc6vrahdju3s4wc48ds10/f7e7f967-711d-4914-88e2-f17b0acb9acf.mov?rlkey=w4lkk4dzu4437flcfq5r47wvy&st=97g66tsh&raw=1",
-  
-    instructions: {
-      en: [
-        "Gather together with the ghost and prepare your most dramatic, over-the-top pose.",
-        "Everyone must appear in the photo.",
-        "The more creative and ridiculous your pose, the better!",
-        "Post your photo on social media with #GeorgetownUrbanSprint #GhostMuseum and tag @traveloopmy and @ghostmuseumpenang."
-      ],
-      zh: [
-        "全体队员与鬼怪一起集合，准备摆出最夸张、最戏剧化的姿势。",
-        "所有队员都必须出现在照片中。",
-        "姿势越有创意、越搞笑、越夸张越好！",
-        "将照片发布到社交媒体，并加入指定 Hashtags 及标记 Traveloop 和 Ghost Museum。"
-      ]
+       id: "ghost-museum-funny-pose",
+       en: "Ghost Museum Funny Action Pose",
+       zh: "鬼屋搞笑动作合照",
+   
+       introVideo: "https://www.dropbox.com/scl/fi/lc6vrahdju3s4wc48ds10/f7e7f967-711d-4914-88e2-f17b0acb9acf.mov?rlkey=w4lkk4dzu4437flcfq5r47wvy&st=97g66tsh&raw=1",
+   
+       // PHOTO FRAMES
+       landscapeFrame: "13mt20oY4s3mytVMOo-EykjLz7nK-RfZ5",
+       portraitFrame: "1ep-K0rJmpwhROftzvtopl4Eu7jEUIJ_1",
+   
+       instructions: {
+         en: [
+           "Gather together with the ghost and prepare your most dramatic, over-the-top pose.",
+           "Everyone must appear in the photo.",
+           "The more creative and ridiculous your pose, the better!",
+           "Post your photo on social media with #GeorgetownUrbanSprint #GhostMuseum and tag @traveloopmy and @ghostmuseumpenang."
+         ],
+         zh: [
+           "全体队员与鬼怪一起集合，准备摆出最夸张、最戏剧化的姿势。",
+           "所有队员都必须出现在照片中。",
+           "姿势越有创意、越搞笑、越夸张越好！",
+           "将照片发布到社交媒体，并加入指定 #GeorgetownUrbanSprint #GhostMuseum and tag @traveloopmy and @ghostmuseumpenang。"
+         ]
+       },
+   
+       important: {
+         en: "IMPORTANT: The GM will take a team photo as proof of completion. Everyone must appear in the photo.",
+         zh: "重要提醒：GM 将拍摄团队合照，作为完成任务的证明。"
+       }
     },
-  
-    important: {
-      en: "IMPORTANT: The GM will take a team photo as proof of completion. Everyone must appear in the photo.",
-      zh: "重要提醒：GM 将拍摄团队合照，作为完成任务的证明。所有队员必须出现在照片中。"
-    }
-  },
 ;
-
 
 // RENDER NORMAL CHALLENGES
 function renderChallenges() {
@@ -3827,6 +3830,65 @@ function openChallenge(id) {
     return;
   }
 
+
+// GHOST MUSEUM INTRO
+function startGhostMuseumIntro() {
+  const gameContainer = document.getElementById("challenge-game-container");
+
+  if (!gameContainer) return;
+
+  const lang = document.body.dataset.language || "en";
+
+  const challenge = normalChallenges.find(
+    item => item.id === "ghost-museum-funny-pose"
+  );
+
+  if (!challenge) return;
+
+  gameContainer.innerHTML = `
+    <div style="
+      width:100%;
+      max-width:800px;
+      margin:20px auto;
+      text-align:center;
+      color:#fff;
+    ">
+      <h2 style="color:#d4af37;">
+        GHOST MUSEUM
+      </h2>
+
+      <p>
+        ${lang === "en"
+          ? "WELCOME TO THE GHOST MUSEUM!"
+          : "欢迎来到鬼屋博物馆！"}
+      </p>
+
+      <video
+        id="ghost-museum-intro-video"
+        controls
+        playsinline
+        preload="metadata"
+        style="
+          width:100%;
+          border-radius:12px;
+          background:#000;
+          margin:15px auto;
+        "
+      >
+        <source src="${challenge.introVideo}" type="video/quicktime">
+        Your browser does not support video playback.
+      </video>
+    </div>
+  `;
+
+  const video = document.getElementById("ghost-museum-intro-video");
+
+  video.addEventListener("ended", function() {
+    showGhostMuseumInstructions();
+  });
+}
+
+   
   // NORMAL CHALLENGES
   document.querySelector("#challenge-detail-page .page-heading").style.display = "";
   document.getElementById("challenge-detail-title").style.display = "";
