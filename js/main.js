@@ -5013,18 +5013,25 @@ function startGhostMuseumAd() {
   });
 }
 
+
 // =====================================
-// GHOST MUSEUM - PHOTO UPLOAD FUNCTION
+// GHOST MUSEUM - PHOTO UPLOAD + FRAME + FULLSCREEN
 // =====================================
 function showGhostMuseumInstructions() {
   const gameContainer = document.getElementById("challenge-game-container");
-
   if (!gameContainer) return;
 
-  // Prevent duplicate photo sections
   if (document.getElementById("ghost-photo-section")) return;
 
-  // Create a new photo section without clearing existing content
+  const challenge = normalChallenges.find(
+    item => item.id === "ghost-museum-funny-pose"
+  );
+
+  if (!challenge) {
+    console.error("Ghost Museum challenge not found.");
+    return;
+  }
+
   const photoSection = document.createElement("div");
   photoSection.id = "ghost-photo-section";
 
@@ -5039,7 +5046,6 @@ function showGhostMuseumInstructions() {
 
   photoSection.innerHTML = `
     <hr style="border:0;border-top:1px solid #80652d;margin:20px 0;">
-
     <h3>CREATE YOUR TEAM PHOTO</h3>
 
     <div style="
@@ -5058,29 +5064,20 @@ function showGhostMuseumInstructions() {
       </button>
     </div>
 
-    <input
-      type="file"
-      id="ghost-camera-input"
-      accept="image/*"
-      capture="environment"
-      style="display:none;"
-    >
+    <input type="file" id="ghost-camera-input"
+      accept="image/*" capture="environment" style="display:none;">
 
-    <input
-      type="file"
-      id="ghost-gallery-input"
-      accept="image/*"
-      style="display:none;"
-    >
+    <input type="file" id="ghost-gallery-input"
+      accept="image/*" style="display:none;">
 
     <div id="ghost-photo-preview" style="margin-top:25px;"></div>
   `;
 
-  // IMPORTANT: Append only. Do not replace existing challenge content.
   gameContainer.appendChild(photoSection);
 
   const cameraInput = document.getElementById("ghost-camera-input");
   const galleryInput = document.getElementById("ghost-gallery-input");
+  const preview = document.getElementById("ghost-photo-preview");
 
   document.getElementById("ghost-take-photo").onclick = () => {
     cameraInput.click();
@@ -5090,56 +5087,212 @@ function showGhostMuseumInstructions() {
     galleryInput.click();
   };
 
-  let currentImageURL = null;
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
 
-  function previewPhoto(file) {
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(
+        new Error("Unable to load image: " + src)
+      );
+
+      img.src = src;
+    });
+  }
+
+  async function previewPhoto(file) {
     if (!file || !file.type.startsWith("image/")) return;
 
-    const preview = document.getElementById("ghost-photo-preview");
+    preview.innerHTML = "<p>Creating your Ghost Museum photo...</p>";
 
-    if (currentImageURL) {
-      URL.revokeObjectURL(currentImageURL);
+    try {
+      // Detect photo orientation
+      const photo = await loadImage(URL.createObjectURL(file));
+
+      const isLandscape = photo.naturalWidth >= photo.naturalHeight;
+
+      // Select matching frame
+      const framePath = isLandscape
+        ? challenge.landscapeFrame
+        : challenge.portraitFrame;
+
+      const frame = await loadImage(framePath);
+
+      // Create composite image
+      const canvas = document.createElement("canvas");
+      canvas.width = frame.naturalWidth;
+      canvas.height = frame.naturalHeight;
+
+      const ctx = canvas.getContext("2d");
+
+      // Fit photo to frame canvas (cover)
+      const scale = Math.max(
+        canvas.width / photo.naturalWidth,
+        canvas.height / photo.naturalHeight
+      );
+
+      const drawWidth = photo.naturalWidth * scale;
+      const drawHeight = photo.naturalHeight * scale;
+
+      const offsetX = (canvas.width - drawWidth) / 2;
+      const offsetY = (canvas.height - drawHeight) / 2;
+
+      ctx.drawImage(
+        photo,
+        offsetX,
+        offsetY,
+        drawWidth,
+        drawHeight
+      );
+
+      // Place transparent frame over photo
+      ctx.drawImage(frame, 0, 0, canvas.width, canvas.height);
+
+      URL.revokeObjectURL(photo.src);
+
+      // Show preview
+      preview.innerHTML = `
+        <p style="color:#d4af37;font-weight:bold;">
+          YOUR GHOST MUSEUM PHOTO IS READY!
+        </p>
+        <img
+          src="${canvas.toDataURL('image/png')}"
+          style="
+            width:100%;
+            max-width:500px;
+            max-height:500px;
+            object-fit:contain;
+            border:2px solid #d4af37;
+            border-radius:8px;
+          "
+        >
+        <br><br>
+        <button id="ghost-view-fullscreen" class="primary-btn">
+          VIEW FULL SCREEN
+        </button>
+      `;
+
+      document.getElementById("ghost-view-fullscreen").onclick = () => {
+        showGhostMuseumFullscreen(canvas);
+      };
+
+    } catch (error) {
+      console.error("Ghost Museum photo composition failed:", error);
+      preview.innerHTML = `
+        <p>Sorry, photo creation failed. Please try again.</p>
+      `;
     }
-
-    currentImageURL = URL.createObjectURL(file);
-
-    preview.innerHTML = `
-      <img
-        src="${currentImageURL}"
-        style="
-          max-width:100%;
-          max-height:500px;
-          object-fit:contain;
-          border:2px solid #d4af37;
-          border-radius:8px;
-        "
-      >
-    `;
   }
 
   cameraInput.addEventListener("change", function() {
     previewPhoto(this.files[0]);
+    this.value = "";
   });
 
   galleryInput.addEventListener("change", function() {
     previewPhoto(this.files[0]);
+    this.value = "";
   });
 }
 
+
+// =====================================
+// GHOST MUSEUM - FULLSCREEN PHOTO
+// =====================================
+function showGhostMuseumFullscreen(canvas) {
+  document.getElementById("ghost-museum-fullscreen")?.remove();
+
+  const overlay = document.createElement("div");
+  overlay.id = "ghost-museum-fullscreen";
+
+  overlay.style.cssText = `
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    background:#080808;
+    z-index:999999;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    padding-bottom:100px;
+    box-sizing:border-box;
+  `;
+
+  const image = document.createElement("img");
+  image.src = canvas.toDataURL("image/png");
+
+  image.style.cssText = `
+    max-width:100%;
+    max-height:100%;
+    object-fit:contain;
+  `;
+
+  const controls = document.createElement("div");
+  controls.style.cssText = `
+    position:absolute;
+    bottom:20px;
+    left:0;
+    right:0;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    padding:10px;
+  `;
+
+  controls.innerHTML = `
+    <button id="ghost-download-photo" class="primary-btn">
+      DOWNLOAD PHOTO
+    </button>
+
+    <button id="ghost-return-home" class="primary-btn">
+      RETURN TO MAIN PAGE
+    </button>
+  `;
+
+  overlay.appendChild(image);
+  overlay.appendChild(controls);
+  document.body.appendChild(overlay);
+
+  document.getElementById("ghost-download-photo").onclick = () => {
+    const link = document.createElement("a");
+    link.download = "Ghost-Museum-Team-Photo.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
+
+  document.getElementById("ghost-return-home").onclick = () => {
+    overlay.remove();
+
+    // Replace this ID if your homepage uses a different page ID.
+    showPage("main-page");
+  };
+}
+
+
 async function testGhostFrames() {
+  const challenge = normalChallenges.find(
+    item => item.id === "ghost-museum-funny-pose"
+  );
+
+  if (!challenge) return;
+
   const frames = {
-    landscape: "./images/ghost-landscape.png",
-    portrait: "./images/ghost-portrait.png"
+    landscape: challenge.landscapeFrame,
+    portrait: challenge.portraitFrame
   };
 
   for (const [name, src] of Object.entries(frames)) {
     const img = new Image();
 
-    img.onload = function() {
+    img.onload = () => {
       console.log(name + " SUCCESS:", img.width, img.height);
     };
 
-    img.onerror = function() {
+    img.onerror = () => {
       console.error(name + " FAILED:", src);
     };
 
