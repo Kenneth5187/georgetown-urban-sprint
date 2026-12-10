@@ -3777,6 +3777,29 @@ function openChallenge(id) {
      return;
    }
 
+
+  // MYSTERY DESCRIBER: SHOW INSTRUCTIONS FIRST
+  if (id === "mystery-describer") {
+    const gameContainer = document.getElementById("challenge-game-container");
+
+    if (!gameContainer) return;
+
+    pages.forEach(function(page) {
+      page.style.display = "none";
+    });
+
+    const detailPage = document.getElementById("challenge-detail-page");
+
+    if (detailPage) {
+      detailPage.style.display = "block";
+    }
+
+    gameContainer.innerHTML = "";
+
+    showMysteryDescriberInstructions();
+    return;
+  }
+
   // NORMAL CHALLENGES
   document.querySelector("#challenge-detail-page .page-heading").style.display = "";
   document.getElementById("challenge-detail-title").style.display = "";
@@ -3918,6 +3941,83 @@ function showMemoryRelayInstructions() {
       content.style.display = "none";
 
       startMemoryRelay();
+    });
+}
+
+
+// MYSTERY DESCRIBER INSTRUCTIONS
+function showMysteryDescriberInstructions() {
+  const lang = document.body.dataset.language || "en";
+
+  const challenge = normalChallenges.find(
+    item => item.id === "mystery-describer"
+  );
+
+  if (!challenge) return;
+
+  const heading = document.querySelector(
+    "#challenge-detail-page .page-heading"
+  );
+
+  const title = document.getElementById("challenge-detail-title");
+  const content = document.getElementById("challenge-detail-content");
+
+  heading.style.display = "";
+  title.style.display = "";
+  content.style.display = "";
+
+  title.textContent = challenge[lang];
+
+  // MYSTERY DESCRIBER START BUTTON STYLE
+  if (!document.getElementById("mystery-describer-button-style")) {
+    const style = document.createElement("style");
+    style.id = "mystery-describer-button-style";
+
+    style.textContent = `
+      #start-mystery-describer-button {
+        background: #d4af37 !important;
+        color: #101827 !important;
+        border: 2px solid #d4af37 !important;
+        font-weight: bold !important;
+      }
+
+      #start-mystery-describer-button:hover {
+        background: #f0cf62 !important;
+        color: #101827 !important;
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  content.innerHTML = `
+    <h3>${lang === "en" ? "INSTRUCTIONS" : "游戏说明"}</h3>
+
+    <ol>
+      ${challenge.instructions[lang].map(function(item) {
+        return `<li>${item}</li>`;
+      }).join("")}
+    </ol>
+
+    <p>${challenge.important[lang]}</p>
+
+    <button
+      type="button"
+      id="start-mystery-describer-button"
+      class="primary-btn"
+    >
+      ${lang === "en" ? "START CHALLENGE" : "开始挑战"}
+    </button>
+  `;
+
+  document.getElementById("start-mystery-describer-button")
+    .addEventListener("click", function() {
+
+      heading.style.display = "none";
+      title.style.display = "none";
+      content.style.display = "none";
+
+      startMysteryDescriber();
     });
 }
 
