@@ -3832,6 +3832,7 @@ function openChallenge(id) {
     return;
   }
 
+
   // GHOST MUSEUM: START INTRO FIRST
   if (id === "ghost-museum-funny-pose") {
     const gameContainer = document.getElementById("challenge-game-container");
@@ -3850,7 +3851,7 @@ function openChallenge(id) {
       const pageHeading = detailPage.querySelector(".page-heading");
 
       if (pageHeading) {
-        pageHeading.style.display = "none";
+        pageHeading.style.display = "";
       }
     }
 
@@ -3864,6 +3865,7 @@ function openChallenge(id) {
 
     if (detailContent) {
       detailContent.innerHTML = "";
+      detailContent.style.display = "";
     }
 
     gameContainer.innerHTML = "";
