@@ -3813,6 +3813,8 @@ function openChallenge(id) {
     const gameContainer = document.getElementById("challenge-game-container");
 
     if (!gameContainer) return;
+   
+    gameContainer.innerHTML = "";
 
     pages.forEach(function(page) {
       page.style.display = "none";
@@ -4987,8 +4989,10 @@ function startGhostMuseumAd() {
   const challenge = normalChallenges.find(
     item => item.id === "ghost-museum-funny-pose"
   );
+  console.log("GHOST MUSEUM CHECK:", challenge);
+  console.log("VIDEO URL:", challenge?.adVideo);
 
-  if (!challenge || !challenge.introVideo) {
+  if (!challenge || !challenge.adVideo) {
     console.error("Ghost Museum challenge or video URL not found.");
     gameContainer.innerHTML = "<p>Ghost Museum video unavailable.</p>";
     return;
@@ -5001,7 +5005,7 @@ function startGhostMuseumAd() {
   overlay.id = "ghost-museum-ad";
 
   const video = document.createElement("video");
-  video.src = challenge.introVideo;
+  video.src = challenge.adVideo;
   video.autoplay = true;
   video.muted = true;
   video.playsInline = true;
