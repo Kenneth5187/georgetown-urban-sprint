@@ -3697,13 +3697,13 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
    
        instructions: {
          en: [
-           "Gather together with the ghost and prepare your most dramatic, over-the-top pose.",
+           "All team members must gather at the designated location and prepare to strike their most dramatic and over-the-top pose.",
            "Everyone must appear in the photo.",
            "The more creative and ridiculous your pose, the better!",
            "Post your photo on social media with #GeorgetownUrbanSprint #GhostMuseum and tag @traveloopmy and @ghostmuseumpenang."
          ],
          zh: [
-           "全体队员与鬼怪一起集合，准备摆出最夸张、最戏剧化的姿势。",
+           "全体队员在指定地点一起集合，准备摆出最夸张、最戏剧化的姿势。",
            "所有队员都必须出现在照片中。",
            "姿势越有创意、越搞笑、越夸张越好！",
            "将照片发布到社交媒体，并加入指定 #GeorgetownUrbanSprint #GhostMuseum and tag @traveloopmy and @ghostmuseumpenang。"
