@@ -3683,8 +3683,35 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
        en: "IMPORTANT: If you feel dizzy or uncomfortable, stop immediately and inform the GM. The GM will record both groups and the final team pose.",
        zh: "重要提醒：如果感到头晕或不适，请立即停止并通知 GM。GM 将录制两组的走秀过程及最后的团队合照。"
      }
-   },
-];
+     },
+     {
+    id: "ghost-museum-funny-pose",
+    en: "Ghost Museum Funny Action Pose",
+    zh: "鬼屋搞笑动作合照",
+  
+    introVideo: "https://www.dropbox.com/scl/fi/lc6vrahdju3s4wc48ds10/f7e7f967-711d-4914-88e2-f17b0acb9acf.mov?rlkey=w4lkk4dzu4437flcfq5r47wvy&st=97g66tsh&raw=1",
+  
+    instructions: {
+      en: [
+        "Gather together with the ghost and prepare your most dramatic, over-the-top pose.",
+        "Everyone must appear in the photo.",
+        "The more creative and ridiculous your pose, the better!",
+        "Post your photo on social media with #GeorgetownUrbanSprint #GhostMuseum and tag @traveloopmy and @ghostmuseumpenang."
+      ],
+      zh: [
+        "全体队员与鬼怪一起集合，准备摆出最夸张、最戏剧化的姿势。",
+        "所有队员都必须出现在照片中。",
+        "姿势越有创意、越搞笑、越夸张越好！",
+        "将照片发布到社交媒体，并加入指定 Hashtags 及标记 Traveloop 和 Ghost Museum。"
+      ]
+    },
+  
+    important: {
+      en: "IMPORTANT: The GM will take a team photo as proof of completion. Everyone must appear in the photo.",
+      zh: "重要提醒：GM 将拍摄团队合照，作为完成任务的证明。所有队员必须出现在照片中。"
+    }
+  },
+;
 
 
 // RENDER NORMAL CHALLENGES
