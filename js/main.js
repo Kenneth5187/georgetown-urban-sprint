@@ -161,7 +161,6 @@ document.getElementById("lang-zh").addEventListener("click", function() {
   }
 });
 
-
 // 5. NAVIGATION BUTTONS
 document.querySelectorAll("[data-page]").forEach(function(button) {
   button.addEventListener("click", function() {
@@ -3539,25 +3538,27 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
      zh: "神秘物品猜猜看",
      instructions: {
        en: [
-         "The team selects the first player to draw a mystery card.",
-         "The selected player must describe the item using words only, without mentioning its actual name.",
-         "The other team members must guess what the item is.",
-         "If the team cannot guess correctly, the player may skip the card and draw another one.",
-         "Once an item is guessed correctly, one of the players who guessed it must take the next turn as the describer.",
-         "The team must not repeat any previously drawn or correctly guessed items."
+         "Choose ONE team member with strong communication skills to be the Describer.",
+         "The Describer clicks the button to reveal a mystery item. Only the Describer is allowed to see the item.",
+         "The Describer must describe the item using words only. Do NOT reveal or mention its actual name.",
+         "The other team members must work together to guess the correct answer.",
+         "If the team cannot guess the answer, the Describer may click SKIP to reveal another mystery item.",
+         "Continue until the team correctly guesses 6 mystery items to complete the challenge.",
+         "Previously revealed or correctly guessed items cannot be repeated."
        ],
        zh: [
-         "队伍选出第一位队员抽取一张神秘卡。",
-         "抽卡的队员只能通过语言描述卡片上的内容，不得直接说出物品名称。",
-         "其余队员必须猜出该物品是什么。",
-         "如果队伍无法猜出正确答案，该队员可以跳过该卡，并重新抽取另一张。",
-         "成功猜出答案后，由其中一位猜对的队员接替，进行下一轮描述。",
-         "队伍不得重复抽取或猜测之前已经出现过的内容。"
+         "团队选出一位表达能力较强的队员担任描述者。",
+         "描述者点击按钮显示神秘物品，只有描述者可以看到题目。",
+         "描述者只能通过语言描述物品，不得透露或说出物品的真实名称。",
+         "其余队员必须互相合作，猜出正确答案。",
+         "如果团队无法猜出答案，描述者可以点击 SKIP，显示另一道神秘题目。",
+         "继续挑战，直到团队成功猜对 6 个神秘物品，即可通关。",
+         "已经显示过或成功猜出的物品不得重复出现。"
        ]
      },
      important: {
-       en: "IMPORTANT: The actual name of the item must not be mentioned during the description. Previously drawn or correctly guessed items cannot be repeated.",
-       zh: "重要提醒：描述过程中不得直接说出物品名称。已经抽取或成功猜出的物品不得重复使用。"
+       en: "IMPORTANT: Only the Describer may view the mystery item. The Describer must not say, spell out, or directly reveal its actual name. The team must correctly guess 6 different items to complete the challenge.",
+       zh: "重要提醒：只有描述者可以查看神秘物品。描述者不得说出、拼读或直接透露物品的真实名称。团队必须成功猜出 6 个不同的物品才能通关。"
      }
    },
    {
@@ -4438,4 +4439,257 @@ function startMemoryRelay() {
       finished.style.display = "block";
     }
   }, 1000);
+}
+
+// MYSTERY DESCRIBER
+function startMysteryDescriber() {
+  const gameContainer = document.getElementById("challenge-game-container");
+
+  if (!gameContainer) return;
+
+  const lang = document.body.dataset.language || "en";
+
+  // 15 MYSTERY ITEMS
+  const mysteryItems = [
+    { en: "Dragon Fruit", zh: "火龙果" },
+    { en: "Durian", zh: "榴莲" },
+    { en: "Penang Bridge", zh: "槟威大桥" },
+    { en: "KOMTAR", zh: "光大" },
+    { en: "Cat", zh: "猫" },
+    { en: "Zebra", zh: "斑马" },
+    { en: "Char Koey Teow", zh: "炒粿条" },
+    { en: "Cendol", zh: "煎蕊" },
+    { en: "Laksa", zh: "叻沙" },
+    { en: "Nasi Lemak", zh: "椰浆饭" },
+    { en: "Fort Cornwallis", zh: "康华利堡" },
+    { en: "Hibiscus", zh: "大红花" },
+    { en: "Chow Kwang Yau", zh: "Chow Kwang Yau" },
+    { en: "Francis Light", zh: "法兰西斯·莱特" },
+    { en: "Tunku Abdul Rahman", zh: "东姑阿都拉曼" }
+  ];
+
+  // SHUFFLE ITEMS
+  const remainingItems = [...mysteryItems];
+
+  for (let i = remainingItems.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [remainingItems[i], remainingItems[j]] =
+      [remainingItems[j], remainingItems[i]];
+  }
+
+  let correctCount = 0;
+  let currentItem = null;
+
+  gameContainer.innerHTML = `
+    <div class="mystery-describer-game">
+
+      <h2 style="color:#d4af37;">
+        ${lang === "en" ? "MYSTERY DESCRIBER" : "神秘物品猜猜看"}
+      </h2>
+
+      <p style="color:#fff;">
+        ${lang === "en"
+          ? "Correctly guess 6 mystery items to complete the challenge!"
+          : "成功猜对 6 个神秘物品，即可完成挑战！"}
+      </p>
+
+      <div style="
+        margin:20px auto;
+        padding:15px;
+        max-width:320px;
+        border:2px solid #d4af37;
+        border-radius:12px;
+        background:#101827;
+      ">
+        <div style="color:#d4af37;font-size:14px;">
+          ${lang === "en" ? "CORRECT ANSWERS" : "成功猜对"}
+        </div>
+
+        <div id="mystery-score" style="
+          font-size:38px;
+          font-weight:bold;
+          color:#fff;
+          margin-top:5px;
+        ">0 / 6</div>
+      </div>
+
+      <div id="mystery-item-display" style="
+        min-height:130px;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        margin:20px 0;
+        padding:20px;
+        border:2px dashed #d4af37;
+        border-radius:12px;
+        background:#182438;
+        color:#fff;
+      ">
+        <div style="font-size:16px;color:#d4af37;">
+          ${lang === "en" ? "READY?" : "准备好了吗？"}
+        </div>
+
+        <div style="font-size:14px;margin-top:10px;">
+          ${lang === "en"
+            ? "Only the Describer should look at the screen."
+            : "只有描述者可以查看屏幕。"}
+        </div>
+      </div>
+
+      <div id="mystery-action-buttons">
+
+        <button id="mystery-reveal-btn" class="primary-btn">
+          ${lang === "en" ? "REVEAL" : "显示题目"}
+        </button>
+
+        <button id="mystery-correct-btn" class="primary-btn"
+          style="display:none;">
+          ${lang === "en" ? "CORRECT" : "答对了"}
+        </button>
+
+        <button id="mystery-skip-btn" class="primary-btn"
+          style="display:none;">
+          SKIP
+        </button>
+
+      </div>
+
+    </div>
+  `;
+
+  const itemDisplay = document.getElementById("mystery-item-display");
+  const scoreDisplay = document.getElementById("mystery-score");
+
+  const revealBtn = document.getElementById("mystery-reveal-btn");
+  const correctBtn = document.getElementById("mystery-correct-btn");
+  const skipBtn = document.getElementById("mystery-skip-btn");
+
+  // BUTTON STYLES
+  if (!document.getElementById("mystery-describer-style")) {
+    const style = document.createElement("style");
+
+    style.id = "mystery-describer-style";
+
+    style.textContent = `
+      .mystery-describer-game button {
+        background:#d4af37 !important;
+        color:#101827 !important;
+        border:2px solid #d4af37 !important;
+        padding:12px 22px !important;
+        margin:6px !important;
+        border-radius:8px !important;
+        font-weight:bold !important;
+        cursor:pointer !important;
+      }
+
+      .mystery-describer-game button:hover {
+        background:#f0cf62 !important;
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  // UPDATE SCORE
+  function updateScore() {
+    scoreDisplay.textContent = correctCount + " / 6";
+  }
+
+  // PREPARE NEXT ITEM
+  function prepareNextItem() {
+    currentItem = null;
+
+    itemDisplay.innerHTML = `
+      <div style="font-size:16px;color:#d4af37;">
+        ${lang === "en" ? "NEXT MYSTERY ITEM" : "下一道神秘题目"}
+      </div>
+
+      <div style="font-size:14px;margin-top:10px;">
+        ${lang === "en"
+          ? "Describer, get ready!"
+          : "描述者，准备好了吗？"}
+      </div>
+    `;
+
+    revealBtn.style.display = "inline-block";
+    correctBtn.style.display = "none";
+    skipBtn.style.display = "none";
+  }
+
+  // REVEAL MYSTERY ITEM
+  revealBtn.addEventListener("click", function() {
+
+    if (remainingItems.length === 0) {
+      itemDisplay.textContent =
+        lang === "en"
+          ? "No more mystery items available!"
+          : "没有更多神秘题目了！";
+
+      revealBtn.style.display = "none";
+      return;
+    }
+
+    currentItem = remainingItems.pop();
+
+    itemDisplay.innerHTML = `
+      <div style="font-size:14px;color:#d4af37;">
+        ${lang === "en" ? "DESCRIBE THIS ITEM!" : "请描述这个物品！"}
+      </div>
+
+      <div style="
+        font-size:30px;
+        font-weight:bold;
+        margin-top:15px;
+        text-align:center;
+      ">
+        ${currentItem[lang]}
+      </div>
+    `;
+
+    revealBtn.style.display = "none";
+    correctBtn.style.display = "inline-block";
+    skipBtn.style.display = "inline-block";
+  });
+
+  // CORRECT ANSWER
+  correctBtn.addEventListener("click", function() {
+
+    if (!currentItem) return;
+
+    correctCount++;
+    updateScore();
+
+    if (correctCount >= 6) {
+
+      itemDisplay.innerHTML = `
+        <div style="font-size:28px;color:#d4af37;font-weight:bold;">
+          ${lang === "en" ? "CHALLENGE COMPLETED!" : "挑战成功！"}
+        </div>
+
+        <div style="font-size:18px;color:#fff;margin-top:15px;">
+          ${lang === "en"
+            ? "You correctly guessed 6 mystery items!"
+            : "你们成功猜对了 6 个神秘物品！"}
+        </div>
+      `;
+
+      document.getElementById("mystery-action-buttons").innerHTML = "";
+
+      return;
+    }
+
+    prepareNextItem();
+  });
+
+  // SKIP ITEM
+  skipBtn.addEventListener("click", function() {
+
+    if (!currentItem) return;
+
+    prepareNextItem();
+  });
+
+  updateScore();
 }
