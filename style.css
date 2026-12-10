@@ -2194,3 +2194,30 @@ body[data-language="zh"] .lang-en {
   padding-top: 18px;
   margin-top: 25px;
 }
+
+
+/* =================================
+   GHOST MUSEUM - FULL SCREEN AD
+================================= */
+
+#ghost-museum-ad {
+  position: fixed;
+  inset: 0;
+  z-index: 1000000;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#ghost-museum-ad video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #000;
+}
