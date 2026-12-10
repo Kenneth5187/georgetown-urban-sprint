@@ -5042,106 +5042,71 @@ function startGhostMuseumAd() {
   });
 }
 
-
 // =====================================
-// GHOST MUSEUM - INSTRUCTIONS + PHOTO
+// GHOST MUSEUM - PHOTO UPLOAD FUNCTION
 // =====================================
 function showGhostMuseumInstructions() {
   const gameContainer = document.getElementById("challenge-game-container");
 
   if (!gameContainer) return;
 
-  const lang = document.body.dataset.language || "en";
+  // Prevent duplicate photo sections
+  if (document.getElementById("ghost-photo-section")) return;
 
-  const challenge = normalChallenges.find(
-    item => item.id === "ghost-museum-funny-pose"
-  );
+  // Create a new photo section without clearing existing content
+  const photoSection = document.createElement("div");
+  photoSection.id = "ghost-photo-section";
 
-  if (!challenge) return;
-
-  const instructions =
-    challenge.instructions?.[lang] ||
-    challenge.instructions?.en ||
-    [];
-
-  const important =
-    challenge.important?.[lang] ||
-    challenge.important?.en ||
-    "";
-
-  // Keep the original challenge information
-  gameContainer.innerHTML = `
-    <div style="
-      width:100%;
-      max-width:800px;
-      margin:20px auto;
-      padding:20px;
-      color:#fff;
-      box-sizing:border-box;
-    ">
-
-      <h3>${lang === "en" ? "YOUR MISSION" : "挑战任务"}</h3>
-
-      <ol style="line-height:1.8;padding-left:25px;">
-        ${instructions.map(item =>
-          `<li style="margin-bottom:12px;">${item}</li>`
-        ).join("")}
-      </ol>
-
-      <p style="
-        color:#d4af37;
-        font-weight:bold;
-        line-height:1.7;
-        margin-top:25px;
-      ">
-        ${important}
-      </p>
-
-      <hr style="
-        border:0;
-        border-top:1px solid #80652d;
-        margin:30px 0;
-      ">
-
-      <div style="
-        display:flex;
-        gap:12px;
-        flex-wrap:wrap;
-        justify-content:center;
-      ">
-
-        <button id="ghost-take-photo" class="primary-btn">
-          📷 TAKE PHOTO
-        </button>
-
-        <button id="ghost-upload-photo" class="primary-btn">
-          🖼️ UPLOAD PHOTO
-        </button>
-
-      </div>
-
-      <input
-        type="file"
-        id="ghost-camera-input"
-        accept="image/*"
-        capture="environment"
-        style="display:none;"
-      >
-
-      <input
-        type="file"
-        id="ghost-gallery-input"
-        accept="image/*"
-        style="display:none;"
-      >
-
-      <div id="ghost-photo-preview" style="
-        margin-top:25px;
-        text-align:center;
-      "></div>
-
-    </div>
+  photoSection.style.cssText = `
+    width:100%;
+    max-width:800px;
+    margin:30px auto;
+    padding:20px;
+    box-sizing:border-box;
+    text-align:center;
   `;
+
+  photoSection.innerHTML = `
+    <hr style="border:0;border-top:1px solid #80652d;margin:20px 0;">
+
+    <h3>CREATE YOUR TEAM PHOTO</h3>
+
+    <div style="
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      justify-content:center;
+      margin:20px 0;
+    ">
+      <button id="ghost-take-photo" class="primary-btn">
+        📷 TAKE PHOTO
+      </button>
+
+      <button id="ghost-upload-photo" class="primary-btn">
+        🖼️ UPLOAD PHOTO
+      </button>
+    </div>
+
+    <input
+      type="file"
+      id="ghost-camera-input"
+      accept="image/*"
+      capture="environment"
+      style="display:none;"
+    >
+
+    <input
+      type="file"
+      id="ghost-gallery-input"
+      accept="image/*"
+      style="display:none;"
+    >
+
+    <div id="ghost-photo-preview" style="margin-top:25px;"></div>
+  `;
+
+  // IMPORTANT: Append only. Do not replace existing challenge content.
+  gameContainer.appendChild(photoSection);
 
   const cameraInput = document.getElementById("ghost-camera-input");
   const galleryInput = document.getElementById("ghost-gallery-input");
@@ -5154,15 +5119,22 @@ function showGhostMuseumInstructions() {
     galleryInput.click();
   };
 
+  let currentImageURL = null;
+
   function previewPhoto(file) {
     if (!file || !file.type.startsWith("image/")) return;
 
     const preview = document.getElementById("ghost-photo-preview");
-    const imageURL = URL.createObjectURL(file);
+
+    if (currentImageURL) {
+      URL.revokeObjectURL(currentImageURL);
+    }
+
+    currentImageURL = URL.createObjectURL(file);
 
     preview.innerHTML = `
       <img
-        src="${imageURL}"
+        src="${currentImageURL}"
         style="
           max-width:100%;
           max-height:500px;
