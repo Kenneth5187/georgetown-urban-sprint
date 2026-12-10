@@ -4580,24 +4580,86 @@ function startMysteryDescriber() {
 
   const lang = document.body.dataset.language || "en";
 
+
   // 15 MYSTERY ITEMS
   const mysteryItems = [
-    { en: "Dragon Fruit", zh: "火龙果" },
-    { en: "Durian", zh: "榴莲" },
-    { en: "Penang Bridge", zh: "槟威大桥" },
-    { en: "KOMTAR", zh: "光大" },
-    { en: "Cat", zh: "猫" },
-    { en: "Zebra", zh: "斑马" },
-    { en: "Char Koey Teow", zh: "炒粿条" },
-    { en: "Cendol", zh: "煎蕊" },
-    { en: "Laksa", zh: "叻沙" },
-    { en: "Nasi Lemak", zh: "椰浆饭" },
-    { en: "Fort Cornwallis", zh: "康华利堡" },
-    { en: "Hibiscus", zh: "大红花" },
-    { en: "Chow Kwang Yau", zh: "Chow Kwang Yau" },
-    { en: "Francis Light", zh: "法兰西斯·莱特" },
-    { en: "Tunku Abdul Rahman", zh: "东姑阿都拉曼" }
+    {
+      en: "Dragon Fruit",
+      zh: "火龙果",
+      image: "1YalIcTJgiKbHEFrF-tZfxf7D62MLMVrq"
+    },
+    {
+      en: "Durian",
+      zh: "榴莲",
+      image: "1h-uHaVwfoTbR2Nha7-jkxliMzXQbpY3w"
+    },
+    {
+      en: "Penang Bridge",
+      zh: "槟威大桥",
+      image: "1BmnLg3EvkjREu7l3MLeukauonrMt8wBs"
+    },
+    {
+      en: "KOMTAR",
+      zh: "光大",
+      image: "1vJ5lETQCFwvPvPq_XkbWWN0bdRsYZOiS"
+    },
+    {
+      en: "Cat",
+      zh: "猫",
+      image: "16dLF5blZqmzY2LcIeeYInB-xcO30iLNq"
+    },
+    {
+      en: "Zebra",
+      zh: "斑马",
+      image: "1pSKxV0mOTleLBYaAdRPkhlND8WlryDsR"
+    },
+    {
+      en: "Char Koey Teow",
+      zh: "炒粿条",
+      image: "1jxNPdDKfjADygA8baNnf1ka3MTZQ86VX"
+    },
+    {
+      en: "Cendol",
+      zh: "煎蕊",
+      image: "1SphUXsaaSu8OFMncWcRfZWcGfVTcLBIU"
+    },
+    {
+      en: "Laksa",
+      zh: "叻沙",
+      image: "1K2g5I-ROkFb3Pa3XurDN-wBf_Z7im50F"
+    },
+    {
+      en: "Nasi Lemak",
+      zh: "椰浆饭",
+      image: "1141bdfM0bxHFajzS39MVZ2Uqxkm_n7En"
+    },
+    {
+      en: "Fort Cornwallis",
+      zh: "康华利堡",
+      image: "1X7_lumXLzYzd8sxG5n2yrU6D-w1wJPzD"
+    },
+    {
+      en: "Hibiscus",
+      zh: "大红花",
+      image: "1JDxgWYQuYrzKkGskGZMUozJHU2BD5mE0"
+    },
+    {
+      en: "Chow Kwang Yau",
+      zh: "Chow Kwang Yau",
+      image: "1VrJJHBUR0FAV1sWOj_dvrlcSBHawjCix"
+    },
+    {
+      en: "Francis Light",
+      zh: "法兰西斯·莱特",
+      image: "1dG0218hFzBViFjFb5tK3QrXpLc3FF9SR"
+    },
+    {
+      en: "Tunku Abdul Rahman",
+      zh: "东姑阿都拉曼",
+      image: "1ZUrvQCwxdUhjmhZe0y15YPzpsoa3H6gS"
+    }
   ];
+
 
   // SHUFFLE ITEMS
   const remainingItems = [...mysteryItems];
@@ -4752,26 +4814,40 @@ function startMysteryDescriber() {
   // REVEAL MYSTERY ITEM
   revealBtn.addEventListener("click", function() {
 
-   if (remainingItems.length === 0) {
-     // SHUFFLE ALL 15 ITEMS AGAIN
-     remainingItems.push(...mysteryItems);
-   
-     for (let i = remainingItems.length - 1; i > 0; i--) {
-       const j = Math.floor(Math.random() * (i + 1));
-       [remainingItems[i], remainingItems[j]] =
-         [remainingItems[j], remainingItems[i]];
-     }
-   
-     itemDisplay.textContent =
-       lang === "en"
-         ? "All 15 items used! A new round begins!"
-         : "15 道题目已全部使用！新一轮开始！";
-   }
+    let newRoundStarted = false;
+
+    if (remainingItems.length === 0) {
+      // SHUFFLE ALL 15 ITEMS AGAIN
+      remainingItems.push(...mysteryItems);
+
+      for (let i = remainingItems.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [remainingItems[i], remainingItems[j]] =
+          [remainingItems[j], remainingItems[i]];
+      }
+
+      newRoundStarted = true;
+    }
 
     currentItem = remainingItems.pop();
 
     itemDisplay.innerHTML = `
-      <div style="font-size:14px;color:#d4af37;">
+      ${newRoundStarted ? `
+        <div style="
+          font-size:14px;
+          color:#d4af37;
+          margin-bottom:15px;
+        ">
+          ${lang === "en"
+            ? "NEW ROUND! ALL 15 ITEMS SHUFFLED!"
+            : "新一轮开始！15 道题目已重新洗牌！"}
+        </div>
+      ` : ""}
+
+      <div style="
+        font-size:14px;
+        color:#d4af37;
+      ">
         ${lang === "en" ? "DESCRIBE THIS ITEM!" : "请描述这个物品！"}
       </div>
 
@@ -4783,6 +4859,20 @@ function startMysteryDescriber() {
       ">
         ${currentItem[lang]}
       </div>
+
+      <img
+        src="${getDriveImageUrl(currentItem.image)}"
+        alt="${currentItem.en}"
+        style="
+          display:block;
+          width:100%;
+          max-width:380px;
+          max-height:300px;
+          object-fit:contain;
+          margin:20px auto;
+          border-radius:12px;
+        "
+      >
     `;
 
     revealBtn.style.display = "none";
@@ -4829,4 +4919,3 @@ function startMysteryDescriber() {
   });
 
   updateScore();
-}
