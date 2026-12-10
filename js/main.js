@@ -5008,3 +5008,4 @@ function startMysteryDescriber() {
   });
 
   updateScore();
+}
