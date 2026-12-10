@@ -5030,3 +5030,45 @@ function startGhostMuseumIntro() {
     showGhostMuseumInstructions();
   });
 }
+
+function startGhostMuseumAd() {
+  const challenge = normalChallenges.find(
+    item => item.id === "ghost-museum-funny-pose"
+  );
+
+  if (!challenge || !challenge.introVideo) {
+    console.error("Ghost Museum ad video not found.");
+    showGhostMuseumInstructions();
+    return;
+  }
+
+  // Create fullscreen ad overlay
+  const overlay = document.createElement("div");
+  overlay.id = "ghost-museum-ad";
+
+  const video = document.createElement("video");
+  video.src = challenge.introVideo;
+  video.autoplay = true;
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = "auto";
+
+  overlay.appendChild(video);
+  document.body.appendChild(overlay);
+
+  // Start video playback
+  video.play().catch(error => {
+    console.error("Ghost Museum video playback failed:", error);
+  });
+
+  // Automatically proceed after 8 seconds
+  setTimeout(() => {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+
+    overlay.remove();
+
+    showGhostMuseumInstructions();
+  }, 8000);
+}
