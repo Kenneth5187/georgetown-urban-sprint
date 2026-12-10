@@ -3851,8 +3851,6 @@ function openChallenge(id) {
 
     startGhostMuseumIntro();
     return;
-  }
-
 }
    
   // NORMAL CHALLENGES
