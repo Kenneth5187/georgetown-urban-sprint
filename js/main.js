@@ -4670,85 +4670,85 @@ function startMysteryDescriber() {
   const lang = document.body.dataset.language || "en";
 
 
+
   // 15 MYSTERY ITEMS
   const mysteryItems = [
     {
       en: "Dragon Fruit",
       zh: "火龙果",
-      image: "1YalIcTJgiKbHEFrF-tZfxf7D62MLMVrq"
+      image: "https://drive.google.com/thumbnail?id=1YalIcTJgiKbHEFrF-tZfxf7D62MLMVrq&sz=w1000"
     },
     {
       en: "Durian",
       zh: "榴莲",
-      image: "1h-uHaVwfoTbR2Nha7-jkxliMzXQbpY3w"
+      image: "https://drive.google.com/thumbnail?id=1h-uHaVwfoTbR2Nha7-jkxliMzXQbpY3w&sz=w1000"
     },
     {
       en: "Penang Bridge",
       zh: "槟威大桥",
-      image: "1BmnLg3EvkjREu7l3MLeukauonrMt8wBs"
+      image: "https://drive.google.com/thumbnail?id=1BmnLg3EvkjREu7l3MLeukauonrMt8wBs&sz=w1000"
     },
     {
       en: "KOMTAR",
       zh: "光大",
-      image: "1vJ5lETQCFwvPvPq_XkbWWN0bdRsYZOiS"
+      image: "https://drive.google.com/thumbnail?id=1vJ5lETQCFwvPvPq_XkbWWN0bdRsYZOiS&sz=w1000"
     },
     {
       en: "Cat",
       zh: "猫",
-      image: "16dLF5blZqmzY2LcIeeYInB-xcO30iLNq"
+      image: "https://drive.google.com/thumbnail?id=16dLF5blZqmzY2LcIeeYInB-xcO30iLNq&sz=w1000"
     },
     {
       en: "Zebra",
       zh: "斑马",
-      image: "1pSKxV0mOTleLBYaAdRPkhlND8WlryDsR"
+      image: "https://drive.google.com/thumbnail?id=1pSKxV0mOTleLBYaAdRPkhlND8WlryDsR&sz=w1000"
     },
     {
       en: "Char Koey Teow",
       zh: "炒粿条",
-      image: "1jxNPdDKfjADygA8baNnf1ka3MTZQ86VX"
+      image: "https://drive.google.com/thumbnail?id=1jxNPdDKfjADygA8baNnf1ka3MTZQ86VX&sz=w1000"
     },
     {
       en: "Cendol",
       zh: "煎蕊",
-      image: "1SphUXsaaSu8OFMncWcRfZWcGfVTcLBIU"
+      image: "https://drive.google.com/thumbnail?id=1SphUXsaaSu8OFMncWcRfZWcGfVTcLBIU&sz=w1000"
     },
     {
       en: "Laksa",
       zh: "叻沙",
-      image: "1K2g5I-ROkFb3Pa3XurDN-wBf_Z7im50F"
+      image: "https://drive.google.com/thumbnail?id=1K2g5I-ROkFb3Pa3XurDN-wBf_Z7im50F&sz=w1000"
     },
     {
       en: "Nasi Lemak",
       zh: "椰浆饭",
-      image: "1141bdfM0bxHFajzS39MVZ2Uqxkm_n7En"
+      image: "https://drive.google.com/thumbnail?id=1141bdfM0bxHFajzS39MVZ2Uqxkm_n7En&sz=w1000"
     },
     {
       en: "Fort Cornwallis",
       zh: "康华利堡",
-      image: "1X7_lumXLzYzd8sxG5n2yrU6D-w1wJPzD"
+      image: "https://drive.google.com/thumbnail?id=1X7_lumXLzYzd8sxG5n2yrU6D-w1wJPzD&sz=w1000"
     },
     {
       en: "Hibiscus",
       zh: "大红花",
-      image: "1JDxgWYQuYrzKkGskGZMUozJHU2BD5mE0"
+      image: "https://drive.google.com/thumbnail?id=1JDxgWYQuYrzKkGskGZMUozJHU2BD5mE0&sz=w1000"
     },
     {
       en: "Chow Kwang Yau",
       zh: "Chow Kwang Yau",
-      image: "1VrJJHBUR0FAV1sWOj_dvrlcSBHawjCix"
+      image: "https://drive.google.com/thumbnail?id=1VrJJHBUR0FAV1sWOj_dvrlcSBHawjCix&sz=w1000"
     },
     {
       en: "Francis Light",
       zh: "法兰西斯·莱特",
-      image: "1dG0218hFzBViFjFb5tK3QrXpLc3FF9SR"
+      image: "https://drive.google.com/thumbnail?id=1dG0218hFzBViFjFb5tK3QrXpLc3FF9SR&sz=w1000"
     },
     {
       en: "Tunku Abdul Rahman",
       zh: "东姑阿都拉曼",
-      image: "1ZUrvQCwxdUhjmhZe0y15YPzpsoa3H6gS"
+      image: "https://drive.google.com/thumbnail?id=1ZUrvQCwxdUhjmhZe0y15YPzpsoa3H6gS&sz=w1000"
     }
   ];
-
 
   // SHUFFLE ITEMS
   const remainingItems = [...mysteryItems];
@@ -4950,7 +4950,7 @@ function startMysteryDescriber() {
       </div>
 
       <img
-        src="${getDriveImageUrl(currentItem.image)}"
+        src="${currentItem.image}"
         alt="${currentItem.en}"
         style="
           display:block;
