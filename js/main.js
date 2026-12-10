@@ -4621,15 +4621,21 @@ function startMysteryDescriber() {
   // REVEAL MYSTERY ITEM
   revealBtn.addEventListener("click", function() {
 
-    if (remainingItems.length === 0) {
-      itemDisplay.textContent =
-        lang === "en"
-          ? "No more mystery items available!"
-          : "没有更多神秘题目了！";
-
-      revealBtn.style.display = "none";
-      return;
-    }
+   if (remainingItems.length === 0) {
+     // SHUFFLE ALL 15 ITEMS AGAIN
+     remainingItems.push(...mysteryItems);
+   
+     for (let i = remainingItems.length - 1; i > 0; i--) {
+       const j = Math.floor(Math.random() * (i + 1));
+       [remainingItems[i], remainingItems[j]] =
+         [remainingItems[j], remainingItems[i]];
+     }
+   
+     itemDisplay.textContent =
+       lang === "en"
+         ? "All 15 items used! A new round begins!"
+         : "15 道题目已全部使用！新一轮开始！";
+   }
 
     currentItem = remainingItems.pop();
 
