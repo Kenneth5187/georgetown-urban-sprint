@@ -3560,6 +3560,129 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
        zh: "重要提醒：描述过程中不得直接说出物品名称。已经抽取或成功猜出的物品不得重复使用。"
      }
    },
+   {
+     id: "chicken-showdown",
+     en: "The Chicken Showdown",
+     zh: "小鸡大对决",
+     instructions: {
+       en: [
+         "All team members must participate in this challenge.",
+         "Choose ONE of the two dance videos.",
+         "Watch the selected video and get ready to perform.",
+         "All team members must perform the selected dance together while the GM records the performance."
+       ],
+       zh: [
+         "全体队员必须参与这项挑战。",
+         "从两支舞蹈视频中选择其中一支。",
+         "观看所选视频，并准备开始表演。",
+         "全体队员必须一起完成所选舞蹈，GM 将负责录制过程。"
+       ]
+     },
+     videos: {
+       1: "https://www.dropbox.com/scl/fi/k1by0nrhvi4ib3xnq52x2/copy_B82D0B4D-C19E-4020-A60F-89ECC6AD7A83.mov?rlkey=j3a7hx0zpgakeveb8vprkmtf3&st=sau5vr5f&raw=1",
+       2: "https://www.dropbox.com/scl/fi/qa7a533gt7pzbhoq6cpl7/WhatsApp-Video-2026-11-03-at-11.41.00-AM-1.mp4?rlkey=cmbjzl05v8ee1xdgbcf5yea44&st=wqt45cte&raw=1"
+     },
+     important: {
+       en: "IMPORTANT: All team members must participate. The GM will record your performance as proof of completion.",
+       zh: "重要提醒：全体队员必须参与。GM 将录制你们的表演，作为完成挑战的记录。"
+     }
+   },
+   {
+     id: "human-pyramid",
+     en: "Human Pyramid",
+     zh: "人体金字塔",
+     instructions: {
+       en: [
+         "Gather beside the \"I Love Penang\" logo.",
+         "Work together to create a human pyramid.",
+         "Make sure everyone is safely positioned before taking the team photo."
+       ],
+       zh: [
+         "全体队员集合在 \"I Love Penang\" 标志旁。",
+         "互相配合，摆出人体金字塔造型。",
+         "拍摄团队照片前，确保每个人都处于安全的位置。"
+       ]
+     },
+     important: {
+       en: "IMPORTANT: Only attempt positions that can be performed safely. Follow the GM's instructions. The GM will take a team photo as proof of completion.",
+       zh: "重要提醒：只尝试安全可行的姿势，并遵从 GM 的指示。GM 将拍摄团队照片，作为完成挑战的记录。"
+     },
+     image: "https://drive.google.com/thumbnail?id=1UlVh0_Ti5vCKqcSgvKsLNSXIzHrfYhI3&sz=w1000"
+   },
+   {
+     id: "living-statue",
+     en: "Living Statue",
+     zh: "活雕像",
+     instructions: {
+       en: [
+         "Choose ONE post or pose that your team wants to recreate.",
+         "Work together to imitate the selected pose as closely as possible.",
+         "Once everyone is ready, hold the pose completely still for 10 seconds.",
+         "The GM will record your performance. If everyone stays still for the full 10 seconds, the challenge is complete!"
+       ],
+       zh: [
+         "全队自行选择一个想要模仿的 Post 或姿势。",
+         "全体队员一起模仿所选姿势，尽可能还原造型。",
+         "准备就绪后，全体队员必须保持姿势，完全静止 10 秒。",
+         "GM 将负责录像。只要全体队员成功保持静止 10 秒，即挑战成功！"
+       ]
+     },
+     important: {
+       en: "IMPORTANT: The GM will record your performance as proof of completion.",
+       zh: "重要提醒：GM 将录制你们的表现，作为完成挑战的记录。"
+     },
+     image: "https://drive.google.com/thumbnail?id=1g3H_7uPdpWXCLNiWayfV2AfHEmuo1HAG&sz=w1000"
+   },
+   {
+     id: "tiptoe-terror",
+     en: "Tiptoe Terror: Balance Battle!",
+     zh: "踮脚恐惧：平衡大作战！",
+     instructions: {
+       en: [
+         "Each team member must stand on the acupressure mat on one leg.",
+         "Pass the ring to the next team member without stepping off the mat.",
+         "You may hold hands with each other to help maintain balance.",
+         "Once the next person receives the ring, the previous person may step off and help the next player.",
+         "If the ring drops, the person passing it must repeat the handover. Continue until the ring reaches the last team member."
+       ],
+       zh: [
+         "每位队员必须单脚站在足底按摩垫上。",
+         "保持单脚站立，将圆环传递给下一位队员。",
+         "你们可以互相牵手，以帮助彼此保持平衡。",
+         "当下一位队员成功接到圆环后，上一位队员便可以离开垫子，并协助下一位队员。",
+         "如果圆环掉落，传递者必须重新完成交接。继续进行，直到圆环传到最后一位队员。"
+       ]
+     },
+     important: {
+       en: "IMPORTANT: Maintain your balance and only attempt what feels safe and comfortable. Stop immediately if you feel unwell.",
+       zh: "重要提醒：请保持平衡，只进行安全且自己能够承受的动作。如感到不适，请立即停止。"
+     }
+   },
+   {
+     id: "dizzy-and-dazzle",
+     en: "Dizzy & Dazzle!",
+     zh: "晕头转向走秀！",
+     instructions: {
+       en: [
+         "Divide all team members into 2 groups.",
+         "Each group takes turns spinning 10 times at the Turning Wheel.",
+         "After spinning, regain your balance and get ready for the catwalk.",
+         "Each group must perform a model-style catwalk while the GM records the performance.",
+         "Once both groups have completed the catwalk, all team members must strike a final model pose together."
+       ],
+       zh: [
+         "将全体队员分成两组。",
+         "每组轮流在 Turning Wheel 旋转 10 圈。",
+         "旋转结束后，努力恢复平衡，准备开始走台步。",
+         "每组都必须进行模特走秀，由 GM 负责录制。",
+         "两组都完成走台步后，全体队员必须一起摆出最后的合体姿势。"
+       ]
+     },
+     important: {
+       en: "IMPORTANT: If you feel dizzy or uncomfortable, stop immediately and inform the GM. The GM will record both groups and the final team pose.",
+       zh: "重要提醒：如果感到头晕或不适，请立即停止并通知 GM。GM 将录制两组的走秀过程及最后的团队合照。"
+     }
+   },
 ];
 
 
