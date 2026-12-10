@@ -3804,6 +3804,37 @@ function openChallenge(id) {
       >
     ` : ""}
 
+
+    ${challenge.videos ? `
+      <h3>${lang === "en" ? "CHOOSE YOUR DANCE" : "选择你的舞蹈"}</h3>
+   
+      <div style="margin:20px auto; max-width:600px;">
+        <h4>${lang === "en" ? "DANCE 1" : "舞蹈一"}</h4>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          style="width:100%; border-radius:12px; display:block;"
+        >
+          <source src="${challenge.videos[1]}" type="video/quicktime">
+          Your browser does not support video playback.
+        </video>
+      </div>
+   
+      <div style="margin:20px auto; max-width:600px;">
+        <h4>${lang === "en" ? "DANCE 2" : "舞蹈二"}</h4>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          style="width:100%; border-radius:12px; display:block;"
+        >
+          <source src="${challenge.videos[2]}" type="video/mp4">
+          Your browser does not support video playback.
+        </video>
+      </div>
+    ` : ""}
+
     <p>${challenge.important[lang]}</p>
   `;
 
