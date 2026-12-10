@@ -3689,7 +3689,7 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
        en: "Ghost Museum Funny Action Pose",
        zh: "鬼屋搞笑动作合照",
    
-       introVideo: "https://www.dropbox.com/scl/fi/lc6vrahdju3s4wc48ds10/f7e7f967-711d-4914-88e2-f17b0acb9acf.mov?rlkey=w4lkk4dzu4437flcfq5r47wvy&st=97g66tsh&raw=1",
+       adVideo: "https://www.dropbox.com/scl/fi/lc6vrahdju3s4wc48ds10/f7e7f967-711d-4914-88e2-f17b0acb9acf.mov?rlkey=w4lkk4dzu4437flcfq5r47wvy&st=97g66tsh&raw=1",
    
        // PHOTO FRAMES
        landscapeFrame: "13mt20oY4s3mytVMOo-EykjLz7nK-RfZ5",
@@ -3849,7 +3849,7 @@ function openChallenge(id) {
 
     gameContainer.innerHTML = "";
 
-    startGhostMuseumIntro();
+    startGhostMuseumAd();
     return;
 }
    
