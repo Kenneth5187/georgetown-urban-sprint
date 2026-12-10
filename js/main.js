@@ -5268,7 +5268,7 @@ function showGhostMuseumFullscreen(canvas) {
     overlay.remove();
 
     // Replace this ID if your homepage uses a different page ID.
-    showPage("main-page");
+    showPage("challenges-page");
   };
 }
 
