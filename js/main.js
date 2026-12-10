@@ -3831,49 +3831,6 @@ function openChallenge(id) {
     showMysteryDescriberInstructions();
     return;
   }
-
-
-  // GHOST MUSEUM: START INTRO FIRST
-  if (id === "ghost-museum-funny-pose") {
-    const gameContainer = document.getElementById("challenge-game-container");
-
-    if (!gameContainer) return;
-
-    pages.forEach(function(page) {
-      page.style.display = "none";
-    });
-
-    const detailPage = document.getElementById("challenge-detail-page");
-
-    if (detailPage) {
-      detailPage.style.display = "block";
-
-      const pageHeading = detailPage.querySelector(".page-heading");
-
-      if (pageHeading) {
-        pageHeading.style.display = "";
-      }
-    }
-
-    const detailTitle = document.getElementById("challenge-detail-title");
-
-    if (detailTitle) {
-      detailTitle.textContent = "";
-    }
-
-    const detailContent = document.getElementById("challenge-detail-content");
-
-    if (detailContent) {
-      detailContent.innerHTML = "";
-      detailContent.style.display = "";
-    }
-
-    gameContainer.innerHTML = "";
-    gameContainer.style.display = "block";
-
-    startGhostMuseumAd();
-    return;
-  }
    
   // NORMAL CHALLENGES
   document.querySelector("#challenge-detail-page .page-heading").style.display = "";
@@ -3943,6 +3900,10 @@ function openChallenge(id) {
   if (gameContainer) {
     gameContainer.innerHTML = "";
   }
+  // GHOST MUSEUM: PLAY INTRO AFTER NORMAL CHALLENGE PAGE IS READY
+  if (id === "ghost-museum-funny-pose") {
+    startGhostMuseumAd();
+  }   
 }
 
 // MEMORY RELAY INSTRUCTIONS
