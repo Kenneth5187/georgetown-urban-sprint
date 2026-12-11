@@ -4024,21 +4024,25 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
            "所有队员都必须出现在照片中。",
            "姿势越有创意、越搞笑、越夸张越好！",
            "将照片发布到社交媒体，并加入指定 #GeorgetownUrbanSprint #GhostMuseum and tag @traveloopmy and @ghostmuseumpenang。"
-         ]
-       },
+          ]
+        },
    
-       important: {
-         en: "IMPORTANT: The GM will take a team photo as proof of completion. Everyone must appear in the photo.",
-         zh: "重要提醒：GM 将拍摄团队合照，作为完成任务的证明。"
-       }
-    },
-    {
-      id: "starting-point-1",
-      en: "Fate Unlock",
-      zh: "命运的开启",
-      instructions: {
+        important: {
+          en: "IMPORTANT: The GM will take a team photo as proof of completion. Everyone must appear in the photo.",
+          zh: "重要提醒：GM 将拍摄团队合照，作为完成任务的证明。"
+        }
+      },
+      {
+        id: "starting-point-1",
+        en: "Fate Unlock",
+        zh: "命运的开启",
+        instructions: {
           en: ["Unlock your fate and complete the mystery missions."],
           zh: ["开启你的命运，完成神秘任务。"]
+        },
+        important: {
+          en: "IMPORTANT: All team members must work together to complete the mystery missions.",
+          zh: "重要提醒：所有队员必须齐心协力，完成神秘任务。"
         }
       },
       {
@@ -4048,7 +4052,11 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
         instructions: {
           en: ["Unlock your fate and complete the mystery missions."],
           zh: ["开启你的命运，完成神秘任务。"]
-        }
+        },
+        important: {
+          en: "IMPORTANT: All team members must work together to complete the mystery missions.",
+          zh: "重要提醒：所有队员必须齐心协力，完成神秘任务。"
+        }        
       },
       {
         id: "starting-point-3",
@@ -4057,8 +4065,12 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
         instructions: {
           en: ["Unlock your fate and complete the mystery missions."],
           zh: ["开启你的命运，完成神秘任务。"]
-      }
-    }
+        },
+        important: {
+          en: "IMPORTANT: All team members must work together to complete the mystery missions.",
+          zh: "重要提醒：所有队员必须齐心协力，完成神秘任务。"
+        }
+    },
 ];
 
 // RENDER NORMAL CHALLENGES
@@ -4251,7 +4263,7 @@ function openChallenge(id) {
     gameContainer.innerHTML = "";
   }
 
-   // GHOST MUSEUM: PLAY INTRO AFTER NORMAL CHALLENGE PAGE IS READY
+// GHOST MUSEUM: PLAY INTRO AFTER NORMAL CHALLENGE PAGE IS READY
    if (id === "ghost-museum-funny-pose") {
      startGhostMuseumAd();
    }   
@@ -4367,6 +4379,8 @@ function showMysteryDescriberInstructions() {
 
     style.textContent = `
       #start-mystery-describer-button {
+        display: block !important;
+        margin: 20px auto !important;
         background: #d4af37 !important;
         color: #101827 !important;
         border: 2px solid #d4af37 !important;
@@ -5164,22 +5178,32 @@ function startMysteryDescriber() {
 
     style.id = "mystery-describer-style";
 
-    style.textContent = `
-      .mystery-describer-game button {
-        background:#d4af37 !important;
-        color:#101827 !important;
-        border:2px solid #d4af37 !important;
-        padding:12px 22px !important;
-        margin:6px !important;
-        border-radius:8px !important;
-        font-weight:bold !important;
-        cursor:pointer !important;
-      }
-
-      .mystery-describer-game button:hover {
-        background:#f0cf62 !important;
-      }
-    `;
+   style.textContent = `
+     .mystery-describer-game #mystery-action-buttons {
+       display:flex !important;
+       justify-content:center !important;
+       align-items:center !important;
+       flex-wrap:wrap !important;
+       gap:12px !important;
+       width:100% !important;
+       margin:20px auto !important;
+     }
+   
+     .mystery-describer-game button {
+       background:#d4af37 !important;
+       color:#101827 !important;
+       border:2px solid #d4af37 !important;
+       padding:12px 22px !important;
+       margin:0 !important;
+       border-radius:8px !important;
+       font-weight:bold !important;
+       cursor:pointer !important;
+     }
+   
+     .mystery-describer-game button:hover {
+       background:#f0cf62 !important;
+     }
+   `;
 
     document.head.appendChild(style);
   }
