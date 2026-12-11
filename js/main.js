@@ -5131,12 +5131,16 @@ function showGhostMuseumInstructions() {
         canvas.height / photo.naturalHeight
       );
 
-      const drawWidth = photo.naturalWidth * scale;
-      const drawHeight = photo.naturalHeight * scale;
-
+      // Reduce photo size slightly to reveal more frame
+      const photoScale = scale * 0.95;
+      
+      const drawWidth = photo.naturalWidth * photoScale;
+      const drawHeight = photo.naturalHeight * photoScale;
+      
+      // Keep photo perfectly centered
       const offsetX = (canvas.width - drawWidth) / 2;
       const offsetY = (canvas.height - drawHeight) / 2;
-
+       
       ctx.drawImage(
         photo,
         offsetX,
