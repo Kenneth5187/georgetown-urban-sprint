@@ -4451,6 +4451,28 @@ function openChallenge(id) {
      return;
    }
 
+   // THE HALAB MYSTERY: START GAME
+   if (id === "the-halab-mystery") {
+     const gameContainer = document.getElementById("challenge-game-container");
+
+     if (!gameContainer) return;
+
+     pages.forEach(function(page) {
+       page.style.display = "none";
+     });
+
+     const detailPage = document.getElementById("challenge-detail-page");
+
+     if (detailPage) {
+       detailPage.style.display = "block";
+     }
+
+     gameContainer.innerHTML = "";
+
+     startHalabMystery();
+     return;
+   }
+
   // MYSTERY DESCRIBER: SHOW INSTRUCTIONS FIRST
   if (id === "mystery-describer") {
     const gameContainer = document.getElementById("challenge-game-container");
@@ -7209,4 +7231,244 @@ function startAnimalSoundGame() {
   }
 
   renderGame();
+}
+
+// ==========================================
+// THE HALAB MYSTERY - GAME DATA
+// ==========================================
+
+function getHalabAnswer() {
+  return "A DIFFERENT POINT OF VIEW";
+}
+
+// ==========================================
+// THE HALAB MYSTERY - RENDER GAME
+// ==========================================
+
+function startHalabMystery() {
+  const gameContainer = document.getElementById("challenge-game-container");
+  if (!gameContainer) return;
+
+  const isEN = currentLanguage === "en";
+
+  const questionImage = "https://drive.google.com/thumbnail?id=18SOZiaiuxtLo-ht17EZlkO_YkW8iIoiP&sz=w1600";
+  const bonusImage = "https://drive.google.com/thumbnail?id=1i2lUZyGGowuOEntXsnWAHVZKHzTIYTov&sz=w1600";
+
+  gameContainer.innerHTML = `
+    <section class="halab-mystery-page">
+      <div class="halab-mystery-content">
+
+        <div class="vst-eyebrow">TRAVELOOP CHALLENGE</div>
+        <h1 class="halab-title">THE HALAB MYSTERY</h1>
+        <div class="vst-gold-line"></div>
+
+        <h2 class="halab-subtitle">
+          ${isEN ? "DECIPHER THE CODED MESSAGE" : "破解隐藏密码"}
+        </h2>
+
+        <p class="halab-description">
+          ${isEN
+            ? "Take a group picture with the Halab logo outside. Then solve the coded message."
+            : "在店外与 Halab Logo 拍摄团队照，然后破解隐藏密码。"}
+        </p>
+
+        <div class="halab-question-card">
+          <h3>${isEN ? "BONUS CLUE" : "额外线索"}</h3>
+          <p>
+            ${isEN
+              ? "Study this image carefully. Can you discover the hidden decoding method?"
+              : "仔细观察这张图片，你能找出隐藏的解密方式吗？"}
+          </p>
+          <div class="halab-question-image">
+            <img src="${bonusImage}" alt="Halab Bonus Clue" loading="lazy">
+          </div>
+        </div>
+
+        <div class="halab-question-card">
+          <h3>${isEN ? "QUESTION 1" : "问题一"}</h3>
+
+          <div class="halab-question-image">
+            <img src="${questionImage}" alt="Halab Question 1" loading="lazy">
+          </div>
+
+          <input
+            type="text"
+            id="halab-answer"
+            class="halab-answer-input"
+            placeholder="${isEN ? "Enter your answer..." : "输入答案..."}"
+            autocomplete="off"
+            onkeydown="if(event.key === 'Enter') checkHalabAnswer()"
+          >
+
+          <button
+            class="action-button halab-submit-button"
+            type="button"
+            onclick="checkHalabAnswer()"
+          >
+            ${isEN ? "SUBMIT ANSWER" : "提交答案"}
+          </button>
+
+          <div class="halab-answer-status" id="halab-status">
+            ${isEN ? "NOT SOLVED" : "尚未解开"}
+          </div>
+        </div>
+
+        <div class="halab-completion-message" id="halab-completion-message" style="display:none;">
+          ${isEN ? "SUCCESS! MYSTERY SOLVED!" : "成功！谜题破解！"}
+        </div>
+
+        <button
+          class="action-button secondary halab-back-button"
+          type="button"
+          onclick="goBack()"
+        >
+          ← ${isEN ? "BACK TO CHALLENGE LIST" : "返回挑战列表"}
+        </button>
+
+      </div>
+    </section>
+
+    <style>
+      .halab-mystery-page {
+        padding: 25px 16px 50px;
+      }
+
+      .halab-mystery-content {
+        width: 100%;
+        max-width: 950px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .halab-title {
+        font-size: clamp(26px, 5vw, 42px);
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin: 15px 0;
+      }
+
+      .halab-subtitle {
+        font-size: 17px;
+        letter-spacing: 2px;
+        margin: 20px 0 10px;
+      }
+
+      .halab-description {
+        line-height: 1.7;
+        margin-bottom: 30px;
+      }
+
+      .halab-question-card {
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(212,175,55,0.35);
+        border-radius: 14px;
+        padding: 18px 12px;
+        margin: 20px auto;
+        max-width: 700px;
+      }
+
+      .halab-question-card h3 {
+        font-size: 16px;
+        margin: 5px 0 18px;
+        letter-spacing: 1px;
+      }
+
+      .halab-question-image img {
+        width: 100%;
+        max-width: 550px;
+        height: auto;
+        border-radius: 10px;
+        margin-bottom: 15px;
+      }
+
+      .halab-answer-input {
+        width: 100%;
+        max-width: 500px;
+        box-sizing: border-box;
+        padding: 12px 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(212,175,55,0.5);
+        background: rgba(0,0,0,0.25);
+        color: inherit;
+        font-size: 15px;
+        text-align: center;
+        margin-bottom: 12px;
+      }
+
+      .halab-submit-button {
+        width: 100%;
+        max-width: 500px;
+        font-size: 12px;
+        padding: 11px 5px;
+      }
+
+      .halab-answer-status {
+        margin-top: 13px;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 1px;
+        color: #999;
+      }
+
+      .halab-answer-status.correct {
+        color: #22c55e;
+      }
+
+      .halab-answer-status.incorrect {
+        color: #ef4444;
+      }
+
+      .halab-completion-message {
+        color: #22c55e;
+        font-size: 19px;
+        font-weight: 800;
+        margin: 25px 0;
+      }
+
+      @media(max-width:650px) {
+        .halab-question-card {
+          padding: 18px;
+        }
+      }
+    </style>
+  `;
+}
+
+// ==========================================
+// THE HALAB MYSTERY - CHECK ANSWER
+// ==========================================
+
+function checkHalabAnswer() {
+  const input = document.getElementById("halab-answer");
+  const status = document.getElementById("halab-status");
+  const completionMessage = document.getElementById("halab-completion-message");
+
+  if (!input || !status || !completionMessage) return;
+
+  const userAnswer = input.value
+    .trim()
+    .replace(/\s+/g, " ")
+    .toUpperCase();
+
+  const correctAnswer = getHalabAnswer()
+    .trim()
+    .replace(/\s+/g, " ")
+    .toUpperCase();
+
+  const isEN = currentLanguage === "en";
+
+  if (userAnswer === correctAnswer) {
+    status.className = "halab-answer-status correct";
+    status.textContent = "✓ CORRECT";
+
+    completionMessage.style.display = "block";
+
+    input.disabled = true;
+
+  } else {
+    status.className = "halab-answer-status incorrect";
+    status.textContent = isEN
+      ? "✕ INCORRECT - TRY AGAIN"
+      : "✕ 答案错误，请再试一次";
+  }
 }
