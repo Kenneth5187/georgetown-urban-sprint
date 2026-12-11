@@ -7297,184 +7297,196 @@ function startHalabMystery() {
   const questionImage = "https://drive.google.com/thumbnail?id=18SOZiaiuxtLo-ht17EZlkO_YkW8iIoiP&sz=w1600";
   const bonusImage = "https://drive.google.com/thumbnail?id=1i2lUZyGGowuOEntXsnWAHVZKHzTIYTov&sz=w1600";
 
-  gameContainer.innerHTML = `
-    <section class="halab-mystery-page">
-      <div class="halab-mystery-content">
+  
+gameContainer.innerHTML = `
+  <section class="halab-mystery-page">
+    <div class="halab-mystery-content">
 
-        <div class="vst-eyebrow">TRAVELOOP CHALLENGE</div>
-        <h1 class="halab-title">THE HALAB MYSTERY</h1>
-        <div class="vst-gold-line"></div>
+      <h1 class="halab-title">The Halab Mystery</h1>
 
-        <h2 class="halab-subtitle">
-          ${isEN ? "DECIPHER THE CODED MESSAGE" : "破解隐藏密码"}
-        </h2>
-
-        <p class="halab-description">
+      <div class="halab-instruction-card">
+        <h3>${isEN ? "INSTRUCTION" : "游戏说明"}</h3>
+        <p>
           ${isEN
             ? "Take a group picture with the Halab logo outside. Then solve the coded message."
             : "在店外与 Halab Logo 拍摄团队照，然后破解隐藏密码。"}
         </p>
+      </div>
 
-        <div class="halab-question-card">
-          <h3>${isEN ? "BONUS CLUE" : "额外线索"}</h3>
-          <p>
-            ${isEN
-              ? "Study this image carefully. Can you discover the hidden decoding method?"
-              : "仔细观察这张图片，你能找出隐藏的解密方式吗？"}
-          </p>
-          <div class="halab-question-image">
-            <img src="${bonusImage}" alt="Halab Bonus Clue" loading="lazy">
-          </div>
+      <h2 class="halab-subtitle">
+        ${isEN ? "DECIPHER THE CODED MESSAGE" : "破解隐藏密码"}
+      </h2>
+
+      <div class="halab-question-card">
+        <h3>${isEN ? "BONUS CLUE" : "额外线索"}</h3>
+        <p>
+          ${isEN
+            ? "Study this image carefully. Can you discover the hidden decoding method?"
+            : "仔细观察这张图片，你能找出隐藏的解密方式吗？"}
+        </p>
+        <div class="halab-question-image">
+          <img src="${bonusImage}" alt="Halab Bonus Clue" loading="lazy">
+        </div>
+      </div>
+
+      <div class="halab-question-card">
+        <h3>${isEN ? "QUESTION" : "问题"}</h3>
+
+        <div class="halab-question-image">
+          <img src="${questionImage}" alt="Halab Question" loading="lazy">
         </div>
 
-        <div class="halab-question-card">
-          <h3>${isEN ? "QUESTION 1" : "问题一"}</h3>
-
-          <div class="halab-question-image">
-            <img src="${questionImage}" alt="Halab Question 1" loading="lazy">
-          </div>
-
-          <input
-            type="text"
-            id="halab-answer"
-            class="halab-answer-input"
-            placeholder="${isEN ? "Enter your answer..." : "输入答案..."}"
-            autocomplete="off"
-            onkeydown="if(event.key === 'Enter') checkHalabAnswer()"
-          >
-
-          <button
-            class="action-button halab-submit-button"
-            type="button"
-            onclick="checkHalabAnswer()"
-          >
-            ${isEN ? "SUBMIT ANSWER" : "提交答案"}
-          </button>
-
-          <div class="halab-answer-status" id="halab-status">
-            ${isEN ? "NOT SOLVED" : "尚未解开"}
-          </div>
-        </div>
-
-        <div class="halab-completion-message" id="halab-completion-message" style="display:none;">
-          ${isEN ? "SUCCESS! MYSTERY SOLVED!" : "成功！谜题破解！"}
-        </div>
+        <input
+          type="text"
+          id="halab-answer"
+          class="halab-answer-input"
+          placeholder="${isEN ? "Enter your answer..." : "输入答案..."}"
+          autocomplete="off"
+          onkeydown="if(event.key === 'Enter') checkHalabAnswer()"
+        >
 
         <button
-          class="action-button secondary halab-back-button"
+          class="action-button halab-submit-button"
           type="button"
-          onclick="goBack()"
+          onclick="checkHalabAnswer()"
         >
-          ← ${isEN ? "BACK TO CHALLENGE LIST" : "返回挑战列表"}
+          ${isEN ? "SUBMIT" : "提交答案"}
         </button>
 
+        <div class="halab-answer-status" id="halab-status">
+          ${isEN ? "NOT SOLVED" : "尚未解开"}
+        </div>
       </div>
-    </section>
 
-    <style>
-      .halab-mystery-page {
-        padding: 25px 16px 50px;
-      }
+      <div class="halab-completion-message" id="halab-completion-message" style="display:none;">
+        ${isEN ? "SUCCESS! MYSTERY SOLVED!" : "成功！谜题破解！"}
+      </div>
 
-      .halab-mystery-content {
-        width: 100%;
-        max-width: 950px;
-        margin: 0 auto;
-        text-align: center;
-      }
+    </div>
+  </section>
 
-      .halab-title {
-        font-size: clamp(26px, 5vw, 42px);
-        font-weight: 800;
-        letter-spacing: 2px;
-        margin: 15px 0;
-      }
+  <style>
+    .halab-mystery-page {
+      padding: 25px 16px 50px;
+    }
 
-      .halab-subtitle {
-        font-size: 17px;
-        letter-spacing: 2px;
-        margin: 20px 0 10px;
-      }
+    .halab-mystery-content {
+      width: 100%;
+      max-width: 950px;
+      margin: 0 auto;
+      text-align: center;
+    }
 
-      .halab-description {
-        line-height: 1.7;
-        margin-bottom: 30px;
-      }
+    .halab-title {
+      font-size: clamp(26px, 5vw, 42px);
+      font-weight: 800;
+      letter-spacing: 2px;
+      margin: 15px 0 25px;
+    }
 
-      .halab-question-card {
-        background: rgba(255,255,255,0.05);
-        border: 1px solid rgba(212,175,55,0.35);
-        border-radius: 14px;
-        padding: 18px 12px;
-        margin: 20px auto;
-        max-width: 700px;
-      }
+    .halab-instruction-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(212,175,55,0.35);
+      border-radius: 14px;
+      padding: 18px 15px;
+      margin: 20px auto 30px;
+      max-width: 700px;
+    }
 
-      .halab-question-card h3 {
-        font-size: 16px;
-        margin: 5px 0 18px;
-        letter-spacing: 1px;
-      }
+    .halab-instruction-card h3 {
+      font-size: 16px;
+      margin: 5px 0 12px;
+      letter-spacing: 1px;
+    }
 
-      .halab-question-image img {
-        width: 100%;
-        max-width: 550px;
-        height: auto;
-        border-radius: 10px;
-        margin-bottom: 15px;
-      }
+    .halab-instruction-card p {
+      line-height: 1.7;
+      margin: 0;
+    }
 
-      .halab-answer-input {
-        width: 100%;
-        max-width: 500px;
-        box-sizing: border-box;
-        padding: 12px 10px;
-        border-radius: 8px;
-        border: 1px solid rgba(212,175,55,0.5);
-        background: rgba(0,0,0,0.25);
-        color: inherit;
-        font-size: 15px;
-        text-align: center;
-        margin-bottom: 12px;
-      }
+    .halab-subtitle {
+      font-size: 17px;
+      letter-spacing: 2px;
+      margin: 20px 0;
+    }
 
-      .halab-submit-button {
-        width: 100%;
-        max-width: 500px;
-        font-size: 12px;
-        padding: 11px 5px;
-      }
+    .halab-question-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(212,175,55,0.35);
+      border-radius: 14px;
+      padding: 18px 12px;
+      margin: 20px auto;
+      max-width: 700px;
+    }
 
-      .halab-answer-status {
-        margin-top: 13px;
-        font-size: 13px;
-        font-weight: 800;
-        letter-spacing: 1px;
-        color: #999;
-      }
+    .halab-question-card h3 {
+      font-size: 16px;
+      margin: 5px 0 18px;
+      letter-spacing: 1px;
+    }
 
-      .halab-answer-status.correct {
-        color: #22c55e;
-      }
+    .halab-question-image img {
+      width: 100%;
+      max-width: 550px;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
 
-      .halab-answer-status.incorrect {
-        color: #ef4444;
-      }
+    .halab-answer-input {
+      width: 100%;
+      max-width: 500px;
+      box-sizing: border-box;
+      padding: 12px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(212,175,55,0.5);
+      background: rgba(0,0,0,0.25);
+      color: inherit;
+      font-size: 15px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
 
-      .halab-completion-message {
-        color: #22c55e;
-        font-size: 19px;
-        font-weight: 800;
-        margin: 25px 0;
-      }
+    .halab-submit-button {
+      display: block;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      font-size: 12px;
+      padding: 11px 5px;
+    }
 
-      @media(max-width:650px) {
-        .halab-question-card {
-          padding: 18px;
-        }
+    .halab-answer-status {
+      margin-top: 13px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #999;
+    }
+
+    .halab-answer-status.correct {
+      color: #22c55e;
+    }
+
+    .halab-answer-status.incorrect {
+      color: #ef4444;
+    }
+
+    .halab-completion-message {
+      color: #22c55e;
+      font-size: 19px;
+      font-weight: 800;
+      margin: 25px 0;
+    }
+
+    @media(max-width:650px) {
+      .halab-question-card,
+      .halab-instruction-card {
+        padding: 18px;
       }
-    </style>
-  `;
+    }
+  </style>
+`;
 }
 
 // ==========================================
