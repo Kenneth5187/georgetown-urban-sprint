@@ -6082,9 +6082,9 @@ function startNyonyaJigsaw() {
   const lang = document.body.dataset.language || "en";
   const isEN = lang === "en";
 
-  const COLS = 10;
-  const ROWS = 6;
-  const PIECE_COUNT = 60;
+  const COLS = 6;
+  const ROWS = 5;
+  const PIECE_COUNT = 30;
 
   let completed = 0;
   let dragging = null;
@@ -6873,8 +6873,8 @@ function startNyonyaJigsaw() {
       }
 
       status.textContent = isEN
-        ? "0 / 60 PIECES COMPLETED"
-        : "已完成 0 / 60 片";
+        ? `0 / ${PIECE_COUNT} PIECES COMPLETED`
+        : `已完成 0 / ${PIECE_COUNT} 片`;
 
       draw();
     };
@@ -6924,7 +6924,17 @@ function showAnimalSoundInstructions() {
         <p>${important}</p>
       </div>
 
-      <button class="btn-primary" onclick="startAnimalSoundGame()">
+      <button onclick="startAnimalSoundGame()" style="
+        background:#d7b46a;
+        color:#071426;
+        border:0;
+        border-radius:8px;
+        padding:15px 25px;
+        font-weight:bold;
+        width:100%;
+        font-size:16px;
+        cursor:pointer;
+      ">
         ${lang === "zh" ? "开始游戏" : "START GAME"}
       </button>
     </div>
