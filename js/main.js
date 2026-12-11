@@ -5200,6 +5200,7 @@ function showGhostMuseumInstructions() {
 }
 
 
+
 // =====================================
 // GHOST MUSEUM - FULLSCREEN PHOTO
 // =====================================
@@ -5221,7 +5222,7 @@ function showGhostMuseumFullscreen(canvas) {
     align-items:center;
     justify-content:center;
     padding:15px;
-    padding-bottom:100px;
+    padding-bottom:120px;
     box-sizing:border-box;
   `;
 
@@ -5230,8 +5231,30 @@ function showGhostMuseumFullscreen(canvas) {
 
   image.style.cssText = `
     max-width:100%;
-    max-height:100%;
+    max-height:75%;
     object-fit:contain;
+  `;
+
+  const instructions = document.createElement("div");
+  instructions.style.cssText = `
+    color:#d4af37;
+    text-align:center;
+    font-size:13px;
+    line-height:1.7;
+    margin-top:15px;
+    padding:0 10px;
+  `;
+
+  instructions.innerHTML = `
+    <strong>YOUR TEAM PHOTO IS READY!</strong>
+    <br>
+    Press and hold the photo to save it to your device.
+    <br>
+    Share your moment and tag:
+    <br>
+    @traveloopmy &nbsp; @ghostmuseumpenang
+    <br>
+    #GeorgetownUrbanSprint #GhostMuseum
   `;
 
   const controls = document.createElement("div");
@@ -5242,66 +5265,22 @@ function showGhostMuseumFullscreen(canvas) {
     right:0;
     display:flex;
     justify-content:center;
-    gap:12px;
-    flex-wrap:wrap;
     padding:10px;
   `;
 
   controls.innerHTML = `
-    <button id="ghost-download-photo" class="primary-btn">
-      DOWNLOAD PHOTO
-    </button>
-
     <button id="ghost-return-home" class="primary-btn">
       RETURN TO MAIN PAGE
     </button>
   `;
 
   overlay.appendChild(image);
+  overlay.appendChild(instructions);
   overlay.appendChild(controls);
   document.body.appendChild(overlay);
 
-  document.getElementById("ghost-download-photo").onclick = () => {
-    const link = document.createElement("a");
-    link.download = "Ghost-Museum-Team-Photo.png";
-    link.href = canvas.toDataURL("image/png");
-    link.click();
-  };
-
   document.getElementById("ghost-return-home").onclick = () => {
     overlay.remove();
-
-    // Replace this ID if your homepage uses a different page ID.
     showPage("challenges-page");
   };
 }
-
-
-async function testGhostFrames() {
-  const challenge = normalChallenges.find(
-    item => item.id === "ghost-museum-funny-pose"
-  );
-
-  if (!challenge) return;
-
-  const frames = {
-    landscape: challenge.landscapeFrame,
-    portrait: challenge.portraitFrame
-  };
-
-  for (const [name, src] of Object.entries(frames)) {
-    const img = new Image();
-
-    img.onload = () => {
-      console.log(name + " SUCCESS:", img.width, img.height);
-    };
-
-    img.onerror = () => {
-      console.error(name + " FAILED:", src);
-    };
-
-    img.src = src;
-  }
-}
-
-testGhostFrames();
