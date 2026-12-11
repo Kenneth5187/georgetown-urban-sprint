@@ -4524,8 +4524,6 @@ function openChallenge(id) {
    if (isStartingPoint) {
      startStartingPointGame();
    }
-}
-
 
 // NYONYA REFRESHMENT: SHOW INSTRUCTIONS FIRST
    if (id === "nyonya-refreshment") {
@@ -4547,6 +4545,7 @@ function openChallenge(id) {
 
      showNyonyaRefreshmentInstructions();
      return;
+   }   
 }
 
 // NYONYA REFRESHMENT INSTRUCTIONS
