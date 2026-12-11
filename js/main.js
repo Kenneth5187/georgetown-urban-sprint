@@ -6291,7 +6291,7 @@ function startNyonyaJigsaw() {
     } else {
 
       // PORTRAIT
-      pieceW = Math.floor(Math.min(W / 10.8, H / 15));
+      pieceW = Math.floor(Math.min(W / 7.2, H / 13.5));
 
       boardX = (W - COLS * pieceW) / 2;
       boardY = 20;
