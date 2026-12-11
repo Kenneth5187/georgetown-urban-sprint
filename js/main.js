@@ -7292,8 +7292,8 @@ function startHalabMystery() {
   const gameContainer = document.getElementById("challenge-game-container");
   if (!gameContainer) return;
 
-  const isEN = currentLanguage === "en";
-
+  const isEN = document.body.dataset.language !== "zh";
+   
   const questionImage = "https://drive.google.com/thumbnail?id=18SOZiaiuxtLo-ht17EZlkO_YkW8iIoiP&sz=w1600";
   const bonusImage = "https://drive.google.com/thumbnail?id=1i2lUZyGGowuOEntXsnWAHVZKHzTIYTov&sz=w1600";
 
