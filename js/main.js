@@ -5132,7 +5132,7 @@ function showGhostMuseumInstructions() {
       );
 
       // Reduce photo size slightly to reveal more frame
-      const photoScale = scale * 0.95;
+      const photoScale = scale * 0.85;
       
       const drawWidth = photo.naturalWidth * photoScale;
       const drawHeight = photo.naturalHeight * photoScale;
