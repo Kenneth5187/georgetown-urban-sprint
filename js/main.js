@@ -4151,6 +4151,29 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
         }        
       },
       {
+        id: "nyonya-refreshment",
+        en: "Nyonya Refreshment",
+        zh: "娘惹清凉饮品",
+        instructions: {
+          en: [
+            "Purchase at least 1 Lemon Grass Drink from Nyonya Sifu.",
+            "Every team member must taste the drink.",
+            "After completing the refreshment task, proceed to the jigsaw puzzle challenge.",
+            "All team members must work together to complete the 60-piece puzzle using one mobile phone."
+          ],
+          zh: [
+            "至少向 Nyonya Sifu 购买一杯柠檬草饮料。",
+            "每位队员都必须品尝饮料。",
+            "完成饮品任务后，进入拼图挑战。",
+            "全队队员必须围绕同一部手机，共同完成 60 片拼图。"
+          ]
+        },
+        important: {
+          en: "IMPORTANT: Please assess the crowd and waiting time before proceeding. If the venue is too crowded or the waiting time is too long, your team may skip this station and continue with other challenges.",
+          zh: "重要提醒：请先评估店铺人潮及等待时间。如果店铺过于拥挤或等待时间过长，队伍可以跳过此站，继续其他挑战。"
+        }
+      },
+      {
         id: "starting-point-3",
         en: "Fate Unlock",
         zh: "命运的开启",
@@ -4239,6 +4262,23 @@ function openChallenge(id) {
     return;
   }
 
+  // NYONYA REFRESHMENT: SHOW INSTRUCTIONS FIRST
+  if (id === "nyonya-refreshment") {
+    const gameContainer = document.getElementById("challenge-game-container");
+    if (!gameContainer) return;
+
+    pages.forEach(function(page) {
+      page.style.display = "none";
+    });
+
+    const detailPage = document.getElementById("challenge-detail-page");
+    if (detailPage) detailPage.style.display = "block";
+
+    gameContainer.innerHTML = "";
+    showNyonyaRefreshmentInstructions();
+    return;
+  }
+   
    // MEMORY RELAY: SHOW INSTRUCTIONS FIRST
    if (id === "memory-relay") {
      const gameContainer = document.getElementById("challenge-game-container");
@@ -4260,7 +4300,6 @@ function openChallenge(id) {
      showMemoryRelayInstructions();
      return;
    }
-
 
   // MYSTERY DESCRIBER: SHOW INSTRUCTIONS FIRST
   if (id === "mystery-describer") {
@@ -4364,6 +4403,134 @@ function openChallenge(id) {
    if (isStartingPoint) {
      startStartingPointGame();
    }
+}
+
+
+// NYONYA REFRESHMENT: SHOW INSTRUCTIONS FIRST
+   if (id === "nyonya-refreshment") {
+     const gameContainer = document.getElementById("challenge-game-container");
+
+     if (!gameContainer) return;
+
+     pages.forEach(function(page) {
+       page.style.display = "none";
+     });
+
+     const detailPage = document.getElementById("challenge-detail-page");
+
+     if (detailPage) {
+       detailPage.style.display = "block";
+     }
+
+     gameContainer.innerHTML = "";
+
+     showNyonyaRefreshmentInstructions();
+     return;
+}
+
+// NYONYA REFRESHMENT INSTRUCTIONS
+function showNyonyaRefreshmentInstructions() {
+  const lang = document.body.dataset.language || "en";
+
+  const challenge = normalChallenges.find(
+    item => item.id === "nyonya-refreshment"
+  );
+
+  if (!challenge) return;
+
+  const heading = document.querySelector(
+    "#challenge-detail-page .page-heading"
+  );
+
+  const title = document.getElementById("challenge-detail-title");
+  const content = document.getElementById("challenge-detail-content");
+
+  heading.style.display = "";
+  title.style.display = "";
+  content.style.display = "";
+
+  title.textContent = challenge[lang];
+
+  content.innerHTML = `
+    <h3>${lang === "en" ? "REFRESHMENT CHALLENGE" : "饮品挑战"}</h3>
+
+    <ol>
+      ${challenge.instructions[lang].map(function(item) {
+        return `<li>${item}</li>`;
+      }).join("")}
+    </ol>
+
+    <p style="margin-top:20px;">
+      <strong>${challenge.important[lang]}</strong>
+    </p>
+
+    <div style="
+      margin:25px auto;
+      max-width:400px;
+      padding:20px;
+      background:#101827;
+      border:1px solid #d4af37;
+      border-radius:12px;
+      color:white;
+    ">
+      <h3 style="color:#d4af37;">
+        ${lang === "en" ? "GAME MASTER UNLOCK" : "游戏管理员解锁"}
+      </h3>
+
+      <p>
+        ${lang === "en"
+          ? "After confirming that your team has completed the refreshment task, ask the Game Master to enter the unlock code."
+          : "游戏管理员确认队伍已完成饮品任务后，请由游戏管理员输入解锁密码。"}
+      </p>
+
+      <input
+        type="password"
+        id="nyonya-unlock-code"
+        placeholder="${lang === "en" ? "Enter unlock code" : "输入解锁密码"}"
+        inputmode="numeric"
+        style="
+          width:100%;
+          padding:12px;
+          margin:10px 0;
+          box-sizing:border-box;
+          border-radius:8px;
+          border:1px solid #d4af37;
+          font-size:18px;
+          text-align:center;
+        "
+      >
+
+      <button
+        type="button"
+        id="nyonya-unlock-button"
+        class="primary-btn"
+        style="width:100%;"
+      >
+        ${lang === "en" ? "UNLOCK PUZZLE" : "解锁拼图"}
+      </button>
+
+      <p
+        id="nyonya-unlock-message"
+        style="margin-top:10px;color:#ff7777;"
+      ></p>
+    </div>
+  `;
+
+  document.getElementById("nyonya-unlock-button")
+    .addEventListener("click", function() {
+
+      const code = document.getElementById("nyonya-unlock-code").value;
+      const message = document.getElementById("nyonya-unlock-message");
+
+      if (code !== "1234") {
+        message.textContent = lang === "en"
+          ? "Incorrect code. Please ask the Game Master to try again."
+          : "密码错误，请游戏管理员重新输入。";
+        return;
+      }
+
+      startNyonyaJigsaw();
+    });
 }
 
 // MEMORY RELAY INSTRUCTIONS
@@ -5755,4 +5922,825 @@ function showGhostMuseumFullscreen(canvas) {
     overlay.remove();
     showPage("challenges-page");
   };
+}
+
+
+// ==========================================
+// NYONYA REFRESHMENT: FULLSCREEN JIGSAW GAME
+// ==========================================
+function startNyonyaJigsaw() {
+
+  const imageUrl =
+    "https://lh3.googleusercontent.com/d/1faSl39T5eiJNLdt57yguaPrmWaHzagY2";
+
+  const lang = document.body.dataset.language || "en";
+  const isEN = lang === "en";
+
+  const COLS = 10;
+  const ROWS = 6;
+  const PIECE_COUNT = 60;
+
+  let completed = 0;
+  let dragging = null;
+  let offsetX = 0;
+  let offsetY = 0;
+  let quizShown = false;
+
+  let W = 0;
+  let H = 0;
+  let pieceW = 0;
+  let pieceH = 0;
+  let boardX = 0;
+  let boardY = 0;
+  let boardW = 0;
+  let boardH = 0;
+  let trayX = 0;
+  let trayY = 0;
+
+  let pieces = [];
+
+  const horizontalEdges = [];
+  const verticalEdges = [];
+
+  // FULLSCREEN OVERLAY
+  const overlay = document.createElement("div");
+  overlay.id = "nyonya-jigsaw-overlay";
+
+  overlay.style.cssText = `
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    height:100dvh;
+    z-index:999999;
+    background:#101827;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    color:white;
+    font-family:Arial,sans-serif;
+  `;
+
+  // HEADER
+  const header = document.createElement("div");
+
+  header.style.cssText = `
+    min-height:55px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:8px 16px;
+    box-sizing:border-box;
+    background:#101827;
+    border-bottom:1px solid #d4af37;
+    gap:10px;
+  `;
+
+  const heading = document.createElement("div");
+
+  heading.textContent = isEN
+    ? "NYONYA REFRESHMENT | JIGSAW CHALLENGE"
+    : "娘惹清凉饮品 | 拼图挑战";
+
+  heading.style.cssText = `
+    font-size:clamp(12px,2vw,18px);
+    font-weight:bold;
+    color:#f2d58a;
+  `;
+
+  const closeButton = document.createElement("button");
+
+  closeButton.textContent = "✕";
+
+  closeButton.style.cssText = `
+    background:#29364a;
+    color:white;
+    border:1px solid #d4af37;
+    border-radius:8px;
+    padding:8px 13px;
+    font-size:18px;
+    cursor:pointer;
+  `;
+
+  function closePuzzle() {
+    document.removeEventListener("keydown", handleEscape);
+    overlay.remove();
+  }
+
+  function handleEscape(event) {
+    if (event.key === "Escape") {
+      closePuzzle();
+    }
+  }
+
+  closeButton.addEventListener("click", closePuzzle);
+  document.addEventListener("keydown", handleEscape);
+
+  header.appendChild(heading);
+  header.appendChild(closeButton);
+
+  // STATUS
+  const status = document.createElement("div");
+
+  status.style.cssText = `
+    text-align:center;
+    padding:9px;
+    font-size:13px;
+    font-weight:bold;
+    color:#f2d58a;
+    background:#17243a;
+  `;
+
+  status.textContent = isEN
+    ? "Loading puzzle..."
+    : "正在载入拼图...";
+
+  // CANVAS AREA
+  const canvasArea = document.createElement("div");
+
+  canvasArea.style.cssText = `
+    flex:1;
+    min-height:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:8px;
+    box-sizing:border-box;
+    overflow:hidden;
+  `;
+
+  const canvas = document.createElement("canvas");
+
+  canvas.style.cssText = `
+    display:block;
+    width:100%;
+    height:100%;
+    touch-action:none;
+    user-select:none;
+  `;
+
+  canvasArea.appendChild(canvas);
+
+  // QUIZ AREA
+  const quizArea = document.createElement("div");
+
+  quizArea.style.cssText = `
+    display:none;
+    flex:1;
+    overflow-y:auto;
+    padding:20px;
+    box-sizing:border-box;
+    justify-content:center;
+    align-items:center;
+  `;
+
+  overlay.appendChild(header);
+  overlay.appendChild(status);
+  overlay.appendChild(canvasArea);
+  overlay.appendChild(quizArea);
+
+  document.body.appendChild(overlay);
+
+  const ctx = canvas.getContext("2d");
+  const img = new Image();
+
+  // RANDOM PUZZLE LAYOUT
+  function setupCanvas() {
+
+    const rect = canvas.getBoundingClientRect();
+
+    W = rect.width;
+    H = rect.height;
+
+    if (!W || !H) return false;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    if (W >= H) {
+
+      // LANDSCAPE
+      pieceW = Math.floor(Math.min(W / 22, H / 8));
+
+      boardX = 20;
+      boardY = (H - ROWS * pieceW) / 2;
+
+      trayX = boardX + COLS * pieceW + 20;
+      trayY = (H - ROWS * pieceW) / 2;
+
+    } else {
+
+      // PORTRAIT
+      pieceW = Math.floor(Math.min(W / 10.8, H / 15));
+
+      boardX = (W - COLS * pieceW) / 2;
+      boardY = 20;
+
+      trayX = boardX;
+      trayY = boardY + ROWS * pieceW + Math.max(28, H * 0.035);
+    }
+
+    pieceH = pieceW;
+
+    boardW = COLS * pieceW;
+    boardH = ROWS * pieceH;
+
+    return true;
+  }
+
+  // RANDOM JIGSAW EDGES
+  function randomEdge() {
+    return Math.random() < 0.5 ? -1 : 1;
+  }
+
+  for (let r = 0; r < ROWS - 1; r++) {
+
+    horizontalEdges[r] = [];
+
+    for (let c = 0; c < COLS; c++) {
+      horizontalEdges[r][c] = randomEdge();
+    }
+  }
+
+  for (let r = 0; r < ROWS; r++) {
+
+    verticalEdges[r] = [];
+
+    for (let c = 0; c < COLS - 1; c++) {
+      verticalEdges[r][c] = randomEdge();
+    }
+  }
+
+  function addEdge(path, x1, y1, x2, y2, nx, ny, polarity) {
+
+    if (polarity === 0) {
+      path.lineTo(x2, y2);
+      return;
+    }
+
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const amp = pieceW * 0.18 * polarity;
+
+    function point(t, offset) {
+      return [
+        x1 + dx * t + nx * offset,
+        y1 + dy * t + ny * offset
+      ];
+    }
+
+    const p1 = point(0.32, 0);
+    const p2 = point(0.38, 0);
+    const p3 = point(0.40, amp * 0.75);
+    const p4 = point(0.46, amp);
+    const p5 = point(0.54, amp);
+    const p6 = point(0.60, amp * 0.75);
+    const p7 = point(0.62, 0);
+    const p8 = point(0.68, 0);
+
+    path.lineTo(p1[0], p1[1]);
+
+    path.bezierCurveTo(
+      p2[0], p2[1],
+      p3[0], p3[1],
+      p4[0], p4[1]
+    );
+
+    path.bezierCurveTo(
+      p5[0], p5[1],
+      p6[0], p6[1],
+      p7[0], p7[1]
+    );
+
+    path.lineTo(p8[0], p8[1]);
+    path.lineTo(x2, y2);
+  }
+
+  function createPiecePath(row, col) {
+
+    const path = new Path2D();
+
+    const top = row === 0
+      ? 0
+      : -horizontalEdges[row - 1][col];
+
+    const right = col === COLS - 1
+      ? 0
+      : verticalEdges[row][col];
+
+    const bottom = row === ROWS - 1
+      ? 0
+      : horizontalEdges[row][col];
+
+    const left = col === 0
+      ? 0
+      : -verticalEdges[row][col - 1];
+
+    path.moveTo(0, 0);
+
+    addEdge(path, 0, 0, pieceW, 0, 0, -1, top);
+    addEdge(path, pieceW, 0, pieceW, pieceH, 1, 0, right);
+    addEdge(path, pieceW, pieceH, 0, pieceH, 0, 1, bottom);
+    addEdge(path, 0, pieceH, 0, 0, -1, 0, left);
+
+    path.closePath();
+
+    return path;
+  }
+
+  // DRAW EACH PIECE
+  function drawPiece(piece) {
+
+    ctx.save();
+
+    ctx.translate(piece.x, piece.y);
+
+    ctx.save();
+    ctx.clip(piece.path);
+
+    ctx.drawImage(
+      img,
+      -piece.col * pieceW,
+      -piece.row * pieceH,
+      boardW,
+      boardH
+    );
+
+    ctx.restore();
+
+    ctx.lineWidth = Math.max(1, pieceW * 0.025);
+    ctx.strokeStyle = "#ffffff";
+    ctx.stroke(piece.path);
+
+    ctx.restore();
+  }
+
+  // DRAW PUZZLE BOARD
+  function drawBoard() {
+
+    ctx.save();
+
+    ctx.fillStyle = "#26364d";
+    ctx.fillRect(boardX, boardY, boardW, boardH);
+
+    ctx.strokeStyle = "#d4af37";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([7, 5]);
+
+    ctx.strokeRect(boardX, boardY, boardW, boardH);
+
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "#f2d58a";
+    ctx.font = `bold ${Math.max(10, pieceW * 0.3)}px Arial`;
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+      isEN ? "ASSEMBLE HERE" : "在这里完成拼图",
+      boardX + boardW / 2,
+      boardY + boardH / 2
+    );
+
+    ctx.restore();
+  }
+
+  // DRAW EVERYTHING
+  function draw() {
+
+    ctx.clearRect(0, 0, W, H);
+
+    ctx.fillStyle = "#101827";
+    ctx.fillRect(0, 0, W, H);
+
+    drawBoard();
+
+    pieces.filter(p => p.solved).forEach(drawPiece);
+
+    pieces.filter(p => !p.solved && p !== dragging)
+      .forEach(drawPiece);
+
+    if (dragging) {
+      drawPiece(dragging);
+    }
+  }
+
+  // GET TOUCH / MOUSE POSITION
+  function getPointerPosition(event) {
+
+    const rect = canvas.getBoundingClientRect();
+
+    return {
+      x: (event.clientX - rect.left) * (W / rect.width),
+      y: (event.clientY - rect.top) * (H / rect.height)
+    };
+  }
+
+  // FIND PIECE
+  function getPieceAt(x, y) {
+
+    for (let i = pieces.length - 1; i >= 0; i--) {
+
+      const p = pieces[i];
+
+      if (p.solved) continue;
+
+      const margin = pieceW * 0.2;
+
+      if (
+        x >= p.x - margin &&
+        x <= p.x + pieceW + margin &&
+        y >= p.y - margin &&
+        y <= p.y + pieceH + margin
+      ) {
+        return p;
+      }
+    }
+
+    return null;
+  }
+
+  // DRAG PIECES
+  canvas.addEventListener("pointerdown", function(event) {
+
+    event.preventDefault();
+
+    const pos = getPointerPosition(event);
+    const piece = getPieceAt(pos.x, pos.y);
+
+    if (!piece) return;
+
+    dragging = piece;
+
+    offsetX = pos.x - piece.x;
+    offsetY = pos.y - piece.y;
+
+    canvas.setPointerCapture(event.pointerId);
+
+    draw();
+  });
+
+  canvas.addEventListener("pointermove", function(event) {
+
+    if (!dragging) return;
+
+    event.preventDefault();
+
+    const pos = getPointerPosition(event);
+
+    dragging.x = pos.x - offsetX;
+    dragging.y = pos.y - offsetY;
+
+    draw();
+  });
+
+  function finishDragging() {
+
+    if (!dragging) return;
+
+    const targetX = boardX + dragging.col * pieceW;
+    const targetY = boardY + dragging.row * pieceH;
+
+    const distance = Math.hypot(
+      dragging.x - targetX,
+      dragging.y - targetY
+    );
+
+    if (distance < pieceW * 0.4) {
+
+      dragging.x = targetX;
+      dragging.y = targetY;
+      dragging.solved = true;
+
+      completed++;
+
+      status.textContent = isEN
+        ? `${completed} / ${PIECE_COUNT} PIECES COMPLETED`
+        : `已完成 ${completed} / ${PIECE_COUNT} 片`;
+
+      if (completed === PIECE_COUNT && !quizShown) {
+
+        quizShown = true;
+
+        status.textContent = isEN
+          ? "🎉 PUZZLE COMPLETED!"
+          : "🎉 拼图完成！";
+
+        showFoodQuiz();
+      }
+    }
+
+    dragging = null;
+
+    draw();
+  }
+
+  canvas.addEventListener("pointerup", finishDragging);
+  canvas.addEventListener("pointercancel", finishDragging);
+
+  // RANDOM FOOD HERITAGE QUESTION BANK
+  const questionBank = [
+
+    {
+      en: "Nyonya cuisine is best known for combining which two culinary traditions?",
+      zh: "娘惹饮食文化最主要融合了哪两种烹饪传统？",
+      options: [
+        ["Chinese and Malay", "华人与马来"],
+        ["Indian and Japanese", "印度与日本"],
+        ["Thai and Korean", "泰国与韩国"],
+        ["Western and Chinese", "西方与华人"]
+      ],
+      correct: 0,
+      factEN: "Nyonya cuisine developed through the blending of Chinese culinary traditions with local Malay ingredients, spices and cooking influences.",
+      factZH: "娘惹饮食文化融合了华人烹饪传统与马来本地食材、香料及烹调方式，形成独特的风味。"
+    },
+
+    {
+      en: "What is a common characteristic of Nyonya cooking?",
+      zh: "娘惹料理常见的特色是什么？",
+      options: [
+        ["Using only raw ingredients", "只使用生食食材"],
+        ["A rich blend of spices and herbs", "丰富的香料与香草搭配"],
+        ["Avoiding all spices", "完全不使用香料"],
+        ["Using only dairy products", "只使用乳制品"]
+      ],
+      correct: 1,
+      factEN: "Nyonya cooking is known for its complex spice pastes, herbs and layers of flavour.",
+      factZH: "娘惹料理以复杂的香料酱、香草及层次丰富的风味闻名。"
+    },
+
+    {
+      en: "Which of these dishes is commonly associated with Nyonya food heritage?",
+      zh: "以下哪一道料理常与娘惹饮食文化联系在一起？",
+      options: [
+        ["Sushi", "寿司"],
+        ["Ayam Kapitan", "甲必丹鸡"],
+        ["Kimchi", "泡菜"],
+        ["Fish and Chips", "炸鱼薯条"]
+      ],
+      correct: 1,
+      factEN: "Ayam Kapitan is a well-known Nyonya-style chicken dish prepared with aromatic spices.",
+      factZH: "甲必丹鸡是一道著名的娘惹风味鸡肉料理，以香料烹调出浓郁风味。"
+    },
+
+    {
+      en: "What is Kuih Pie Tee commonly known for?",
+      zh: "小金杯（Kuih Pie Tee）最广为人知的特色是什么？",
+      options: [
+        ["A crispy pastry cup with filling", "装有馅料的酥脆小杯"],
+        ["A steamed rice cake", "蒸制米糕"],
+        ["A spicy noodle soup", "辛辣面汤"],
+        ["A grilled fish dish", "烤鱼料理"]
+      ],
+      correct: 0,
+      factEN: "Kuih Pie Tee features delicate crispy pastry cups filled with a savoury mixture, commonly including vegetables.",
+      factZH: "小金杯以轻薄酥脆的外壳盛装咸香馅料，常见馅料包括蔬菜。"
+    },
+
+    {
+      en: "Nyonya cuisine is also closely associated with which cultural identity?",
+      zh: "娘惹饮食文化也与哪一种文化身份密切相关？",
+      options: [
+        ["Peranakan", "峇峇娘惹（Peranakan）"],
+        ["Viking", "维京"],
+        ["Mongolian", "蒙古"],
+        ["Polynesian", "波利尼西亚"]
+      ],
+      correct: 0,
+      factEN: "Peranakan heritage reflects a rich cultural blending, with food being one of its most recognisable expressions.",
+      factZH: "峇峇娘惹文化体现了丰富的文化融合，而饮食正是其中最具代表性的文化表现之一。"
+    }
+
+  ];
+
+  // SHOW RANDOM QUIZ
+  function showFoodQuiz() {
+
+    canvasArea.style.display = "none";
+    quizArea.style.display = "flex";
+
+    const question = questionBank[
+      Math.floor(Math.random() * questionBank.length)
+    ];
+
+    const questionText = isEN ? question.en : question.zh;
+
+    quizArea.innerHTML = `
+      <div style="
+        width:100%;
+        max-width:650px;
+        padding:24px;
+        box-sizing:border-box;
+        background:#17365D;
+        border:1px solid #d4af37;
+        border-radius:14px;
+        text-align:center;
+      ">
+
+        <div style="font-size:35px;">🧩</div>
+
+        <h2 style="color:#f2d58a;">
+          ${isEN ? "FOOD HERITAGE QUIZ" : "饮食文化问答"}
+        </h2>
+
+        <p style="font-size:17px;line-height:1.6;">
+          ${questionText}
+        </p>
+
+        <div id="nyonya-quiz-options"
+          style="
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:12px;
+            margin-top:22px;
+          ">
+        </div>
+
+        <p id="nyonya-quiz-feedback"
+          style="margin-top:18px;font-weight:bold;">
+        </p>
+
+      </div>
+    `;
+
+    const optionsContainer = document.getElementById(
+      "nyonya-quiz-options"
+    );
+
+    const feedback = document.getElementById(
+      "nyonya-quiz-feedback"
+    );
+
+    question.options.forEach(function(option, index) {
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.textContent =
+        String.fromCharCode(65 + index) + ". " +
+        (isEN ? option[0] : option[1]);
+
+      button.style.cssText = `
+        padding:14px 8px;
+        border:1px solid #d4af37;
+        border-radius:9px;
+        background:#f5f5f5;
+        color:#17243a;
+        font-size:14px;
+        font-weight:bold;
+        cursor:pointer;
+      `;
+
+      button.addEventListener("click", function() {
+
+        if (index !== question.correct) {
+
+          feedback.style.color = "#ff8b8b";
+
+          feedback.textContent = isEN
+            ? "Not quite! Please try again."
+            : "不太正确，请再试一次。";
+
+          return;
+        }
+
+        optionsContainer.querySelectorAll("button")
+          .forEach(function(item) {
+            item.disabled = true;
+            item.style.cursor = "default";
+          });
+
+        button.style.background = "#dcfce7";
+        button.style.borderColor = "#16a34a";
+
+        showFoodHeritage(question);
+      });
+
+      optionsContainer.appendChild(button);
+    });
+  }
+
+  // SHOW FUN FACT AND COMPLETION
+  function showFoodHeritage(question) {
+
+    quizArea.innerHTML = `
+      <div style="
+        width:100%;
+        max-width:650px;
+        padding:26px;
+        box-sizing:border-box;
+        background:#17365D;
+        border:1px solid #d4af37;
+        border-radius:14px;
+        text-align:center;
+      ">
+
+        <div style="font-size:48px;">🎉</div>
+
+        <h2 style="color:#f2d58a;">
+          ${isEN ? "CORRECT!" : "答对了！"}
+        </h2>
+
+        <h3 style="color:#f2d58a;">
+          ${isEN ? "DID YOU KNOW?" : "你知道吗？"}
+        </h3>
+
+        <p style="line-height:1.8;text-align:left;">
+          ${isEN ? question.factEN : question.factZH}
+        </p>
+
+        <p style="line-height:1.8;text-align:left;">
+          ${isEN
+            ? "Dishes such as Ayam Kapitan, Asam Prawns and Kuih Pie Tee are commonly associated with Nyonya food heritage."
+            : "甲必丹鸡、Asam 虾和小金杯等，都是具有代表性的娘惹饮食文化美食。"}
+        </p>
+
+        <div style="
+          margin-top:24px;
+          padding:18px;
+          background:#dcfce7;
+          color:#166534;
+          border-radius:10px;
+          font-size:20px;
+          font-weight:bold;
+        ">
+          🏆 ${isEN
+            ? "CHALLENGE COMPLETED!"
+            : "挑战完成！"}
+        </div>
+
+      </div>
+    `;
+  }
+
+  // LOAD IMAGE AND START GAME
+  status.textContent = isEN
+    ? "Loading puzzle..."
+    : "正在载入拼图...";
+
+  requestAnimationFrame(function() {
+
+    if (!setupCanvas()) {
+      status.textContent = isEN
+        ? "Unable to initialise puzzle."
+        : "无法初始化拼图。";
+      return;
+    }
+
+    img.onload = function() {
+
+      pieces = [];
+
+      for (let row = 0; row < ROWS; row++) {
+
+        for (let col = 0; col < COLS; col++) {
+
+          const piece = {
+            row: row,
+            col: col,
+            x: trayX + col * (pieceW + 2),
+            y: trayY + row * (pieceH + 2),
+            solved: false,
+            path: createPiecePath(row, col)
+          };
+
+          pieces.push(piece);
+        }
+      }
+
+      // SHUFFLE PIECES
+      for (let i = pieces.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        const tempX = pieces[i].x;
+        const tempY = pieces[i].y;
+
+        pieces[i].x = pieces[j].x;
+        pieces[i].y = pieces[j].y;
+
+        pieces[j].x = tempX;
+        pieces[j].y = tempY;
+      }
+
+      status.textContent = isEN
+        ? "0 / 60 PIECES COMPLETED"
+        : "已完成 0 / 60 片";
+
+      draw();
+    };
+
+    img.onerror = function() {
+
+      status.textContent = isEN
+        ? "Unable to load puzzle image. Please check the image link."
+        : "无法载入拼图图片，请检查图片链接。";
+    };
+
+    img.src = imageUrl;
+  });
+
 }
