@@ -2335,3 +2335,10 @@ body[data-language="zh"] .lang-en {
   color: #101827 !important;
   border: 2px solid #d4af37 !important;
 }
+
+@media (max-width: 600px) {
+  #challenges-page .challenge-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
