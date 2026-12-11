@@ -1459,6 +1459,25 @@ body[data-language="zh"] .lang-en {
 }
 
 
+/* =====================================
+   CHALLENGE GRID - 4 CARDS PER ROW
+===================================== */
+
+#challenges-page .challenge-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+#challenges-page .challenge-card {
+  min-width: 0;
+  padding: 12px 8px;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  text-align: center;
+}
+
 
 /* =================================
    CHALLENGE 02 - GALLERY OPENING
