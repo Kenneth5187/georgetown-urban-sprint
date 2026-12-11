@@ -4295,6 +4295,27 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
         }
       },
       {
+         id: "the-halab-mystery",
+         en: "The Halab Mystery",
+         zh: "Halab之谜",
+      
+         instructions: {
+           en: [
+             "Take a group picture with the Halab logo outside.",
+             "Study the Bonus Clue and decipher the coded message in Question 1."
+           ],
+           zh: [
+             "在店外与 Halab Logo 拍摄团队合照。",
+             "仔细观察额外线索（Bonus Clue），破解第1题的隐藏密码。"
+           ]
+         },
+   
+         important: {
+           en: "IMPORTANT: Enter the correct answer to complete this challenge. You may return to the Challenge List at any time.",
+           zh: "重要提醒：输入正确答案即可完成挑战。你可以随时返回挑战列表。"
+         }
+      },
+      {
         id: "starting-point-3",
         en: "Fate Unlock",
         zh: "命运的开启",
@@ -4377,7 +4398,29 @@ function openChallenge(id) {
   if (!challenge) return;
 
   currentChallengeId = id;
-
+   
+   // THE HALAB MYSTERY: START GAME
+   if (id === "the-halab-mystery") {
+     const gameContainer = document.getElementById("challenge-game-container");
+   
+     if (!gameContainer) return;
+   
+     pages.forEach(function(page) {
+       page.style.display = "none";
+     });
+   
+     const detailPage = document.getElementById("challenge-detail-page");
+   
+     if (detailPage) {
+       detailPage.style.display = "block";
+     }
+   
+     gameContainer.innerHTML = "";
+   
+     startHalabMystery();
+     return;
+   }
+   
   // CHECK WHETHER THIS IS A STARTING POINT
    const isStartingPoint =
      id === "starting-point-1" ||
