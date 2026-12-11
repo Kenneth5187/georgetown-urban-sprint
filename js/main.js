@@ -4138,6 +4138,127 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
         }
       },
       {
+        id: "painful-balance",
+        en: "Painful Balance",
+        zh: "痛苦平衡",
+      
+        instructions: {
+          en: [
+            "The whole team participates and is divided into two groups. Each group is positioned at either the start or the end of a path made of acupressure mats.",
+            "Players must stand on the acupressure mats while balancing a ping-pong ball on a spoon held in their hand.",
+            "They must advance along the line of acupressure mats without committing any fouls, such as dropping the ball.",
+            "The remaining team members are responsible for moving and adjusting the acupressure mats to extend the path for the player in motion.",
+            "The final player must successfully maneuver the ping-pong ball into a paper cup."
+          ],
+      
+          zh: [
+            "全队参与并分为两组。两组分别位于指压垫路径的起点和末端。",
+            "参与者需站在指压垫上，手持汤匙，并保持乒乓球在汤匙上不掉落。",
+            "参与者必须沿着指压垫铺成的路径向前移动，过程中不得犯规，例如让乒乓球掉落。",
+            "其余队员负责移动和调整指压垫，为正在挑战的队员延伸前进路线。",
+            "最后一位参与者必须成功将乒乓球送入指定的纸杯中。"
+          ]
+     },
+   
+     important: {
+       en: "IMPORTANT: If you feel uncomfortable or experience any discomfort, please discuss with your teammates whether you wish to withdraw from the challenge. Our Game Master (GM) will record the entire activity, including both groups' performances and the final group pose, as proof of completion.",
+   
+       zh: "重要提醒：如果您在挑战过程中感到不适，请与队友商量是否退出挑战。游戏工作人员（GM）将全程录像，记录两组的挑战过程及最终团队合照，作为完成挑战的证明。"
+     }
+   },
+   {
+     id: "burpee-blitz",
+     en: "Burpee Blitz",
+     zh: "波比跳闪电战",
+   
+     instructions: {
+       en: [
+         "The whole team must complete a total of 120 burpees. Stronger players can perform extra burpees to help cover for their teammates."
+       ],
+   
+       zh: [
+         "全队必须共同完成120次波比跳（Burpees）。体力较好的队员可以多做一些，帮助队友补足次数。"
+       ]
+     },
+   
+     important: {
+       en: "IMPORTANT: The Game Master's decision is final.",
+       zh: "重要提醒：游戏管理员（Game Master）的决定为最终决定。"
+     }
+   },
+   {
+     id: "goal",
+     en: "GOAL!",
+     zh: "一球入篮",
+   
+     instructions: {
+       en: [
+         "All team members must take turns kicking the ball.",
+         "Every team member must successfully kick the ball into the basket.",
+         "The challenge is completed when the whole team has successfully scored."
+       ],
+   
+       zh: [
+         "全队队员必须轮流踢球。",
+         "每位队员都必须亲自成功将球踢进指定的篮子。",
+         "当全队队员都成功进球后，即完成挑战。"
+       ]
+     },
+   
+     important: {
+       en: "Each team member must kick the ball personally. Teammates cannot score on behalf of others. Players may retry until they succeed.",
+       zh: "每位队员必须亲自踢球，不能由队友代替。每人可以重复尝试，直到成功为止。"
+     }
+   },
+   {
+     id: "bear-spider",
+     en: "Bear & Spider",
+     zh: "熊蛛挑战",
+   
+     instructions: {
+       en: [
+         "Divide the team into two groups of three. One group starts at each end of the agility ladder.",
+         "Players take turns crawling through the agility ladder using either the Bear Crawl or Spider Crawl position.",
+         "Hands and feet must remain within the ladder squares. Do not touch the horizontal rungs.",
+         "Both groups must successfully switch positions to complete the challenge."
+       ],
+   
+       zh: [
+         "全队分成两组，每组三人，分别站在敏捷梯的两端。",
+         "队员依次使用 Bear Crawl（熊爬式）或 Spider Crawl（蜘蛛爬式）姿势穿过敏捷梯。",
+         "双手和双脚必须保持在敏捷梯格子范围内，不可以碰到横向梯杆。",
+         "两组队员必须成功互换位置，才算完成挑战。"
+       ]
+     },
+   
+     important: {
+       en: "IMPORTANT: The Game Master's decision is final.",
+       zh: "重要提醒：游戏管理员（Game Master）的决定为最终决定。"
+     }
+   },
+   {
+     id: "many-people-fewer-legs",
+     en: "Many People, Fewer Legs",
+     zh: "多人少足",
+   
+     instructions: {
+       en: [
+         "The whole team must stand in a line. Use cloth strips to tie adjacent players' legs together.",
+         "Work together to walk along the designated route and reach the finish line."
+       ],
+   
+       zh: [
+         "全队排成一列，使用布条将相邻队员的脚绑在一起。",
+         "全队必须互相配合，沿着指定路线走到终点。"
+       ]
+     },
+   
+     important: {
+       en: "IMPORTANT: The Game Master's decision is final.",
+       zh: "重要提醒：游戏管理员（Game Master）的决定为最终决定。"
+     }
+   },
+      {
         id: "starting-point-2",
         en: "Fate Unlock",
         zh: "命运的开启",
