@@ -7498,7 +7498,7 @@ function checkHalabAnswer() {
     .replace(/\s+/g, " ")
     .toUpperCase();
 
-  const isEN = currentLanguage === "en";
+  const isEN = document.body.dataset.language !== "zh";
 
   if (userAnswer === correctAnswer) {
     status.className = "halab-answer-status correct";
