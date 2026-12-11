@@ -6974,7 +6974,6 @@ function startAnimalSoundGame() {
   let score = 0;
   let remaining = animals.slice();
   let currentAnimal = null;
-  let revealed = false;
 
   function renderGame() {
     container.innerHTML = `
@@ -7038,68 +7037,41 @@ function startAnimalSoundGame() {
                 color:white;
                 margin:20px 0;
               ">
-                ${revealed
-                  ? (isChinese ? currentAnimal.zh : currentAnimal.en)
-                  : "?"}
-              </h2>
+                ${isChinese ? currentAnimal.zh : currentAnimal.en}
+                </h2>
 
               <p style="color:#aab4c2;">
-                ${
-                  revealed
-                  ? (isChinese
-                      ? "请模仿这个动物的声音！"
-                      : "IMITATE THIS ANIMAL'S SOUND!")
-                  : (isChinese
-                      ? "准备好后，点击显示题目"
-                      : "Ready? Reveal your animal!")
-                }
+                ${isChinese
+                  ? "请模仿这个动物的声音！"
+                  : "IMITATE THIS ANIMAL'S SOUND!"}
               </p>
             </div>
 
-            ${
-              !revealed
-              ? `
-                <button id="animal-reveal-btn" style="
-                  background:#d7b46a;
-                  color:#071426;
-                  border:0;
-                  border-radius:8px;
-                  padding:14px 25px;
-                  font-weight:bold;
-                  width:100%;
-                  font-size:16px;
-                ">
-                  ${isChinese ? "显示动物题目" : "REVEAL ANIMAL"}
-                </button>
-              `
-              : `
-                <div style="display:flex;gap:10px;">
-                  <button id="animal-correct-btn" style="
-                    flex:1;
-                    background:#d7b46a;
-                    color:#071426;
-                    border:0;
-                    border-radius:8px;
-                    padding:14px 8px;
-                    font-weight:bold;
-                  ">
-                    ${isChinese ? "答对 ✓" : "CORRECT ✓"}
-                  </button>
-
-                  <button id="animal-skip-btn" style="
-                    flex:1;
-                    background:#29435c;
-                    color:white;
-                    border:1px solid #d7b46a;
-                    border-radius:8px;
-                    padding:14px 8px;
-                    font-weight:bold;
-                  ">
-                    ${isChinese ? "跳过 →" : "SKIP →"}
-                  </button>
-                </div>
-              `
-            }
+            <div style="display:flex;gap:10px;">
+              <button id="animal-correct-btn" style="
+                flex:1;
+                background:#d7b46a;
+                color:#071426;
+                border:0;
+                border-radius:8px;
+                padding:14px 8px;
+                font-weight:bold;
+              ">
+                ${isChinese ? "答对 ✓" : "CORRECT ✓"}
+              </button>
+            
+              <button id="animal-skip-btn" style="
+                flex:1;
+                background:#29435c;
+                color:white;
+                border:1px solid #d7b46a;
+                border-radius:8px;
+                padding:14px 8px;
+                font-weight:bold;
+              ">
+                ${isChinese ? "跳过 →" : "SKIP →"}
+              </button>
+            </div>
           `
           : `
             <div style="
@@ -7151,39 +7123,26 @@ function startAnimalSoundGame() {
       drawBtn.addEventListener("click", drawAnimal);
     }
 
-    const revealBtn = document.getElementById("animal-reveal-btn");
-    if (revealBtn) {
-      revealBtn.addEventListener("click", function() {
-        revealed = true;
-        renderGame();
-      });
-    }
-
     const correctBtn = document.getElementById("animal-correct-btn");
     if (correctBtn) {
       correctBtn.addEventListener("click", function() {
         score++;
-
+    
         if (score >= 8) {
           showCompleted();
           return;
         }
-
-        currentAnimal = null;
-        revealed = false;
-        renderGame();
+    
+        drawAnimal();
       });
     }
 
     const skipBtn = document.getElementById("animal-skip-btn");
     if (skipBtn) {
       skipBtn.addEventListener("click", function() {
-        currentAnimal = null;
-        revealed = false;
-        renderGame();
+        drawAnimal();
       });
     }
-  }
 
   function drawAnimal() {
     if (remaining.length === 0) {
@@ -7193,7 +7152,6 @@ function startAnimalSoundGame() {
 
     const randomIndex = Math.floor(Math.random() * remaining.length);
     currentAnimal = remaining.splice(randomIndex, 1)[0];
-    revealed = false;
 
     renderGame();
   }
