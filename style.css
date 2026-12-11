@@ -1493,25 +1493,6 @@ body[data-language="zh"] .lang-en {
   text-align: left;
 }
 
-/* CHALLENGE NUMBER */
-#challenges-page .challenge-number {
-  flex: 0 0 28px;
-  width: 28px;
-  font-size: 15px;
-  font-weight: 800;
-  text-align: center;
-}
-
-/* CHALLENGE NAME */
-#challenges-page .challenge-name {
-  flex: 1;
-  min-width: 0;
-  font-size: 14px;
-  font-weight: 700;
-  text-align: center;
-  overflow-wrap: break-word;
-}
-
 /* =================================
    CHALLENGE 02 - GALLERY OPENING
 ================================= */
@@ -2325,13 +2306,6 @@ body[data-language="zh"] .lang-en {
   }
 }
 
-#challenges-page .challenge-card {
-  min-height: 72px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 
 /* NYONYA REFRESHMENT UNLOCK STYLE */
 #nyonya-unlock-code {
@@ -2360,14 +2334,51 @@ body[data-language="zh"] .lang-en {
   border: 2px solid #d4af37 !important;
 }
 
-@media (max-width: 600px) {
-  #challenges-page .challenge-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
-  }
+/* =====================================
+   CHALLENGE LIST - CLEAN GRID LAYOUT
+===================================== */
+
+#challenges-page .challenge-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
 }
 
-/* MOBILE - 3 CHALLENGES PER ROW */
+#challenges-page .challenge-card {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 85px;
+  padding: 12px 10px;
+  box-sizing: border-box;
+}
+
+#challenges-page .challenge-number {
+  flex: 0 0 28px;
+  width: 28px;
+  text-align: center;
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+#challenges-page .challenge-name {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* MOBILE - 3 CARDS PER ROW */
 @media (max-width: 600px) {
   #challenges-page .challenge-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2375,18 +2386,18 @@ body[data-language="zh"] .lang-en {
   }
 
   #challenges-page .challenge-card {
-    min-height: 95px;
+    min-height: 90px;
     padding: 10px 5px;
     gap: 4px;
   }
 
   #challenges-page .challenge-number {
-    flex: 0 0 23px;
+    flex-basis: 23px;
     width: 23px;
     font-size: 12px;
   }
 
   #challenges-page .challenge-name {
-    font-size: 12px;
+    font-size: 11px;
   }
 }
