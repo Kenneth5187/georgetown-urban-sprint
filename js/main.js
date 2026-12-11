@@ -4641,6 +4641,9 @@ function showNyonyaRefreshmentInstructions() {
           box-sizing:border-box;
           border-radius:8px;
           border:1px solid #d4af37;
+          background:#17243a;
+          color:white;
+          caret-color:#d4af37;
           font-size:18px;
           text-align:center;
         "
@@ -4650,7 +4653,14 @@ function showNyonyaRefreshmentInstructions() {
         type="button"
         id="nyonya-unlock-button"
         class="primary-btn"
-        style="width:100%;"
+        style="
+          width:100%;
+          background:#d4af37 !important;
+          color:#101827 !important;
+          border:2px solid #d4af37 !important;
+          font-weight:bold;
+          cursor:pointer;
+        "
       >
         ${lang === "en" ? "UNLOCK PUZZLE" : "解锁拼图"}
       </button>
