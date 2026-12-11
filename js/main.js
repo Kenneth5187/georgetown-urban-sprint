@@ -4525,27 +4525,6 @@ function openChallenge(id) {
      startStartingPointGame();
    }
 
-// NYONYA REFRESHMENT: SHOW INSTRUCTIONS FIRST
-   if (id === "nyonya-refreshment") {
-     const gameContainer = document.getElementById("challenge-game-container");
-
-     if (!gameContainer) return;
-
-     pages.forEach(function(page) {
-       page.style.display = "none";
-     });
-
-     const detailPage = document.getElementById("challenge-detail-page");
-
-     if (detailPage) {
-       detailPage.style.display = "block";
-     }
-
-     gameContainer.innerHTML = "";
-
-     showNyonyaRefreshmentInstructions();
-     return;
-   }   
 }
 
 // NYONYA REFRESHMENT INSTRUCTIONS
