@@ -7186,4 +7186,5 @@ function startAnimalSoundGame() {
   }
 
   renderGame();
+ }
 }
