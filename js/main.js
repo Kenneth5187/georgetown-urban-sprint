@@ -4034,7 +4034,7 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
     },
     {
       id: "starting-point-1",
-      en: "FATE UNLOCKED",
+      en: "Fate Unlock",
       zh: "命运的开启",
       instructions: {
           en: ["Unlock your fate and complete the mystery missions."],
@@ -4043,7 +4043,7 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
       },
       {
         id: "starting-point-2",
-        en: "FATE UNLOCKED",
+        en: "Fate Unlock",
         zh: "命运的开启",
         instructions: {
           en: ["Unlock your fate and complete the mystery missions."],
@@ -4052,7 +4052,7 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
       },
       {
         id: "starting-point-3",
-        en: "FATE UNLOCKED",
+        en: "Fate Unlock",
         zh: "命运的开启",
         instructions: {
           en: ["Unlock your fate and complete the mystery missions."],
