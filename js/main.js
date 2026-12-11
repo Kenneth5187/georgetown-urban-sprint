@@ -7143,6 +7143,8 @@ function startAnimalSoundGame() {
         drawAnimal();
       });
     }
+  } // CLOSE renderGame()
+
 
   function drawAnimal() {
     if (remaining.length === 0) {
@@ -7155,6 +7157,7 @@ function startAnimalSoundGame() {
 
     renderGame();
   }
+
 
   function showCompleted() {
     container.innerHTML = `
@@ -7186,5 +7189,4 @@ function startAnimalSoundGame() {
   }
 
   renderGame();
- }
 }
