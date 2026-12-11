@@ -2025,6 +2025,323 @@ if (detailPage) {
 }
 
 /* =====================================
+   STARTING POINT - SHARED GAME FUNCTION
+   THREE STARTING POINTS
+===================================== */
+
+function startStartingPointGame() {
+
+  const container = document.getElementById("challenge-game-container");
+
+  if (!container) {
+    console.error("Starting Point: Game container not found.");
+    return;
+  }
+
+  const lang = (
+    typeof landmarkLanguage !== "undefined"
+      ? landmarkLanguage
+      : document.body.getAttribute("data-language")
+  ) || "en";
+
+  const isZH = lang === "zh";
+
+  // 10 RANDOM PHYSICAL MISSIONS
+  const missions = [
+    { en: "5 Push-ups", zh: "5 次俯卧撑" },
+    { en: "6 Squats", zh: "6 次深蹲" },
+    { en: "3 Squats", zh: "3 次深蹲" },
+    { en: "10 Push-ups", zh: "10 次俯卧撑" },
+    { en: "10 Jumping Jacks", zh: "10 次开合跳" },
+    { en: "20 Jumping Jacks", zh: "20 次开合跳" },
+    { en: "10 High Knees", zh: "10 次高抬腿" },
+    { en: "20 High Knees", zh: "20 次高抬腿" },
+    { en: "15 Push-ups", zh: "15 次俯卧撑" },
+    { en: "30 Jumping Jacks", zh: "30 次开合跳" }
+  ];
+
+  let selectedNumber = 0;
+  let selectedBoxes = [];
+  let rolling = false;
+
+  showPage("challenge-detail-page");
+
+  container.innerHTML = `
+    <div class="vst-game">
+
+      <div class="vst-game-header">
+        <p class="vst-game-eyebrow">TRAVELOOP URBAN SPRINT</p>
+
+        <h2>
+          ${isZH ? "起点挑战" : "STARTING POINT CHALLENGE"}
+        </h2>
+
+        <p>
+          ${isZH
+            ? "团队合作，抽取数字，开启神秘任务！"
+            : "Work together, roll the number and reveal your mystery missions!"}
+        </p>
+      </div>
+
+      <!-- STEP 1 -->
+      <div class="vst-game-step" id="sp-step-one">
+
+        <h3>${isZH ? "第一步：抽取数字" : "STEP 1: ROLL THE NUMBER"}</h3>
+
+        <p>
+          ${isZH
+            ? "点击按钮，随机抽出 1 至 6 的数字。"
+            : "Click the button to roll a number from 1 to 6."}
+        </p>
+
+        <div class="vst-number-display" id="sp-number-display">?</div>
+
+        <button type="button" class="vst-game-button" id="sp-roll-button">
+          ${isZH ? "开始抽数字" : "ROLL NOW"}
+        </button>
+
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="vst-game-step" id="sp-step-two" hidden>
+
+        <h3>${isZH ? "第二步：选择神秘任务箱" : "STEP 2: PICK YOUR MYSTERY BOXES"}</h3>
+
+        <p id="sp-box-instruction"></p>
+
+        <div class="vst-box-grid" id="sp-box-grid"></div>
+
+        <p class="vst-selection-count" id="sp-selection-count"></p>
+
+        <button type="button" class="vst-game-button" id="sp-confirm-button" disabled>
+          ${isZH ? "确认选择" : "CONFIRM SELECTION"}
+        </button>
+
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="vst-game-step" id="sp-step-three" hidden>
+
+        <h3>${isZH ? "第三步：揭晓任务！" : "STEP 3: MISSION UNLOCKED"}</h3>
+
+        <p>
+          ${isZH
+            ? "以下就是你们团队抽中的挑战任务。"
+            : "These are the missions your team has drawn."}
+        </p>
+
+        <div id="sp-mission-results"></div>
+
+        <p class="vst-game-final-note">
+          ${isZH
+            ? "团队成员一起完成所有任务！"
+            : "Work together and complete all your missions!"}
+        </p>
+
+        <button type="button" class="vst-game-button" id="sp-complete-button">
+          ${isZH ? "完成挑战" : "CHALLENGE COMPLETED"}
+        </button>
+
+      </div>
+
+      <!-- COMPLETED -->
+      <div class="vst-game-step" id="sp-completed" hidden>
+
+        <h2 style="color:#D4AF37;">
+          ${isZH ? "挑战完成！" : "CHALLENGE COMPLETED!"}
+        </h2>
+
+        <p>
+          ${isZH
+            ? "恭喜你们完成起点挑战！继续前往下一个站点。"
+            : "Congratulations! Your team has completed the Starting Point Challenge. Proceed to your next station!"}
+        </p>
+
+        <button type="button" class="vst-game-button" id="sp-return-button">
+          ${isZH ? "返回主页" : "RETURN TO MAIN PAGE"}
+        </button>
+
+      </div>
+
+    </div>
+  `;
+
+
+  // STEP 1 - RANDOM NUMBER
+
+  const rollButton = document.getElementById("sp-roll-button");
+  const numberDisplay = document.getElementById("sp-number-display");
+
+  rollButton.addEventListener("click", function() {
+
+    if (rolling) return;
+
+    rolling = true;
+    rollButton.disabled = true;
+
+    let count = 0;
+
+    const rollInterval = setInterval(function() {
+
+      numberDisplay.textContent = Math.floor(Math.random() * 6) + 1;
+
+      count++;
+
+      if (count >= 18) {
+
+        clearInterval(rollInterval);
+
+        selectedNumber = Math.floor(Math.random() * 6) + 1;
+
+        numberDisplay.textContent = selectedNumber;
+
+        rolling = false;
+
+        setTimeout(function() {
+
+          document.getElementById("sp-step-one").hidden = true;
+          document.getElementById("sp-step-two").hidden = false;
+
+          document.getElementById("sp-box-instruction").textContent =
+            isZH
+              ? "你们抽到了 " + selectedNumber + "。请选择 " + selectedNumber + " 个神秘任务箱。"
+              : "You rolled " + selectedNumber + ". Select exactly " + selectedNumber + " mystery boxes.";
+
+          renderMysteryBoxes();
+
+        }, 800);
+
+      }
+
+    }, 100);
+
+  });
+
+
+  // STEP 2 - MYSTERY BOXES
+
+  function renderMysteryBoxes() {
+
+    const grid = document.getElementById("sp-box-grid");
+
+    grid.innerHTML = "";
+
+    selectedBoxes = [];
+
+    for (let i = 0; i < 10; i++) {
+
+      const box = document.createElement("button");
+
+      box.type = "button";
+      box.className = "vst-mystery-box";
+      box.textContent = "?";
+
+      box.addEventListener("click", function() {
+
+        const existingIndex = selectedBoxes.indexOf(i);
+
+        if (existingIndex !== -1) {
+
+          selectedBoxes.splice(existingIndex, 1);
+
+          box.classList.remove("selected");
+          box.textContent = "?";
+
+        } else {
+
+          if (selectedBoxes.length >= selectedNumber) return;
+
+          selectedBoxes.push(i);
+
+          box.classList.add("selected");
+          box.textContent = "✓";
+
+        }
+
+        updateSelectionStatus();
+
+      });
+
+      grid.appendChild(box);
+
+    }
+
+    updateSelectionStatus();
+
+  }
+
+
+  function updateSelectionStatus() {
+
+    const countDisplay = document.getElementById("sp-selection-count");
+    const confirmButton = document.getElementById("sp-confirm-button");
+
+    countDisplay.textContent = isZH
+      ? "已选择：" + selectedBoxes.length + " / " + selectedNumber
+      : "Selected: " + selectedBoxes.length + " / " + selectedNumber;
+
+    confirmButton.disabled = selectedBoxes.length !== selectedNumber;
+
+  }
+
+
+  // STEP 3 - REVEAL MISSIONS
+
+  document.getElementById("sp-confirm-button").addEventListener("click", function() {
+
+    if (selectedBoxes.length !== selectedNumber) return;
+
+    document.getElementById("sp-step-two").hidden = true;
+    document.getElementById("sp-step-three").hidden = false;
+
+    const results = document.getElementById("sp-mission-results");
+
+    results.innerHTML = "";
+
+    selectedBoxes.forEach(function(boxIndex, index) {
+
+      const mission = missions[boxIndex];
+
+      const card = document.createElement("div");
+      card.className = "vst-mission-card";
+
+      const title = document.createElement("strong");
+      title.textContent = (isZH ? "任务 " : "MISSION ") + (index + 1);
+
+      const description = document.createElement("p");
+      description.textContent = isZH ? mission.zh : mission.en;
+
+      card.appendChild(title);
+      card.appendChild(description);
+
+      results.appendChild(card);
+
+    });
+
+  });
+
+
+  // COMPLETE CHALLENGE
+
+  document.getElementById("sp-complete-button").addEventListener("click", function() {
+
+    document.getElementById("sp-step-three").hidden = true;
+    document.getElementById("sp-completed").hidden = false;
+
+  });
+
+
+  // RETURN TO MAIN PAGE
+
+  document.getElementById("sp-return-button").addEventListener("click", function() {
+
+    showPage("home-page");
+
+  });
+
+}
+
+/* =====================================
    PENANG TOWN HALL - HISTORY QUIZ
 ===================================== */
 
@@ -3715,6 +4032,33 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
          zh: "重要提醒：GM 将拍摄团队合照，作为完成任务的证明。"
        }
     },
+    {
+      id: "starting-point-1",
+      en: "FATE UNLOCKED",
+      zh: "命运的开启",
+      instructions: {
+          en: ["Unlock your fate and complete the mystery missions."],
+          zh: ["开启你的命运，完成神秘任务。"]
+        }
+      },
+      {
+        id: "starting-point-2",
+        en: "FATE UNLOCKED",
+        zh: "命运的开启",
+        instructions: {
+          en: ["Unlock your fate and complete the mystery missions."],
+          zh: ["开启你的命运，完成神秘任务。"]
+        }
+      },
+      {
+        id: "starting-point-3",
+        en: "FATE UNLOCKED",
+        zh: "命运的开启",
+        instructions: {
+          en: ["Unlock your fate and complete the mystery missions."],
+          zh: ["开启你的命运，完成神秘任务。"]
+      }
+    }
 ];
 
 // RENDER NORMAL CHALLENGES
@@ -3756,6 +4100,16 @@ function openChallenge(id) {
   if (!challenge) return;
 
   currentChallengeId = id;
+
+  // STARTING POINT: USE THE SHARED GAME
+  if (
+    id === "starting-point-1" ||
+    id === "starting-point-2" ||
+    id === "starting-point-3"
+  ) {
+    startStartingPointGame();
+    return;
+  }
 
   // GALLERY: START OPENING FIRST
   if (id === "penang-history-gallery") {
