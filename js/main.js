@@ -4101,15 +4101,11 @@ function openChallenge(id) {
 
   currentChallengeId = id;
 
-  // STARTING POINT: USE THE SHARED GAME
-  if (
-    id === "starting-point-1" ||
-    id === "starting-point-2" ||
-    id === "starting-point-3"
-  ) {
-    startStartingPointGame();
-    return;
-  }
+  // CHECK WHETHER THIS IS A STARTING POINT
+   const isStartingPoint =
+     id === "starting-point-1" ||
+     id === "starting-point-2" ||
+     id === "starting-point-3";
 
   // GALLERY: START OPENING FIRST
   if (id === "penang-history-gallery") {
@@ -4254,10 +4250,16 @@ function openChallenge(id) {
   if (gameContainer) {
     gameContainer.innerHTML = "";
   }
-  // GHOST MUSEUM: PLAY INTRO AFTER NORMAL CHALLENGE PAGE IS READY
-  if (id === "ghost-museum-funny-pose") {
-    startGhostMuseumAd();
-  }   
+
+   // GHOST MUSEUM: PLAY INTRO AFTER NORMAL CHALLENGE PAGE IS READY
+   if (id === "ghost-museum-funny-pose") {
+     startGhostMuseumAd();
+   }   
+
+// FATE UNLOCKED: START AFTER NORMAL CHALLENGE CONTENT
+   if (isStartingPoint) {
+     startStartingPointGame();
+   }
 }
 
 // MEMORY RELAY INSTRUCTIONS
