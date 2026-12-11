@@ -2300,3 +2300,11 @@ body[data-language="zh"] .lang-en {
     font-size: 14px;
   }
 }
+
+#challenges-page .challenge-card {
+  min-height: 72px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
