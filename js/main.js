@@ -498,15 +498,20 @@ function showHowToPlay() {
 
     <h2>${isZH ? "示范视频" : "Sample Video"}</h2>
 
-    <div class="video-container" style="width:100%; height:300px;">
-      <iframe src="https://drive.google.com/file/d/13mlUfA78oH8Ot5Vl-hXZpp4s8lipFMgw/preview"
-        width="100%"
-        height="100%"
-        frameborder="0"
-        allow="autoplay; fullscreen"
-        allowfullscreen>
-      </iframe>
-    </div>
+   <div class="video-container" style="width:100%; height:300px; background:#000;">
+     <video
+       controls
+       playsinline
+       preload="metadata"
+       style="width:100%; height:100%; object-fit:contain;"
+     >
+       <source
+         src="https://www.dropbox.com/scl/fi/ikw29x5xo7nei9r5d32az/DUCK-WALK.mp4?rlkey=7lryeqa5fxixbrrdj15pml41f&raw=1"
+         type="video/mp4"
+       >
+       Your browser does not support HTML5 video.
+     </video>
+   </div>
   `;
 
   // MASJID KAPITAN KELING
