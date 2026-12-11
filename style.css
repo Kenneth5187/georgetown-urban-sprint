@@ -2308,3 +2308,30 @@ body[data-language="zh"] .lang-en {
   align-items: center;
   justify-content: center;
 }
+
+/* NYONYA REFRESHMENT UNLOCK STYLE */
+#nyonya-unlock-code {
+  background-color: #17243a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid #d4af37 !important;
+}
+
+#nyonya-unlock-code::placeholder {
+  color: #b8c2d3 !important;
+  opacity: 1;
+}
+
+#nyonya-unlock-code:-webkit-autofill,
+#nyonya-unlock-code:-webkit-autofill:hover,
+#nyonya-unlock-code:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff !important;
+  -webkit-box-shadow: 0 0 0 1000px #17243a inset !important;
+}
+
+#nyonya-unlock-button {
+  background: #d4af37 !important;
+  background-color: #d4af37 !important;
+  color: #101827 !important;
+  border: 2px solid #d4af37 !important;
+}
