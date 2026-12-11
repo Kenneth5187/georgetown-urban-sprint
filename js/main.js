@@ -4307,6 +4307,35 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
           zh: "重要提醒：所有队员必须齐心协力，完成神秘任务。"
         }
     },
+    {
+      id: "animal-sound-challenge",
+      en: "Animal Sound Challenge",
+      zh: "动物声音大挑战",
+      instructions: {
+        en: [
+          "Select one team member to be the Sound Performer.",
+          "The Sound Performer will randomly draw an animal and imitate its sound.",
+          "The rest of the team must work together to guess the animal.",
+          "Only animal sounds are allowed. Gestures, body movements, speaking and verbal hints are strictly prohibited.",
+          "Your team may skip an animal and draw the next one. Skipped animals will not appear again.",
+          "Each correct answer earns 1 point.",
+          "Correctly identify 8 animals to complete the challenge."
+        ],
+        zh: [
+          "选出一名队员担任声音模仿者。",
+          "声音模仿者将随机抽取一种动物，并模仿该动物的声音。",
+          "其他队员必须一起合作，猜出正确的动物。",
+          "只能模仿动物声音，严禁使用手势、身体动作、说话或口头提示。",
+          "队伍可以选择跳过当前动物，继续抽取下一种。跳过的动物不会再次出现。",
+          "每答对一种动物，即可获得 1 分。",
+          "成功答对 8 种动物即可完成挑战。"
+        ]
+      },
+      important: {
+        en: "IMPORTANT: Only the Sound Performer may view the animal name. Keep the answer hidden from the rest of the team.",
+        zh: "重要提醒：只有声音模仿者可以查看动物名称，必须确保其他队员看不到答案。"
+      }
+   },
 ];
 
 // RENDER NORMAL CHALLENGES
@@ -4443,6 +4472,24 @@ function openChallenge(id) {
     gameContainer.innerHTML = "";
 
     showMysteryDescriberInstructions();
+    return;
+  }
+
+
+  // ANIMAL SOUND CHALLENGE: SHOW INSTRUCTIONS FIRST
+  if (id === "animal-sound-challenge") {
+    const gameContainer = document.getElementById("challenge-game-container");
+    if (!gameContainer) return;
+
+    pages.forEach(function(page) {
+      page.style.display = "none";
+    });
+
+    const detailPage = document.getElementById("challenge-detail-page");
+    if (detailPage) detailPage.style.display = "block";
+
+    gameContainer.innerHTML = "";
+    showAnimalSoundInstructions();
     return;
   }
    
@@ -6842,4 +6889,343 @@ function startNyonyaJigsaw() {
     img.src = imageUrl;
   });
 
+}
+
+
+// ANIMAL SOUND CHALLENGE INSTRUCTIONS
+function showAnimalSoundInstructions() {
+  const lang = localStorage.getItem("language") || "en";
+
+  const challenge = normalChallenges.find(function(item) {
+    return item.id === "animal-sound-challenge";
+  });
+
+  if (!challenge) return;
+
+  const title = lang === "zh"
+    ? challenge.zh
+    : challenge.en;
+
+  const instructions = challenge.instructions[lang] || challenge.instructions.en;
+  const important = challenge.important[lang] || challenge.important.en;
+
+  document.getElementById("challenge-detail-title").textContent = title;
+
+  document.getElementById("challenge-detail-content").innerHTML = `
+    <div class="challenge-instructions">
+      <h3>${lang === "zh" ? "游戏说明" : "HOW TO PLAY"}</h3>
+      <ol>
+        ${instructions.map(function(item) {
+          return `<li>${item}</li>`;
+        }).join("")}
+      </ol>
+
+      <div class="challenge-important">
+        <p>${important}</p>
+      </div>
+
+      <button class="btn-primary" onclick="startAnimalSoundGame()">
+        ${lang === "zh" ? "开始游戏" : "START GAME"}
+      </button>
+    </div>
+  `;
+
+  document.getElementById("challenge-detail-content").style.display = "block";
+}
+
+
+// ANIMAL SOUND CHALLENGE - MAIN GAME
+function startAnimalSoundGame() {
+  const lang = localStorage.getItem("language") || "en";
+  const isChinese = lang === "zh";
+
+  const container = document.getElementById("challenge-game-container");
+  if (!container) return;
+
+  const animals = [
+    { en: "Elephant", zh: "大象" },
+    { en: "Whale", zh: "鲸鱼" },
+    { en: "Owl", zh: "猫头鹰" },
+    { en: "Koala", zh: "无尾熊" },
+    { en: "Panda", zh: "熊猫" },
+    { en: "Cricket", zh: "蟋蟀" },
+    { en: "Horse", zh: "马" },
+    { en: "Bat", zh: "蝙蝠" },
+    { en: "Cockroach", zh: "蟑螂" },
+    { en: "Gecko", zh: "壁虎" },
+    { en: "Ant", zh: "蚂蚁" },
+    { en: "Moth", zh: "飞蛾" },
+    { en: "Squid", zh: "鱿鱼" },
+    { en: "Cow", zh: "牛" },
+    { en: "Turtle", zh: "乌龟" },
+    { en: "Mouse", zh: "老鼠" },
+    { en: "Frog", zh: "青蛙" },
+    { en: "Sheep", zh: "绵羊" },
+    { en: "Rabbit", zh: "兔子" },
+    { en: "Snake", zh: "蛇" },
+    { en: "Monkey", zh: "猴子" },
+    { en: "Goldfish", zh: "金鱼" },
+    { en: "Crab", zh: "螃蟹" },
+    { en: "Crocodile", zh: "鳄鱼" },
+    { en: "Butterfly", zh: "蝴蝶" },
+    { en: "Kangaroo", zh: "袋鼠" }
+  ];
+
+  let score = 0;
+  let remaining = animals.slice();
+  let currentAnimal = null;
+  let revealed = false;
+
+  function renderGame() {
+    container.innerHTML = `
+      <div style="
+        background:linear-gradient(145deg,#10233c,#071426);
+        color:#f7f5ef;
+        border:1px solid rgba(215,180,106,.55);
+        border-radius:14px;
+        padding:22px;
+        text-align:center;
+      ">
+
+        <h2 style="color:#f1d99e;">
+          ${isChinese ? "动物声音大挑战" : "ANIMAL SOUND CHALLENGE"}
+        </h2>
+
+        <div style="
+          font-size:28px;
+          font-weight:bold;
+          color:#d7b46a;
+          margin:20px 0 5px;
+        ">
+          ${score} / 8
+        </div>
+
+        <p style="color:#aab4c2;">
+          ${isChinese ? "答对题数" : "CORRECT ANSWERS"}
+        </p>
+
+        <div style="
+          background:#263a50;
+          border-radius:20px;
+          height:10px;
+          overflow:hidden;
+          margin:15px 0 25px;
+        ">
+          <div style="
+            background:#d7b46a;
+            height:100%;
+            width:${score / 8 * 100}%;
+            transition:width .3s;
+          "></div>
+        </div>
+
+        ${
+          currentAnimal
+          ? `
+            <div style="
+              background:#152d48;
+              border:1px solid rgba(215,180,106,.35);
+              border-radius:12px;
+              padding:30px 15px;
+              margin-bottom:20px;
+            ">
+              <p style="color:#d7b46a;font-size:14px;">
+                ${isChinese ? "你的动物题目" : "YOUR ANIMAL"}
+              </p>
+
+              <h2 style="
+                font-size:30px;
+                color:white;
+                margin:20px 0;
+              ">
+                ${revealed
+                  ? (isChinese ? currentAnimal.zh : currentAnimal.en)
+                  : "?"}
+              </h2>
+
+              <p style="color:#aab4c2;">
+                ${
+                  revealed
+                  ? (isChinese
+                      ? "请模仿这个动物的声音！"
+                      : "IMITATE THIS ANIMAL'S SOUND!")
+                  : (isChinese
+                      ? "准备好后，点击显示题目"
+                      : "Ready? Reveal your animal!")
+                }
+              </p>
+            </div>
+
+            ${
+              !revealed
+              ? `
+                <button id="animal-reveal-btn" style="
+                  background:#d7b46a;
+                  color:#071426;
+                  border:0;
+                  border-radius:8px;
+                  padding:14px 25px;
+                  font-weight:bold;
+                  width:100%;
+                  font-size:16px;
+                ">
+                  ${isChinese ? "显示动物题目" : "REVEAL ANIMAL"}
+                </button>
+              `
+              : `
+                <div style="display:flex;gap:10px;">
+                  <button id="animal-correct-btn" style="
+                    flex:1;
+                    background:#d7b46a;
+                    color:#071426;
+                    border:0;
+                    border-radius:8px;
+                    padding:14px 8px;
+                    font-weight:bold;
+                  ">
+                    ${isChinese ? "答对 ✓" : "CORRECT ✓"}
+                  </button>
+
+                  <button id="animal-skip-btn" style="
+                    flex:1;
+                    background:#29435c;
+                    color:white;
+                    border:1px solid #d7b46a;
+                    border-radius:8px;
+                    padding:14px 8px;
+                    font-weight:bold;
+                  ">
+                    ${isChinese ? "跳过 →" : "SKIP →"}
+                  </button>
+                </div>
+              `
+            }
+          `
+          : `
+            <div style="
+              background:#152d48;
+              border-radius:12px;
+              padding:25px 15px;
+            ">
+              <h3 style="color:#f1d99e;">
+                ${isChinese ? "准备开始挑战？" : "READY FOR THE CHALLENGE?"}
+              </h3>
+
+              <p style="color:#aab4c2;">
+                ${isChinese
+                  ? "抽取动物，开始你的声音挑战！"
+                  : "Draw an animal and start making some noise!"}
+              </p>
+
+              <button id="animal-draw-btn" style="
+                background:#d7b46a;
+                color:#071426;
+                border:0;
+                border-radius:8px;
+                padding:15px 25px;
+                font-weight:bold;
+                width:100%;
+                font-size:16px;
+              ">
+                ${isChinese ? "抽取动物" : "DRAW ANIMAL"}
+              </button>
+            </div>
+          `
+        }
+
+        <p style="
+          color:#aab4c2;
+          font-size:12px;
+          margin-top:22px;
+        ">
+          ${isChinese
+            ? "只能模仿声音，不允许使用动作。"
+            : "SOUNDS ONLY. NO GESTURES OR BODY MOVEMENTS."}
+        </p>
+
+      </div>
+    `;
+
+    const drawBtn = document.getElementById("animal-draw-btn");
+    if (drawBtn) {
+      drawBtn.addEventListener("click", drawAnimal);
+    }
+
+    const revealBtn = document.getElementById("animal-reveal-btn");
+    if (revealBtn) {
+      revealBtn.addEventListener("click", function() {
+        revealed = true;
+        renderGame();
+      });
+    }
+
+    const correctBtn = document.getElementById("animal-correct-btn");
+    if (correctBtn) {
+      correctBtn.addEventListener("click", function() {
+        score++;
+
+        if (score >= 8) {
+          showCompleted();
+          return;
+        }
+
+        currentAnimal = null;
+        revealed = false;
+        renderGame();
+      });
+    }
+
+    const skipBtn = document.getElementById("animal-skip-btn");
+    if (skipBtn) {
+      skipBtn.addEventListener("click", function() {
+        currentAnimal = null;
+        revealed = false;
+        renderGame();
+      });
+    }
+  }
+
+  function drawAnimal() {
+    if (remaining.length === 0) {
+      showCompleted();
+      return;
+    }
+
+    const randomIndex = Math.floor(Math.random() * remaining.length);
+    currentAnimal = remaining.splice(randomIndex, 1)[0];
+    revealed = false;
+
+    renderGame();
+  }
+
+  function showCompleted() {
+    container.innerHTML = `
+      <div style="
+        background:linear-gradient(145deg,#10233c,#071426);
+        color:white;
+        border:1px solid #d7b46a;
+        border-radius:14px;
+        padding:35px 20px;
+        text-align:center;
+      ">
+        <div style="font-size:55px;">🏆</div>
+
+        <h2 style="color:#f1d99e;">
+          ${isChinese ? "挑战成功！" : "CHALLENGE COMPLETED!"}
+        </h2>
+
+        <h1 style="color:#d7b46a;font-size:38px;">
+          ${score} / 8
+        </h1>
+
+        <p>
+          ${isChinese
+            ? "恭喜全队成功完成动物声音挑战！"
+            : "Congratulations! Your team has completed the challenge!"}
+        </p>
+      </div>
+    `;
+  }
+
+  renderGame();
 }
