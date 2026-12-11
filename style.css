@@ -2221,3 +2221,54 @@ body[data-language="zh"] .lang-en {
   display: block;
   background: #000;
 }
+
+
+/* =====================================
+   TRAVELOOP - GHOST MUSEUM BUTTON STYLE
+===================================== */
+
+#ghost-museum-fullscreen .primary-btn,
+#challenge-game-container button {
+  background: #0B1B33;
+  color: #D4AF37;
+  border: 2px solid #D4AF37;
+  border-radius: 8px;
+  padding: 14px 26px;
+  min-height: 48px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.15);
+}
+
+/* Hover Effect */
+#ghost-museum-fullscreen .primary-btn:hover,
+#challenge-game-container button:hover {
+  background: #142B4D;
+  color: #F5D77A;
+  border-color: #F5D77A;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Active / Press Effect */
+#ghost-museum-fullscreen .primary-btn:active,
+#challenge-game-container button:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 5px rgba(212, 175, 55, 0.25);
+}
+
+/* Mobile Button Adjustment */
+@media (max-width: 600px) {
+  #ghost-museum-fullscreen .primary-btn,
+  #challenge-game-container button {
+    width: 100%;
+    max-width: 320px;
+    padding: 15px 20px;
+    font-size: 14px;
+  }
+}
