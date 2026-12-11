@@ -588,6 +588,57 @@ function showHowToPlay() {
           : "Crack the code to unlock the final challenge!"}
       </p>
 
+      <!-- SECRET CODE -->
+      <div style="
+        margin:20px auto;
+        padding:22px 15px;
+        max-width:400px;
+        border:2px solid #d4af37;
+        border-radius:12px;
+        background:#101827;
+      ">
+      
+        <p style="
+          color:#d4af37;
+          font-size:13px;
+          font-weight:bold;
+          letter-spacing:2px;
+          margin-bottom:12px;
+        ">
+          ${isZH ? "破解密码" : "CRACK THE CODE"}
+        </p>
+      
+        <h2 style="
+          color:#ffffff;
+          font-size:30px;
+          letter-spacing:4px;
+          margin:10px 0;
+        ">
+          ZLCLU JSHU QLAAF
+        </h2>
+      
+        <p style="color:#d4af37; font-size:13px; margin-top:15px;">
+          ${isZH ? "提示一：字母顺序" : "HINT 1: ALPHABETICAL ORDER"}
+        </p>
+      
+        <p style="color:#ffffff;">
+          ${isZH
+            ? "字母按照英文字母顺序向后移动。"
+            : "The letters have been shifted in alphabetical order."}
+        </p>
+      
+        <p style="color:#d4af37; font-size:13px; margin-top:15px;">
+          ${isZH ? "提示二：寻找数字" : "HINT 2: FIND THE KEY"}
+        </p>
+      
+        <p style="color:#ffffff;">
+          ${isZH
+            ? "需要移动多少个位置？答案藏在 Fun Fact 里面。"
+            : "How many places were the letters shifted? Find the number hidden in the Fun Fact."}
+        </p>
+      
+      </div>
+
       <input
         type="text"
         id="clan-password-input"
