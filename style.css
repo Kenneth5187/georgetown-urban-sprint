@@ -1480,13 +1480,37 @@ body[data-language="zh"] .lang-en {
 }
 
 #challenges-page .challenge-card {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+
   min-width: 0;
-  padding: 12px 8px;
+  min-height: 90px;
+  padding: 12px 10px;
   box-sizing: border-box;
-  overflow-wrap: break-word;
+
+  text-align: left;
+}
+
+/* CHALLENGE NUMBER */
+#challenges-page .challenge-number {
+  flex: 0 0 28px;
+  width: 28px;
+  font-size: 15px;
+  font-weight: 800;
   text-align: center;
 }
 
+/* CHALLENGE NAME */
+#challenges-page .challenge-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: break-word;
+}
 
 /* =================================
    CHALLENGE 02 - GALLERY OPENING
@@ -2340,5 +2364,29 @@ body[data-language="zh"] .lang-en {
   #challenges-page .challenge-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
+  }
+}
+
+/* MOBILE - 3 CHALLENGES PER ROW */
+@media (max-width: 600px) {
+  #challenges-page .challenge-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #challenges-page .challenge-card {
+    min-height: 95px;
+    padding: 10px 5px;
+    gap: 4px;
+  }
+
+  #challenges-page .challenge-number {
+    flex: 0 0 23px;
+    width: 23px;
+    font-size: 12px;
+  }
+
+  #challenges-page .challenge-name {
+    font-size: 12px;
   }
 }
