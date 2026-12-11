@@ -7294,7 +7294,7 @@ function startHalabMystery() {
 
   const isEN = document.body.dataset.language !== "zh";
    
-  const questionImage = "https://drive.google.com/thumbnail?id=18SOZiaiuxtLo-ht17EZlkO_YkW8iIoiP&sz=w1600";
+  const questionImage = "https://drive.google.com/thumbnail?id=1R5Qqcse0ptj_A7aqeAyP6Z_zw1uqt52D&sz=w1600";
   const bonusImage = "https://drive.google.com/thumbnail?id=1i2lUZyGGowuOEntXsnWAHVZKHzTIYTov&sz=w1600";
 
   
@@ -7448,12 +7448,12 @@ gameContainer.innerHTML = `
     }
 
     .halab-submit-button {
-      display: block;
+      display: block !important;
       width: 100%;
       max-width: 500px;
-      margin: 0 auto;
-      font-size: 12px;
-      padding: 11px 5px;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      text-align: center;
     }
 
     .halab-answer-status {
