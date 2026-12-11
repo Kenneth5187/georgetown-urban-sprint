@@ -2066,6 +2066,43 @@ function startStartingPointGame() {
 
   showPage("challenge-detail-page");
 
+   if (!document.getElementById("starting-point-step-one-style")) {
+     const style = document.createElement("style");
+   
+     style.id = "starting-point-step-one-style";
+   
+     style.textContent = `
+       #sp-step-one {
+         text-align: center;
+       }
+   
+       #sp-number-display {
+         width: 110px;
+         height: 110px;
+         margin: 25px auto;
+         display: flex;
+         align-items: center;
+         justify-content: center;
+         border: 3px solid #D4AF37;
+         border-radius: 14px;
+         background: #101827;
+         color: #D4AF37;
+         font-size: 48px;
+         font-weight: bold;
+         box-sizing: border-box;
+       }
+   
+       .sp-roll-button-container {
+         display: flex;
+         justify-content: center;
+         width: 100%;
+         margin: 20px auto;
+       }
+     `;
+   
+     document.head.appendChild(style);
+   }
+      
   container.innerHTML = `
     <div class="vst-game">
 
@@ -2094,11 +2131,15 @@ function startStartingPointGame() {
             : "Click the button to roll a number from 1 to 6."}
         </p>
 
-        <div class="vst-number-display" id="sp-number-display">?</div>
+        <div class="vst-number-display" id="sp-number-display">
+          ?
+        </div>
 
-        <button type="button" class="vst-game-button" id="sp-roll-button">
-          ${isZH ? "开始抽数字" : "ROLL NOW"}
-        </button>
+        <div class="sp-roll-button-container">
+          <button type="button" class="vst-game-button" id="sp-roll-button">
+            ${isZH ? "开始抽数字" : "ROLL NOW"}
+          </button>
+        </div>
 
       </div>
 
