@@ -4376,7 +4376,7 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
       },
       {
      id: "dont-blink",
-     en: "DON'T BLINK!",
+     en: "Don't Blink!",
      zh: "别眨眼！",
      instructions: {
        en: [
@@ -4397,7 +4397,7 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
    },
    {
      id: "color-panic",
-     en: "COLOR PANIC!",
+     en: "Color Panic!",
      zh: "颜色危机！",
      instructions: {
        en: [
