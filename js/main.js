@@ -4277,6 +4277,29 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
         }        
       },
       {
+        id: "where-did-the-fish-go",
+        en: "Where Did the Fish Go?",
+        zh: "鱼儿去哪儿了？",
+      
+        instructions: {
+          en: [
+            "Study the Cow & Fish sculpture and observe your surroundings.",
+            "Decode the hidden numerical message using the clue provided (A = 1, B = 2, ... Z = 26)",
+            "Enter the complete decoded sentence to unlock the historical secret behind this location."
+          ],
+          zh: [
+            "仔细观察 Cow & Fish 雕塑及周围环境。",
+            "根据提示破解数字密码（A = 1，B = 2，……Z = 26）。",
+            "输入完整的解密句子，揭开这个地点背后的历史秘密。"
+          ]
+        },
+      
+         important: {
+           en: "IMPORTANT: You must enter the correct decoded sentence to unlock the historical secret and complete the challenge.",
+           zh: "重要提醒：必须输入正确的解密句子，才能揭开这里的历史秘密并完成挑战。"
+         }
+      },
+      {
         id: "nyonya-refreshment",
         en: "Nyonya Refreshment",
         zh: "娘惹清凉饮品",
@@ -4632,6 +4655,11 @@ function openChallenge(id) {
     gameContainer.innerHTML = "";
   }
 
+// COW & FISH: START MYSTERY GAME
+  if (id === "where-did-the-fish-go") {
+    startCowFishMystery();
+  }
+   
 // GHOST MUSEUM: PLAY INTRO AFTER NORMAL CHALLENGE PAGE IS READY
    if (id === "ghost-museum-funny-pose") {
      startGhostMuseumAd();
@@ -7531,4 +7559,129 @@ function checkHalabAnswer() {
       ? "✕ INCORRECT - TRY AGAIN"
       : "✕ 答案错误，请再试一次";
   }
+}
+
+// COW & FISH: WHERE DID THE FISH GO?
+function startCowFishMystery() {
+  const isEN = document.body.dataset.language !== "zh";
+  const gameContainer = document.getElementById("challenge-game-container");
+
+  if (!gameContainer) return;
+
+  const photoURL = "https://drive.google.com/thumbnail?id=16PLMEhLHmC_0ILslBb85FI-nuXM4LrO&sz=w1600";
+
+  gameContainer.insertAdjacentHTML("beforeend", `
+    <div id="cow-fish-game" style="
+      margin-top:25px;
+      padding:22px;
+      background:#101b2d;
+      border:1px solid #c6a45c;
+      border-radius:14px;
+      color:#fff;
+    ">
+
+      <h2 style="color:#d8b76a;text-align:center;">
+        ${isEN ? "WHERE DID THE FISH GO?" : "鱼儿去哪儿了？"}
+      </h2>
+
+      <img src="${photoURL}"
+        alt="Cow and Fish sculpture"
+        style="width:100%;max-height:380px;object-fit:contain;border-radius:10px;margin:15px 0;"
+      >
+
+      <div style="background:#1b2a40;padding:14px;border-radius:8px;margin:18px 0;">
+        <strong style="color:#d8b76a;">
+          ${isEN ? "CLUE" : "提示"}
+        </strong>
+        <p style="margin:8px 0 0;">
+          ${isEN
+            ? "A = 1, B = 2, C = 3 ... Z = 26. Decode the numbers to reveal the hidden sentence."
+            : "A = 1，B = 2，C = 3……Z = 26。解开数字密码，找出隐藏的句子。"}
+        </p>
+      </div>
+
+      <input id="cow-fish-answer"
+        type="text"
+        placeholder="${isEN ? "Enter the hidden sentence..." : "输入你解出的句子……"}"
+        style="
+          width:100%;
+          box-sizing:border-box;
+          padding:14px;
+          border-radius:8px;
+          border:1px solid #c6a45c;
+          background:#fff;
+          color:#111;
+          font-size:16px;
+          margin-bottom:12px;
+        "
+      >
+
+      <button onclick="checkCowFishAnswer()"
+        style="
+          width:100%;
+          padding:14px;
+          border:0;
+          border-radius:8px;
+          background:#c6a45c;
+          color:#101b2d;
+          font-weight:bold;
+          font-size:16px;
+          cursor:pointer;
+        ">
+        ${isEN ? "SUBMIT ANSWER" : "提交答案"}
+      </button>
+
+      <div id="cow-fish-result" style="margin-top:18px;"></div>
+    </div>
+  `);
+}
+
+
+// CHECK COW & FISH ANSWER
+function checkCowFishAnswer() {
+  const isEN = document.body.dataset.language !== "zh";
+  const input = document.getElementById("cow-fish-answer");
+  const result = document.getElementById("cow-fish-result");
+
+  if (!input || !result) return;
+
+  const answer = input.value
+    .toUpperCase()
+    .replace(/[^A-Z]/g, "");
+
+  const correctAnswer = "THECITYCHANGEDTHEHISTORYSTAYED";
+
+  if (answer !== correctAnswer) {
+    result.innerHTML = `
+      <p style="color:#ff7777;text-align:center;font-weight:bold;">
+        ${isEN ? "INCORRECT. TRY AGAIN!" : "答案不正确，请再试一次！"}
+      </p>
+    `;
+    return;
+  }
+
+  input.disabled = true;
+
+  result.innerHTML = `
+    <div style="
+      padding:18px;
+      border:1px solid #c6a45c;
+      border-radius:10px;
+      background:#172b29;
+    ">
+      <h2 style="color:#7ee0a0;text-align:center;">
+        ✓ ${isEN ? "CORRECT!" : "回答正确！"}
+      </h2>
+
+      <h3 style="color:#d8b76a;text-align:center;">
+        ${isEN ? "THE SECRET OF COW & FISH" : "牛与鱼背后的秘密"}
+      </h3>
+
+      <p style="line-height:1.8;">
+        ${isEN
+          ? "The fish never disappeared. Land reclamation changed the coastline, pushing the sea further away from this neighbourhood. What was once a fishing and trading area gradually became part of the inland city. Yet, its past remains in the name Lorong Ikan and the traditional dried seafood trade."
+          : "鱼从来没有消失。填海工程改变了这里的海岸线，让原本靠近海边的地区逐渐变成内陆。但这里的历史并没有消失，它依然保留在 Lorong Ikan 的名字，以及传统的鱼干和海产贸易之中。"}
+      </p>
+    </div>
+  `;
 }
