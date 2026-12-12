@@ -4297,7 +4297,9 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
          important: {
            en: "IMPORTANT: You must enter the correct decoded sentence to unlock the historical secret and complete the challenge.",
            zh: "重要提醒：必须输入正确的解密句子，才能揭开这里的历史秘密并完成挑战。"
-         }
+         },
+
+         image: "https://drive.google.com/thumbnail?id=16PLMEhLHmC_0ILslBb85FI-nuXM4LrO&sz=w1000"
       },
       {
         id: "nyonya-refreshment",
@@ -7563,6 +7565,12 @@ function checkHalabAnswer() {
 
 // COW & FISH: WHERE DID THE FISH GO?
 function startCowFishMystery() {
+  const challenge = normalChallenges.find(
+    item => item.id === "where-did-the-fish-go"
+  );
+
+  if (!challenge) return;
+
   const isEN = document.body.dataset.language !== "zh";
   const gameContainer = document.getElementById("challenge-game-container");
 
@@ -7578,17 +7586,17 @@ function startCowFishMystery() {
       color:#fff;
     ">
       
-    <div style="width:100%; margin:16px 0; text-align:center;">
-      <img
-        src="https://drive.google.com/thumbnail?id=16PLMEhLHmC_0ILslBb85FI-nuXM4LrO&sz=w1000"
-        alt="Cow and Fish Sculpture"
-        style="width:100%; height:auto; display:block; border-radius:12px;">
-    </div>
-
       <h2 style="color:#d8b76a;text-align:center;">
         ${isEN ? "WHERE DID THE FISH GO?" : "鱼儿去哪儿了？"}
       </h2>
-
+   
+      <div style="width:100%; margin:16px 0; text-align:center;">
+        <img
+          src="${challenge.image}"
+          alt="Cow and Fish Sculpture"
+          style="width:100%; height:auto; display:block; border-radius:12px;">
+      </div>
+       
       <div style="background:#1b2a40;padding:14px;border-radius:8px;margin:18px 0;">
         <strong style="color:#d8b76a;">
           ${isEN ? "CLUE" : "提示"}
