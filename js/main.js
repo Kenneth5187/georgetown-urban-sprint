@@ -4325,6 +4325,29 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
           en: "IMPORTANT: Please assess the crowd and waiting time before proceeding. If the venue is too crowded or the waiting time is too long, your team may skip this station and continue with other challenges.",
           zh: "重要提醒：请先评估店铺人潮及等待时间。如果店铺过于拥挤或等待时间过长，队伍可以跳过此站，继续其他挑战。"
         }
+      },   
+      {
+        id: "amah-spot-the-odd-ones",
+        en: "Spot the Odd Ones!",
+        zh: "找出格格不入的物品！",
+        instructions: {
+          en: [
+            "Look carefully at the kitchen scene.",
+            "Work together with your team to find all 6 objects that look out of place.",
+            "You have 60 seconds to complete the challenge.",
+            "Be careful! Every incorrect tap will deduct 5 seconds from your remaining time."
+          ],
+          zh: [
+            "仔细观察厨房场景。",
+            "与全队队员一起找出画面中6件格格不入的物品。",
+            "你们有60秒完成挑战。",
+            "小心！每点错一件物品，剩余时间将扣除5秒。"
+          ]
+        },
+        important: {
+          en: "IMPORTANT: All team members may discuss and work together. The challenge is completed only when all 6 objects are correctly identified.",
+          zh: "重要提醒：所有队员都可以讨论并共同寻找答案。必须正确找出全部6件物品，才算完成挑战。"
+        }
       },
       {
          id: "the-halab-mystery",
@@ -4674,6 +4697,10 @@ function openChallenge(id) {
      startStartingPointGame();
    }
 
+// AMAH: START SPOT THE ODD ONES GAME
+   if (id === "amah-spot-the-odd-ones") {
+     startAmahSpotTheOddOnes();
+   }
 }
 
 // NYONYA REFRESHMENT INSTRUCTIONS
@@ -7701,4 +7728,232 @@ function checkCowFishAnswer() {
       </p>
     </div>
   `;
+}
+
+// ==========================================
+// AMAH SPOT THE ODD
+// ==========================================
+function startAmahSpotTheOddOnes() {
+  const gameContainer = document.getElementById("challenge-game-container");
+  if (!gameContainer) return;
+
+  let timeLeft = 60;
+  let foundCount = 0;
+  let timerInterval = null;
+  let feedbackTimeout = null;
+  let gameEnded = false;
+
+  const kitchenImage =
+    "https://raw.githubusercontent.com/Kenneth5187/georgetown-urban-sprint/main/images/amah-kitchen.png";
+
+  // Click zones are based on the original 1000 x 563 image.
+  const objects = [
+    {
+      id: "tablet",
+      name: "Tablet",
+      x: 18.5, y: 39.5, w: 9, h: 11
+    },
+    {
+      id: "pressure-cooker",
+      name: "Electric Pressure Cooker",
+      x: 51.5, y: 29.5, w: 9, h: 17
+    },
+    {
+      id: "microwave",
+      name: "Microwave",
+      x: 65.5, y: 34, w: 14, h: 16
+    },
+    {
+      id: "electric-toothbrush",
+      name: "Electric Toothbrush",
+      x: 81.5, y: 34, w: 3.5, h: 18
+    },
+    {
+      id: "wireless-earbuds",
+      name: "Wireless Earbuds",
+      x: 20, y: 59, w: 5, h: 9
+    },
+    {
+      id: "water-bottle",
+      name: "Plastic Water Bottle",
+      x: 93.5, y: 33, w: 5, h: 19
+    }
+  ];
+
+  gameContainer.innerHTML = `
+    <div id="amah-game"
+      style="width:100%;max-width:900px;margin:0 auto;color:#fff;text-align:center;">
+
+      <h2 style="font-size:28px;margin:0 0 8px;">
+        SPOT THE ODD ONES!
+      </h2>
+
+      <p style="margin-bottom:18px;">
+        Find all 6 objects that look out of place!
+      </p>
+
+      <div style="display:flex;justify-content:space-between;
+        align-items:center;margin-bottom:12px;gap:10px;">
+        <div style="font-size:18px;">
+          FOUND: <span id="amah-found">0</span>/6
+        </div>
+        <div style="font-size:22px;font-weight:bold;">
+          TIME: <span id="amah-time">60</span>s
+        </div>
+      </div>
+
+      <div id="amah-scene"
+        style="position:relative;width:100%;overflow:hidden;
+        border-radius:12px;line-height:0;">
+
+        <img src="${kitchenImage}"
+          alt="A traditional kitchen scene"
+          draggable="false"
+          style="display:block;width:100%;height:auto;
+          user-select:none;-webkit-user-drag:none;">
+
+        <div id="amah-feedback"
+          style="position:absolute;inset:0;display:flex;
+          align-items:center;justify-content:center;
+          pointer-events:none;font-size:clamp(20px,4vw,34px);
+          font-weight:900;text-shadow:0 2px 8px #000;
+          line-height:1.2;">
+        </div>
+      </div>
+
+      <div id="amah-result"
+        style="display:none;padding:24px 12px;margin-top:16px;
+        border-radius:12px;background:#222;line-height:1.5;">
+
+        <h2 id="amah-result-title"></h2>
+        <p id="amah-result-message"></p>
+      </div>
+    </div>
+  `;
+
+  const scene = document.getElementById("amah-scene");
+  const timeDisplay = document.getElementById("amah-time");
+  const foundDisplay = document.getElementById("amah-found");
+  const feedback = document.getElementById("amah-feedback");
+  const result = document.getElementById("amah-result");
+  const resultTitle = document.getElementById("amah-result-title");
+  const resultMessage = document.getElementById("amah-result-message");
+
+  function showFeedback(message, color) {
+    clearTimeout(feedbackTimeout);
+
+    feedback.textContent = message;
+    feedback.style.color = color;
+
+    feedbackTimeout = setTimeout(() => {
+      feedback.textContent = "";
+    }, 900);
+  }
+
+  function endGame(won) {
+    if (gameEnded) return;
+
+    gameEnded = true;
+    clearInterval(timerInterval);
+    clearTimeout(feedbackTimeout);
+
+    scene.style.pointerEvents = "none";
+    result.style.display = "block";
+
+    resultTitle.textContent = won
+      ? "CHALLENGE COMPLETED!"
+      : "TIME'S UP!";
+
+    resultMessage.textContent = won
+      ? "Excellent teamwork! You found all 6 objects."
+      : `You found ${foundCount} out of 6 objects. Better luck next time!`;
+  }
+
+  function wrongAnswer() {
+    if (gameEnded) return;
+
+    timeLeft = Math.max(0, timeLeft - 5);
+    timeDisplay.textContent = timeLeft;
+
+    showFeedback("WRONG! -5 SECONDS", "#ff4444");
+
+    if (timeLeft <= 0) {
+      endGame(false);
+    }
+  }
+
+  // Create the six invisible click zones.
+  objects.forEach(object => {
+    const target = document.createElement("button");
+
+    target.type = "button";
+    target.setAttribute("aria-label", object.name);
+
+    target.style.cssText = `
+      position:absolute;
+      left:${object.x}%;
+      top:${object.y}%;
+      width:${object.w}%;
+      height:${object.h}%;
+      padding:0;
+      margin:0;
+      border:2px solid transparent;
+      border-radius:8px;
+      background:transparent;
+      cursor:pointer;
+      z-index:2;
+      -webkit-tap-highlight-color:transparent;
+    `;
+
+    let found = false;
+
+    target.addEventListener("click", event => {
+      event.stopPropagation();
+
+      if (gameEnded || found) return;
+
+      found = true;
+      foundCount++;
+
+      target.style.background = "rgba(46,204,113,0.35)";
+      target.style.border = "3px solid #2ecc71";
+      target.style.cursor = "default";
+
+      target.innerHTML = `
+        <span style="display:flex;width:100%;height:100%;
+          align-items:center;justify-content:center;
+          color:#fff;font-size:clamp(16px,3vw,28px);
+          font-weight:900;text-shadow:0 2px 5px #000;">
+          ✓
+        </span>
+      `;
+
+      foundDisplay.textContent = foundCount;
+
+      showFeedback("CORRECT! ✓", "#2ecc71");
+
+      if (foundCount === 6) {
+        endGame(true);
+      }
+    });
+
+    scene.appendChild(target);
+  });
+
+  // Clicking anywhere outside the six objects is incorrect.
+  scene.addEventListener("click", () => {
+    wrongAnswer();
+  });
+
+  // Countdown.
+  timerInterval = setInterval(() => {
+    if (gameEnded) return;
+
+    timeLeft = Math.max(0, timeLeft - 1);
+    timeDisplay.textContent = timeLeft;
+
+    if (timeLeft <= 0) {
+      endGame(false);
+    }
+  }, 1000);
 }
