@@ -136,6 +136,10 @@ function setLanguage(lang) {
       button.textContent = t.back;
     }
   });
+   
+  // REFRESH CHALLENGE CARDS AFTER LANGUAGE CHANGE
+  renderChallenges();
+
 }
 
 // 4. LANGUAGE BUTTONS
