@@ -10089,76 +10089,187 @@ function loadImprovTheatreScript(playerCount) {
     }
 
     // STEP 5: Display the final script
+
+    // STEP 5: Display the final script - TURN BY TURN
     function showScript() {
-
-        gameContainer.innerHTML = `
-            <div style="max-width:750px;margin:20px auto;
-                padding:15px;color:white;">
-
-                <h2 style="text-align:center;font-size:26px;">
-                    ${isEN ? script.title : script.zh}
-                </h2>
-
-                <p style="text-align:center;opacity:.7;">
-                    ${playerCount} ${t("PLAYERS", "人队伍")}
-                </p>
-
-                <div style="background:#17243d;color:white;
-                    padding:15px;border-radius:12px;
-                    margin:20px 0;text-align:center;">
-
-                    <strong>
-                        ${t(
-                            "FINAL EXPRESSION ASSIGNMENTS",
-                            "最终表达方式分配"
-                        )}
-                    </strong>
-
-                    <p style="font-size:14px;opacity:.8;">
-                        ${t(
-                            "GM: Please check the final expressions with the team.",
-                            "GM：请核对团队最终确认的表达方式。"
-                        )}
-                    </p>
-
-                </div>
-
-                ${players.map((player, index) => `
-                    <div style="border:1px solid #8885;
-                        border-radius:12px;padding:16px;
-                        margin-bottom:15px;">
-
-                        <h3 style="margin-top:0;">
-                            ${t("PLAYER", "玩家")} ${index + 1}
-                            — ${isEN ? player.role : player.zhRole}
-                        </h3>
-
-                        <div style="background:#e8b84b22;
-                            padding:12px;border-radius:8px;
-                            margin-bottom:12px;">
-
-                            <strong>
-                                ${player.method[data.lang]}
-                            </strong>
-
+    
+        let dialoguePlayerIndex = 0;
+    
+        function showCurrentDialogue() {
+    
+            if (dialoguePlayerIndex >= players.length) {
+                gameContainer.innerHTML = `
+                    <div style="max-width:700px;margin:40px auto;
+                        padding:25px;text-align:center;color:white;">
+    
+                        <div style="font-size:65px;">🎭</div>
+    
+                        <h1 style="color:#d4af37;">
+                            ${t("SCENE COMPLETED!", "演出完成！")}
+                        </h1>
+    
+                        <p style="font-size:18px;line-height:1.7;">
+                            ${t(
+                                "Congratulations! Your team has completed the performance!",
+                                "恭喜！你们已经完成这场精彩的演出！"
+                            )}
+                        </p>
+    
+                        <div style="background:#17243d;padding:20px;
+                            border-radius:12px;margin-top:25px;">
+    
+                            <h2 style="color:#d4af37;">
+                                ${t("GREAT PERFORMANCE!", "精彩演出！")}
+                            </h2>
+    
+                            <p>
+                                ${t(
+                                    "Thank you for playing Improv Theatre.",
+                                    "感谢参与即兴剧场！"
+                                )}
+                            </p>
+    
                         </div>
-
-                        <strong>
-                            ${t("YOUR DIALOGUE:", "你的对白：")}
-                        </strong>
-
-                        ${(isEN ? player.dialogue : player.zhDialogue).map(line => `
-                            <p style="line-height:1.6;">
+    
+                    </div>
+                `;
+                return;
+            }
+    
+            const player = players[dialoguePlayerIndex];
+    
+             const dialogue = isEN
+                ? player.dialogue
+                : player.zhDialogue;
+    
+            const isLastPlayer =
+                dialoguePlayerIndex === players.length - 1;
+    
+            gameContainer.innerHTML = `
+                <div style="max-width:750px;margin:20px auto;
+                    padding:20px;color:white;">
+    
+                    <div style="text-align:center;margin-bottom:25px;">
+    
+                        <div style="font-size:15px;opacity:.7;">
+                            ${isEN ? script.title : script.zh}
+                        </div>
+    
+                        <h2 style="font-size:26px;color:#d4af37;">
+                            ${t("YOUR TURN!", "轮到你了！")}
+                        </h2>
+    
+                        <div style="font-size:17px;">
+                            ${t("PLAYER", "玩家")}
+                            ${dialoguePlayerIndex + 1}
+                            / ${playerCount}
+                        </div>
+    
+                        <div style="height:7px;background:#ffffff25;
+                            border-radius:10px;margin-top:15px;overflow:hidden;">
+     
+                            <div style="
+                                width:${((dialoguePlayerIndex + 1) / players.length) * 100}%;
+                                height:100%;background:#d4af37;">
+                            </div>
+   
+                        </div>
+   
+                    </div>
+    
+                    <div style="background:#17243d;
+                        padding:25px;border-radius:15px;
+                        text-align:center;margin-bottom:20px;">
+    
+                        <div style="font-size:14px;color:#d4af37;
+                            font-weight:bold;letter-spacing:2px;">
+    
+                            ${t("PLAYER", "玩家")} ${dialoguePlayerIndex + 1}
+    
+                        </div>
+    
+                        <h1 style="font-size:28px;margin:15px 0;">
+                            ${isEN ? player.role : player.zhRole}
+                        </h1>
+    
+                        <div style="background:#d4af3725;
+                            padding:15px;border-radius:10px;">
+    
+                            <div style="font-size:13px;opacity:.7;
+                                margin-bottom:8px;">
+    
+                                ${t("YOUR EXPRESSION", "你的表演方式")}
+    
+                            </div>
+    
+                            <div style="font-size:24px;
+                                font-weight:900;color:#d4af37;">
+    
+                                ${player.method[data.lang]}
+    
+                            </div>
+    
+                        </div>
+    
+                    </div>
+    
+                    <div style="background:#ffffff12;
+                        padding:22px;border-radius:12px;
+                        margin-bottom:25px;">
+     
+                        <h3 style="color:#d4af37;margin-top:0;">
+                           ${t("YOUR DIALOGUE", "你的对白")}
+                        </h3>
+    
+                        ${dialogue.map(line => `
+                            <p style="font-size:19px;
+                                line-height:1.8;margin:15px 0;">
                                 "${line}"
                             </p>
                         `).join("")}
-
+    
                     </div>
-                `).join("")}
+    
+                    <div style="text-align:center;">
+    
+                        <button id="improv-next-dialogue"
+                            style="width:100%;padding:17px;
+                            border:0;border-radius:10px;
+                            background:#d4af37;color:#111;
+                            font-size:18px;font-weight:900;
+                            cursor:pointer;">
+    
+                            ${isLastPlayer
+                                ? t("FINISH PERFORMANCE", "完成演出")
+                                : t("NEXT PLAYER →", "下一位玩家 →")}
+    
+                        </button>
+    
+                        <p style="font-size:13px;opacity:.65;
+                            margin-top:15px;">
+    
+                            ${t(
+                                 "Perform your dialogue before passing the turn.",
+                                "完成你的对白后，再交给下一位玩家。"
+                            )}
+    
+                        </p>
+    
+                    </div>
+   
+                </div>
+            `;
+    
+            document.getElementById("improv-next-dialogue")
+                .addEventListener("click", () => {
+                    dialoguePlayerIndex++;
+                    showCurrentDialogue();
+                });
+        }
+   
+       showCurrentDialogue();
+   }
 
-            </div>
-        `;
-    }
 
     // Start the first player's draw
     showDrawScreen();
