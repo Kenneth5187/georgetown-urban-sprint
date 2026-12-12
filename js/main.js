@@ -3676,7 +3676,19 @@ const normalChallenges = [
       zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，以确认队伍完成任务。"
     }
   },
-
+   {
+     id: "starting-point-4",
+     en: "Fate Unlock",
+     zh: "命运的开启",
+     instructions: {
+       en: ["Unlock your fate and complete the mystery missions."],
+       zh: ["开启你的命运，完成神秘任务。"]
+     },
+     important: {
+       en: "IMPORTANT: All team members must work together to complete the mystery missions.",
+       zh: "重要提醒：所有队员必须齐心协力，完成神秘任务。"
+     }
+   },
   {
     id: "never-ending-ride",
     en: "The Never-Ending Ride",
@@ -4480,7 +4492,8 @@ function openChallenge(id) {
    const isStartingPoint =
      id === "starting-point-1" ||
      id === "starting-point-2" ||
-     id === "starting-point-3";
+     id === "starting-point-3" ||
+     id === "starting-point-4";
 
   // GALLERY: START OPENING FIRST
   if (id === "penang-history-gallery") {
