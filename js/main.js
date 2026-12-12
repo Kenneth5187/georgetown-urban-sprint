@@ -7568,7 +7568,7 @@ function startCowFishMystery() {
 
   if (!gameContainer) return;
 
-  const photoURL = "https://drive.google.com/thumbnail?id=16PLMEhLHmC_0ILslBb85FI-nuXM4LrO&sz=w1600";
+  const photoURL = "https://drive.google.com/uc?export=view&id=16PLMEhLHmC_0ILslBb85FI-nuXM4LrO";
 
   gameContainer.insertAdjacentHTML("beforeend", `
     <div id="cow-fish-game" style="
