@@ -7568,15 +7568,15 @@ function startCowFishMystery() {
 
   const challenge = normalChallenges.find(
     item => item.id === "where-did-the-fish-go"
-  );   
+  );
 
-  if (!challenge) return;
-     console.error("Cow & Fish challenge not found!");
-        return;
-      }
-      
-      console.log("Cow & Fish image:", challenge.image);
-   
+  if (!challenge) {
+    console.error("Cow & Fish challenge not found!");
+    return;
+  }
+
+  console.log("Cow & Fish image:", challenge.image);
+
   const isEN = document.body.dataset.language !== "zh";
   const gameContainer = document.getElementById("challenge-game-container");
 
