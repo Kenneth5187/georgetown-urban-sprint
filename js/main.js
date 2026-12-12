@@ -7579,6 +7579,13 @@ function startCowFishMystery() {
       border-radius:14px;
       color:#fff;
     ">
+      
+    <div style="width:100%; margin:16px 0; text-align:center;">
+      <img
+        src="https://drive.google.com/thumbnail?id=16PLMEhLHmC_0ILslBb85FI-nuXM4LrO&sz=w1000"
+        alt="Cow and Fish Sculpture"
+        style="width:100%; height:auto; display:block; border-radius:12px;">
+    </div>
 
       <h2 style="color:#d8b76a;text-align:center;">
         ${isEN ? "WHERE DID THE FISH GO?" : "鱼儿去哪儿了？"}
