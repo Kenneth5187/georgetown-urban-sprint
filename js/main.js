@@ -8113,7 +8113,7 @@ function startDontBlinkGame() {
       ">Watch carefully!</div>
 
       <button id="dont-blink-restart" style="
-        display:none;
+        display:block;
         margin:15px auto;
         padding:12px 28px;
         border:0;
@@ -8122,9 +8122,7 @@ function startDontBlinkGame() {
         color:#111;
         font-weight:bold;
         cursor:pointer;
-      ">PLAY AGAIN</button>
-    </div>
-  `;
+      ">START GAME</button>
 
   const canvas = document.getElementById("dont-blink-canvas");
   const ctx = canvas.getContext("2d");
@@ -8170,8 +8168,8 @@ function startDontBlinkGame() {
     balls = positions.map((position, index) => ({
       x: position.x,
       y: position.y,
-      vx: random(-2.5, 2.5),
-      vy: random(-2.5, 2.5),
+      vx: random(-3.5, 3.5),
+      vy: random(-3.5, 3.5)
       isTarget: index === targetIndex
     }));
 
@@ -8185,7 +8183,8 @@ function startDontBlinkGame() {
       ctx.beginPath();
       ctx.arc(ball.x, ball.y, BALL_RADIUS, 0, Math.PI * 2);
       ctx.fillStyle =
-        gamePhase === "memorize" && ball.isTarget
+        (gamePhase === "memorize" && ball.isTarget) ||
+        (ball.isTarget && ball.isRevealed)
           ? "#20d66b"
           : "#e53935";
       ctx.fill();
@@ -8296,13 +8295,19 @@ function startDontBlinkGame() {
 
     gamePhase = "finished";
 
-    if (selectedBall.isTarget) {
-      status.textContent = "CORRECT!";
-      message.textContent = "Excellent memory!";
-    } else {
-      status.textContent = "WRONG!";
-      message.textContent = "The original green ball was somewhere else.";
-    }
+   // Reveal the original green ball
+   targetBall.isRevealed = true;
+   
+   if (selectedBall.isTarget) {
+     status.textContent = "CORRECT!";
+     message.textContent = "Excellent memory!";
+   } else {
+     status.textContent = "WRONG!";
+     message.textContent = "The green ball is highlighted for you.";
+   }
+   
+   drawBalls();
+   restartButton.textContent = "PLAY AGAIN";
 
     restartButton.style.display = "block";
   }
