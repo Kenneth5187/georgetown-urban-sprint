@@ -4661,28 +4661,6 @@ function openChallenge(id) {
      return;
    }
 
-   // THE HALAB MYSTERY: START GAME
-   if (id === "the-halab-mystery") {
-     const gameContainer = document.getElementById("challenge-game-container");
-
-     if (!gameContainer) return;
-
-     pages.forEach(function(page) {
-       page.style.display = "none";
-     });
-
-     const detailPage = document.getElementById("challenge-detail-page");
-
-     if (detailPage) {
-       detailPage.style.display = "block";
-     }
-
-     gameContainer.innerHTML = "";
-
-     startHalabMystery();
-     return;
-   }
-
   // MYSTERY DESCRIBER: SHOW INSTRUCTIONS FIRST
   if (id === "mystery-describer") {
     const gameContainer = document.getElementById("challenge-game-container");
