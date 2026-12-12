@@ -4417,6 +4417,27 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
      }
    },
    {
+     id: "operation-disarm",
+     en: "OPERATION: Disarm",
+     zh: "拆弹行动",
+     instructions: {
+       en: [
+         "Work together as a team to solve the six-colour logic puzzle.",
+         "Study all the clues and arrange the six colours in the correct sequence.",
+         "You have 120 seconds to disarm the bomb."
+       ],
+       zh: [
+         "全队合作，破解六种颜色的逻辑谜题。",
+         "仔细阅读所有线索，并将六种颜色排列成正确顺序。",
+         "你们有120秒的时间完成拆弹任务。"
+       ]
+     },
+     important: {
+       en: "IMPORTANT: All team members may discuss the clues together. Only one team member needs to submit the final colour sequence. Incorrect answers can be retried, but the logic puzzle will remain the same until the timer runs out.",
+       zh: "重要提醒：所有队员可以一起讨论线索，只需一名队员提交最终颜色顺序。答错后可以重新尝试，但在倒数结束前，逻辑谜题不会改变。"
+     }
+   },
+   {
      id: "starting-point-3",
      en: "Fate Unlock (MOTAC Starting Point)",
      zh: "命运的开启(马来西亚旅游、艺术及文化部起始点)",
@@ -4755,6 +4776,11 @@ function openChallenge(id) {
 // COLOR PANIC: START GAME
    if (id === "color-panic") {
      startColorPanicGame();
+   }
+
+// OPERATION: DISARM
+   if (id === "operation-disarm") {
+     startOperationDisarmGame();
    }
 }
 
@@ -8778,4 +8804,529 @@ function endGame() {
    }
    
   renderStartScreen();
+}
+
+
+function startOperationDisarmGame() {
+
+  const gameContainer = document.getElementById("challenge-game-container");
+  if (!gameContainer) return;
+
+  const puzzles = [
+    {
+      clues: [
+        "RED must appear before GREEN.",
+        "YELLOW must appear immediately after RED.",
+        "GREEN must appear immediately before PURPLE.",
+        "ORANGE must appear immediately after PURPLE.",
+        "BLUE must be in the last position.",
+        "ORANGE must appear before BLUE."
+      ],
+      answer: ["RED", "YELLOW", "GREEN", "PURPLE", "ORANGE", "BLUE"]
+    },
+    {
+      clues: [
+        "ORANGE must appear immediately after BLUE.",
+        "PURPLE must appear immediately after RED.",
+        "GREEN must appear immediately after YELLOW.",
+        "ORANGE must appear before RED.",
+        "PURPLE must appear before YELLOW.",
+        "BLUE must be in the first position."
+      ],
+      answer: ["BLUE", "ORANGE", "RED", "PURPLE", "YELLOW", "GREEN"]
+    },
+    {
+      clues: [
+        "PURPLE must appear immediately after GREEN.",
+        "YELLOW must appear immediately after BLUE.",
+        "RED must appear immediately after ORANGE.",
+        "PURPLE must appear before BLUE.",
+        "YELLOW must appear before ORANGE.",
+        "GREEN must be in the first position."
+      ],
+      answer: ["GREEN", "PURPLE", "BLUE", "YELLOW", "ORANGE", "RED"]
+    },
+    {
+      clues: [
+        "ORANGE must appear immediately after YELLOW.",
+        "RED must appear immediately after GREEN.",
+        "PURPLE must appear immediately after BLUE.",
+        "ORANGE must appear before GREEN.",
+        "RED must appear before BLUE.",
+        "YELLOW must be in the first position."
+      ],
+      answer: ["YELLOW", "ORANGE", "GREEN", "RED", "BLUE", "PURPLE"]
+    },
+    {
+      clues: [
+        "BLUE must appear immediately after PURPLE.",
+        "ORANGE must appear immediately after YELLOW.",
+        "GREEN must appear immediately after RED.",
+        "BLUE must appear before YELLOW.",
+        "ORANGE must appear before RED.",
+        "PURPLE must be in the first position."
+      ],
+      answer: ["PURPLE", "BLUE", "YELLOW", "ORANGE", "RED", "GREEN"]
+    }
+  ];
+
+  const colors = ["RED", "BLUE", "GREEN", "YELLOW", "PURPLE", "ORANGE"];
+
+  const colorHex = {
+    RED: "#a92732",
+    BLUE: "#245a9c",
+    GREEN: "#267449",
+    YELLOW: "#b68a1e",
+    PURPLE: "#70449f",
+    ORANGE: "#c96525"
+  };
+
+  let selected = [];
+  let currentPuzzle = null;
+  let previousPuzzleIndex = -1;
+  let timeLeft = 120;
+  let timerInterval = null;
+  let finished = false;
+  let attempts = 0;
+
+  gameContainer.innerHTML = `
+    <style>
+      .disarm-app {
+        max-width:800px;
+        margin:20px auto;
+        padding:24px;
+        color:#f5f0e4;
+        background:linear-gradient(145deg,#112135,#050e1a);
+        border:1px solid #d6b15e77;
+        border-radius:16px;
+        font-family:Arial,sans-serif;
+      }
+      .disarm-app * { box-sizing:border-box; }
+      .disarm-title {
+        text-align:center;
+        font-size:clamp(28px,6vw,42px);
+        font-weight:900;
+        letter-spacing:2px;
+        color:#f4d98b;
+      }
+      .disarm-sub {
+        text-align:center;
+        color:#aab6c6;
+        font-size:12px;
+        letter-spacing:2px;
+        margin:10px 0 24px;
+      }
+      .disarm-rule {
+        height:1px;
+        background:#d6b15e;
+        margin:20px 0;
+      }
+      .disarm-intro {
+        text-align:center;
+        line-height:1.7;
+        color:#d5deea;
+      }
+      .disarm-stats {
+        display:flex;
+        justify-content:center;
+        flex-wrap:wrap;
+        gap:8px;
+        margin:20px 0;
+      }
+      .disarm-pill {
+        border:1px solid #536276;
+        border-radius:30px;
+        padding:8px 12px;
+        font-size:12px;
+      }
+      .disarm-gold { color:#f4d98b; }
+      .disarm-primary {
+        display:block;
+        margin:22px auto;
+        padding:14px 26px;
+        border:0;
+        border-radius:8px;
+        background:linear-gradient(135deg,#f0d58c,#b88a36);
+        color:#111827;
+        font-weight:900;
+        letter-spacing:1px;
+        cursor:pointer;
+      }
+      .disarm-topbar {
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+        margin-bottom:18px;
+        font-weight:800;
+      }
+      .disarm-timer {
+        font-size:25px;
+        color:#f4d98b;
+        font-variant-numeric:tabular-nums;
+      }
+      .disarm-danger { color:#ff6666; }
+      .disarm-meta {
+        text-align:center;
+        color:#aab6c6;
+        font-size:11px;
+        letter-spacing:1.5px;
+        margin-bottom:14px;
+      }
+      .disarm-section-title {
+        color:#d6b15e;
+        font-size:12px;
+        font-weight:800;
+        letter-spacing:1.5px;
+        margin:18px 0 10px;
+      }
+      .disarm-clues {
+        display:grid;
+        gap:8px;
+      }
+      .disarm-clue {
+        background:#0a1728;
+        border:1px solid #293b51;
+        border-left:3px solid #d6b15e;
+        padding:10px 13px;
+        border-radius:6px;
+        font-size:13px;
+        line-height:1.5;
+      }
+      .disarm-sequence {
+        display:grid;
+        grid-template-columns:repeat(6,minmax(0,1fr));
+        gap:7px;
+        margin:15px 0;
+      }
+      .disarm-slot {
+        height:52px;
+        min-width:0;
+        border:1px dashed #64748b;
+        border-radius:8px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-size:11px;
+        font-weight:900;
+        overflow:hidden;
+      }
+      .disarm-colors {
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:9px;
+      }
+      .disarm-color {
+        min-height:55px;
+        border:2px solid #ffffff22;
+        border-radius:8px;
+        color:white;
+        font-weight:900;
+        letter-spacing:1px;
+        cursor:pointer;
+      }
+      .disarm-color:disabled {
+        opacity:.35;
+        cursor:not-allowed;
+      }
+      .disarm-feedback {
+        text-align:center;
+        min-height:24px;
+        margin-top:14px;
+        font-size:13px;
+        font-weight:800;
+      }
+      .disarm-secondary {
+        display:block;
+        margin:12px auto;
+        padding:10px 18px;
+        background:transparent;
+        border:1px solid #63748a;
+        color:#dbe5f1;
+        border-radius:7px;
+        cursor:pointer;
+      }
+      .disarm-note {
+        text-align:center;
+        color:#9baabd;
+        font-size:11px;
+        line-height:1.5;
+        margin-top:16px;
+      }
+      .disarm-hidden { display:none !important; }
+      .disarm-result {
+        text-align:center;
+        padding:20px 0;
+      }
+      .disarm-result h2 {
+        font-size:28px;
+        color:#f4d98b;
+      }
+      @media(max-width:430px) {
+        .disarm-app { padding:16px; }
+        .disarm-slot { height:45px; font-size:9px; }
+        .disarm-color { font-size:12px; }
+      }
+    </style>
+
+    <div class="disarm-app">
+      <div class="disarm-title">OPERATION: DISARM</div>
+      <div class="disarm-sub">THINK TOGETHER. ACT AS ONE.</div>
+      <div class="disarm-rule"></div>
+
+      <div id="disarm-intro">
+        <p class="disarm-intro">
+          Study the six clues, discuss the logic as a team,
+          and enter the correct six-colour sequence before
+          the countdown ends.
+        </p>
+
+        <div class="disarm-stats">
+          <span class="disarm-pill">TEAM SIZE <b class="disarm-gold">3–6</b></span>
+          <span class="disarm-pill">TIME LIMIT <b class="disarm-gold">120 SECONDS</b></span>
+          <span class="disarm-pill">6 COLOURS</span>
+          <span class="disarm-pill">5 LOGIC SETS</span>
+        </div>
+
+        <button class="disarm-primary" id="disarm-start">
+          START OPERATION
+        </button>
+
+        <p class="disarm-note">
+          All team members can discuss the clues together.
+          Incorrect answers can be retried.
+        </p>
+      </div>
+
+      <div id="disarm-game" class="disarm-hidden">
+        <div class="disarm-topbar">
+          <div>DISARM PROTOCOL</div>
+          <div class="disarm-timer" id="disarm-timer">02:00</div>
+        </div>
+
+        <div class="disarm-meta">
+          ONE LOGIC SET • UNLIMITED RETRIES
+        </div>
+
+        <div class="disarm-section-title">
+          MISSION INTEL — SIX LOGIC CLUES
+        </div>
+        <div class="disarm-clues" id="disarm-clues"></div>
+
+        <div class="disarm-section-title">
+          ENTER THE SEQUENCE — SELECT COLOURS IN ORDER
+        </div>
+        <div class="disarm-sequence" id="disarm-sequence"></div>
+
+        <div class="disarm-colors">
+          <button class="disarm-color" data-color="RED" style="background:#a92732">RED</button>
+          <button class="disarm-color" data-color="BLUE" style="background:#245a9c">BLUE</button>
+          <button class="disarm-color" data-color="GREEN" style="background:#267449">GREEN</button>
+          <button class="disarm-color" data-color="YELLOW" style="background:#b68a1e;color:#111">YELLOW</button>
+          <button class="disarm-color" data-color="PURPLE" style="background:#70449f">PURPLE</button>
+          <button class="disarm-color" data-color="ORANGE" style="background:#c96525">ORANGE</button>
+        </div>
+
+        <div class="disarm-feedback" id="disarm-feedback"></div>
+
+        <button class="disarm-secondary" id="disarm-reset">
+          CLEAR SEQUENCE
+        </button>
+
+        <p class="disarm-note">
+          Incorrect answers will not change the clues.
+          The timer continues running.
+        </p>
+      </div>
+
+      <div id="disarm-result" class="disarm-hidden disarm-result">
+        <h2 id="disarm-result-title"></h2>
+        <p id="disarm-result-text"></p>
+        <button class="disarm-primary" id="disarm-again">
+          PLAY AGAIN
+        </button>
+      </div>
+    </div>
+  `;
+
+  const get = id => gameContainer.querySelector("#" + id);
+
+  const intro = get("disarm-intro");
+  const game = get("disarm-game");
+  const result = get("disarm-result");
+  const timerDisplay = get("disarm-timer");
+  const cluesHost = get("disarm-clues");
+  const sequenceHost = get("disarm-sequence");
+  const feedback = get("disarm-feedback");
+  const colorButtons = [...gameContainer.querySelectorAll(".disarm-color")];
+
+  function showScreen(screen) {
+    intro.classList.add("disarm-hidden");
+    game.classList.add("disarm-hidden");
+    result.classList.add("disarm-hidden");
+    screen.classList.remove("disarm-hidden");
+  }
+
+  function formatTime() {
+    const minutes = Math.floor(timeLeft / 60).toString().padStart(2, "0");
+    const seconds = (timeLeft % 60).toString().padStart(2, "0");
+
+    timerDisplay.textContent = `${minutes}:${seconds}`;
+    timerDisplay.classList.toggle("disarm-danger", timeLeft <= 20);
+  }
+
+  function updateSequence() {
+    const slots = [...sequenceHost.children];
+
+    slots.forEach((slot, index) => {
+      const value = selected[index];
+
+      slot.textContent = value || String(index + 1).padStart(2, "0");
+      slot.style.background = value ? colorHex[value] : "transparent";
+      slot.style.borderStyle = value ? "solid" : "dashed";
+      slot.style.borderColor = value ? "transparent" : "#64748b";
+      slot.style.color = value === "YELLOW" ? "#111" : "#fff";
+    });
+
+    colorButtons.forEach(button => {
+      button.disabled = finished || selected.includes(button.dataset.color);
+    });
+  }
+
+  function loadCurrentPuzzle() {
+    selected = [];
+
+    cluesHost.innerHTML = "";
+
+    currentPuzzle.clues.forEach((clue, index) => {
+      const item = document.createElement("div");
+      item.className = "disarm-clue";
+      item.textContent = `${String(index + 1).padStart(2, "0")}. ${clue}`;
+      cluesHost.appendChild(item);
+    });
+
+    sequenceHost.innerHTML = "";
+
+    for (let i = 0; i < 6; i++) {
+      const slot = document.createElement("div");
+      slot.className = "disarm-slot";
+      slot.textContent = String(i + 1).padStart(2, "0");
+      sequenceHost.appendChild(slot);
+    }
+
+    feedback.textContent = "";
+    updateSequence();
+  }
+
+  function endGame(success) {
+    if (finished) return;
+
+    finished = true;
+    clearInterval(timerInterval);
+
+    if (success) {
+      get("disarm-result-title").textContent = "CHALLENGE COMPLETED!";
+      get("disarm-result-text").textContent =
+        `Protocol accepted. Your team disarmed the bomb in ${attempts} attempt(s).`;
+    } else {
+      get("disarm-result-title").textContent = "TIME'S UP!";
+      get("disarm-result-text").textContent =
+        "Your team ran out of time. The operation was unsuccessful.";
+    }
+
+    showScreen(result);
+    updateSequence();
+  }
+
+  function startNewRound() {
+    clearInterval(timerInterval);
+
+    let nextIndex;
+
+    do {
+      nextIndex = Math.floor(Math.random() * puzzles.length);
+    } while (puzzles.length > 1 && nextIndex === previousPuzzleIndex);
+
+    previousPuzzleIndex = nextIndex;
+    currentPuzzle = puzzles[nextIndex];
+
+    selected = [];
+    timeLeft = 120;
+    attempts = 0;
+    finished = false;
+
+    loadCurrentPuzzle();
+    formatTime();
+    showScreen(game);
+
+    timerInterval = setInterval(() => {
+      if (finished) return;
+
+      timeLeft--;
+      formatTime();
+
+      if (timeLeft <= 0) {
+        endGame(false);
+      }
+    }, 1000);
+  }
+
+  function submitAnswer() {
+    if (finished || selected.length !== 6) return;
+
+    attempts++;
+
+    const correct = selected.every(
+      (color, index) => color === currentPuzzle.answer[index]
+    );
+
+    if (correct) {
+      endGame(true);
+      return;
+    }
+
+    feedback.textContent = "INCORRECT — TRY AGAIN!";
+    feedback.style.color = "#ff8585";
+
+    // Same puzzle remains. Only clear the selected sequence.
+    colorButtons.forEach(button => button.disabled = true);
+
+    setTimeout(() => {
+      if (finished) return;
+
+      selected = [];
+      feedback.textContent = "THE LOGIC SET REMAINS THE SAME. TRY AGAIN!";
+      feedback.style.color = "#f4d98b";
+
+      updateSequence();
+    }, 800);
+  }
+
+  colorButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      if (finished) return;
+      if (selected.includes(button.dataset.color)) return;
+      if (selected.length >= 6) return;
+
+      selected.push(button.dataset.color);
+      updateSequence();
+
+      if (selected.length === 6) {
+        submitAnswer();
+      }
+    });
+  });
+
+  get("disarm-reset").addEventListener("click", () => {
+    if (finished) return;
+
+    selected = [];
+    feedback.textContent = "";
+    updateSequence();
+  });
+
+  get("disarm-start").addEventListener("click", startNewRound);
+  get("disarm-again").addEventListener("click", startNewRound);
+
+  showScreen(intro);
 }
