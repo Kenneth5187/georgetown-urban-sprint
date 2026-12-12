@@ -8351,5 +8351,9 @@ function startDontBlinkGame() {
   canvas.addEventListener("pointerdown", handleSelection);
   restartButton.addEventListener("click", beginGame);
 
-  beginGame();
+  status.textContent = "READY?";
+timerDisplay.textContent = "3";
+message.textContent = "Remember the green ball. Press START GAME when ready.";
+restartButton.textContent = "START GAME";
+restartButton.style.display = "block";
 }
