@@ -4298,7 +4298,6 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
            en: "IMPORTANT: You must enter the correct decoded sentence to unlock the historical secret and complete the challenge.",
            zh: "重要提醒：必须输入正确的解密句子，才能揭开这里的历史秘密并完成挑战。"
          },
-
          image: "https://drive.google.com/thumbnail?id=16PLMEhLHmC_0ILslBb85FI-nuXM4LrO&sz=w1000"
       },
       {
@@ -7565,9 +7564,11 @@ function checkHalabAnswer() {
 
 // COW & FISH: WHERE DID THE FISH GO?
 function startCowFishMystery() {
+  console.log("Cow & Fish function started!");
+
   const challenge = normalChallenges.find(
     item => item.id === "where-did-the-fish-go"
-  );
+  );   
 
   if (!challenge) return;
      console.error("Cow & Fish challenge not found!");
