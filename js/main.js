@@ -3678,8 +3678,8 @@ const normalChallenges = [
   },
    {
      id: "starting-point-4",
-     en: "Fate Unlock",
-     zh: "命运的开启",
+     en: "Fate Unlock (Tan Jetty Starting Point)",
+     zh: "命运的开启(姓氏桥起始点)",
      instructions: {
        en: ["Unlock your fate and complete the mystery missions."],
        zh: ["开启你的命运，完成神秘任务。"]
@@ -4143,8 +4143,8 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
       },
       {
         id: "starting-point-1",
-        en: "Fate Unlock",
-        zh: "命运的开启",
+        en: "Fate Unlock (Lyf Hotel Starting Point)",
+        zh: "命运的开启(Lyf酒店起始点)",
         instructions: {
           en: ["Unlock your fate and complete the mystery missions."],
           zh: ["开启你的命运，完成神秘任务。"]
@@ -4280,8 +4280,8 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
    },
       {
         id: "starting-point-2",
-        en: "Fate Unlock",
-        zh: "命运的开启",
+        en: "Fate Unlock (Fort Cornwallis Starting Point)",
+        zh: "命运的开启(康华利斯堡起始点)",
         instructions: {
           en: ["Unlock your fate and complete the mystery missions."],
           zh: ["开启你的命运，完成神秘任务。"]
@@ -4384,8 +4384,8 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
       },
       {
         id: "starting-point-3",
-        en: "Fate Unlock",
-        zh: "命运的开启",
+        en: "Fate Unlock (MOTAC Starting Point)",
+        zh: "命运的开启(马来西亚旅游、艺术及文化部起始点)",
         instructions: {
           en: ["Unlock your fate and complete the mystery missions."],
           zh: ["开启你的命运，完成神秘任务。"]
