@@ -9469,6 +9469,297 @@ function startOperationDisarmGame() {
   showScreen(intro);
 }
 
+// ========================================
+// IMPROV THEATRE - START GAME
+// ========================================
+function startImprovTheatre() {
+
+    const gameContainer = document.getElementById("challenge-game-container");
+    if (!gameContainer) return;
+
+    const lang = document.body.dataset.language || "en";
+
+    // EXPRESSION METHODS
+    const methods = [
+        { en: "😂 HAPPY MODE", zh: "😂 开心模式 — 笑着表达" },
+        { en: "😐 COLD MODE", zh: "😐 冷漠模式 — 面无表情地表达" },
+        { en: "🕺 BODY MODE", zh: "🕺 肢体模式 — 只能用肢体动作表达" },
+        { en: "😭 CRYING MODE", zh: "😭 哭泣模式 — 哭着表达" },
+        { en: "🤐 MOUTH ONLY", zh: "🤐 嘴巴模式 — 只能用嘴巴表达，全身不能动" }
+    ];
+
+    // FOUR FIXED SCRIPTS
+    const scripts = {
+
+        // 3 PLAYERS
+        3: {
+            title: "A. THE MISSING DIAMOND",
+            zh: "A. 失踪的钻石",
+            roles: [
+                {
+                    role: "Detective",
+                    zhRole: "侦探",
+                    dialogue: [
+                        "Nobody move! A diamond has disappeared! Who was near the table just now? Don't try to lie to me!",
+                        "A MONKEY?! You expect me to believe that a monkey stole a diamond?"
+                    ],
+                    zhDialogue: [
+                        "谁都不许动！钻石不见了！刚才谁在桌子附近？别想骗我！",
+                        "猴子？！你以为我会相信一只猴子偷了钻石吗？"
+                    ]
+                },
+                {
+                    role: "Diamond Owner",
+                    zhRole: "钻石主人",
+                    dialogue: [
+                        "It was right here! I only turned around for five minutes! That diamond is worth millions!",
+                        "Wait a minute... I found it! It's inside my pocket!"
+                    ],
+                    zhDialogue: [
+                        "它明明就在这里！我只是转过身五分钟而已！那颗钻石价值数百万！",
+                        "等一下……我找到了！它就在我的口袋里！"
+                    ]
+                },
+                {
+                    role: "Butler",
+                    zhRole: "管家",
+                    dialogue: [
+                        "Sir, I saw something strange near the window. A monkey was holding something shiny!",
+                        "Congratulations, sir! You've successfully stolen your own diamond!"
+                    ],
+                    zhDialogue: [
+                        "先生，我看到窗边有奇怪的东西。一只猴子手里拿着闪闪发亮的东西！",
+                        "恭喜您，先生！您成功地偷走了自己的钻石！"
+                    ]
+                }
+            ]
+        },
+
+        // 4 PLAYERS
+        4: {
+            title: "B. THE RUNAWAY BRIDE",
+            zh: "B. 逃跑的新娘",
+            roles: [
+                {
+                    role: "Bride",
+                    zhRole: "新娘",
+                    dialogue: [
+                        "I can't do this! I want to cancel the wedding!",
+                        "I'm not running away because of him. I just remembered... I forgot to invite my mother!"
+                    ],
+                    zhDialogue: [
+                        "我做不到！我要取消婚礼！",
+                        "我不是因为他才逃婚的。我只是突然想起来……我忘了邀请我妈妈！"
+                    ]
+                },
+                {
+                    role: "Groom",
+                    zhRole: "新郎",
+                    dialogue: [
+                        "What?! But I've already paid for everything! Even the wedding cake!",
+                        "WHAT?! She's standing right behind you!"
+                    ],
+                    zhDialogue: [
+                        "什么？！可是所有费用我都付了！连婚礼蛋糕的钱也付了！",
+                        "什么？！她就站在你后面！"
+                    ]
+                },
+                {
+                    role: "Best Man",
+                    zhRole: "伴郎",
+                    dialogue: [
+                        "Don't panic! Maybe she's just nervous. Should I bring her some food?"
+                    ],
+                    zhDialogue: [
+                        "别慌！她可能只是紧张。要不要我拿点食物给她？"
+                    ]
+                },
+                {
+                    role: "Wedding Planner",
+                    zhRole: "婚礼策划师",
+                    dialogue: [
+                        "Forget the food! The guests are waiting, and the cake is melting!"
+                    ],
+                    zhDialogue: [
+                        "还管什么食物！宾客都在等了，而且蛋糕快融化了！"
+                    ]
+                }
+            ]
+        },
+
+        // 5 PLAYERS
+        5: {
+            title: "C. THE GREAT DURIAN DISASTER",
+            zh: "C. 榴莲大灾难",
+            roles: [
+                {
+                    role: "Durian Seller",
+                    zhRole: "榴莲摊主",
+                    dialogue: [
+                        "HELP! My biggest durian is missing! Someone must have stolen it!",
+                        "FREE GIFT?! That's a RM500 durian!"
+                    ],
+                    zhDialogue: [
+                        "救命啊！我最大颗的榴莲不见了！一定有人偷走了！",
+                        "免费赠品？！那可是价值500令吉的榴莲！"
+                    ]
+                },
+                {
+                    role: "Tourist",
+                    zhRole: "游客",
+                    dialogue: [
+                        "I didn't steal anything! I was just taking a selfie with it!"
+                    ],
+                    zhDialogue: [
+                        "我什么都没偷！我只是在跟它自拍而已！"
+                    ]
+                },
+                {
+                    role: "Policeman",
+                    zhRole: "警察",
+                    dialogue: [
+                        "Everybody stay calm! Nobody leaves until I find that durian!"
+                    ],
+                    zhDialogue: [
+                        "大家冷静！找到那颗榴莲之前，谁都不准离开！"
+                    ]
+                },
+                {
+                    role: "Chef",
+                    zhRole: "厨师",
+                    dialogue: [
+                        "Wait! I saw something rolling towards my kitchen. I thought it was a football!"
+                    ],
+                    zhDialogue: [
+                        "等等！我看到有东西滚向我的厨房。我还以为那是足球！"
+                    ]
+                },
+                {
+                    role: "Old Lady",
+                    zhRole: "老太太",
+                    dialogue: [
+                        "Stop shouting! I took it home because I thought it was a free gift!"
+                    ],
+                    zhDialogue: [
+                        "别再吵了！我把它带回家，是因为我以为那是免费赠品！"
+                    ]
+                }
+            ]
+        },
+
+        // 6 PLAYERS
+        6: {
+            title: "D. THE HAUNTED HOTEL",
+            zh: "D. 闹鬼酒店",
+            roles: [
+                {
+                    role: "Hotel Manager",
+                    zhRole: "酒店经理",
+                    dialogue: [
+                        "Why is everyone screaming? This is a five-star hotel!"
+                    ],
+                    zhDialogue: [
+                        "你们为什么都在尖叫？这里可是五星级酒店！"
+                    ]
+                },
+                {
+                    role: "Tourist",
+                    zhRole: "游客",
+                    dialogue: [
+                        "There's a ghost in my room! It was standing beside my bed!"
+                    ],
+                    zhDialogue: [
+                        "我的房间里有鬼！它刚才就站在我的床边！"
+                    ]
+                },
+                {
+                    role: "Receptionist",
+                    zhRole: "前台接待员",
+                    dialogue: [
+                        "That's impossible! We don't have any ghosts. At least, not according to our records!"
+                    ],
+                    zhDialogue: [
+                        "这不可能！我们酒店没有鬼。至少，根据我们的记录是这样！"
+                    ]
+                },
+                {
+                    role: "Housekeeper",
+                    zhRole: "客房服务员",
+                    dialogue: [
+                        "Actually, I heard someone singing in that room last night. It was a very terrible voice!"
+                    ],
+                    zhDialogue: [
+                        "其实，我昨晚听见那个房间有人唱歌。那歌声实在太难听了！"
+                    ]
+                },
+                {
+                    role: "Ghost",
+                    zhRole: "鬼魂",
+                    dialogue: [
+                        "Excuse me! I'm not haunting anyone! I'm just looking for the bathroom!",
+                        "Because I used to work here... 100 years ago!"
+                    ],
+                    zhDialogue: [
+                        "不好意思！我没有在吓唬任何人！我只是在找厕所！",
+                        "因为我以前在这里工作……那是100年前的事了！"
+                    ]
+                },
+                {
+                    role: "Security Guard",
+                    zhRole: "保安",
+                    dialogue: [
+                        "Wait a minute! Why are you wearing our hotel uniform?!"
+                    ],
+                    zhDialogue: [
+                        "等一下！你为什么穿着我们酒店的制服？！"
+                    ]
+                }
+            ]
+        }
+    };
+
+    // PLAYER SELECTION SCREEN
+    gameContainer.innerHTML = `
+        <div style="max-width:700px;margin:20px auto;padding:20px;text-align:center;color:white;">
+
+            <h2 style="font-size:28px;font-weight:900;">
+                ${lang === "en" ? "IMPROV THEATRE" : "即兴话剧"}
+            </h2>
+
+            <p>
+                ${lang === "en"
+                    ? "Choose the number of players in your team."
+                    : "请选择参与游戏的人数。"}
+            </p>
+
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:25px 0;">
+
+                ${[3, 4, 5, 6].map(n => `
+                    <button
+                        onclick="loadImprovTheatreScript(${n})"
+                        style="padding:20px;border-radius:12px;border:none;background:#17243d;color:white;font-size:20px;font-weight:bold;cursor:pointer;">
+                        ${n} ${lang === "en" ? "PLAYERS" : "人队伍"}
+                    </button>
+                `).join("")}
+
+            </div>
+
+            <div style="font-size:13px;opacity:.75;">
+                ${lang === "en"
+                    ? "Choose carefully. Your team will receive a matching script!"
+                    : "系统将根据人数自动匹配对应剧本！"}
+            </div>
+
+        </div>
+    `;
+
+    // SAVE GAME DATA FOR THE NEXT FUNCTION
+    window.improvTheatreData = {
+        scripts: scripts,
+        methods: methods,
+        lang: lang
+    };
+}
 
 // ========================================
 // IMPROV THEATRE
