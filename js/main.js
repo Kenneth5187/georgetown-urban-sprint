@@ -4479,6 +4479,33 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
       zh: "重要提醒：只有声音模仿者可以查看动物名称，必须确保其他队员看不到答案。"
     }
   },
+  {
+       id: "improv-theatre",
+       en: "IMPROV THEATRE",
+       zh: "即兴话剧",
+   
+       instructions: {
+           en: [
+               "Choose your team size to receive your assigned theatre script.",
+               "Each player will receive a character and their dialogue.",
+               "Draw a random expression method and perform your dialogue accordingly.",
+               "Work together to complete the entire comedy performance.",
+               "Inform the Game Master (GM) before starting. The GM will record your performance."
+           ],
+           zh: [
+               "选择参与人数，系统将自动分配对应的话剧剧本。",
+               "每位玩家将获得一个角色和对应的对白。",
+               "随机抽取一种表达方式，并按照抽到的方式演绎对白。",
+               "全队合作完成整场即兴话剧表演。",
+               "开始前必须通知 GM，由 GM 负责录制整个表演过程。"
+           ]
+       },
+   
+       important: {
+           en: "IMPORTANT: Every player must follow their assigned expression method throughout the performance. Inform the GM before starting the recording.",
+           zh: "重要提醒：每位玩家必须在整场表演中遵守自己抽到的表达方式。开始前必须先通知 GM 确认录影安排。"
+       }
+  },
 ];
 
 // RENDER NORMAL CHALLENGES
@@ -4746,42 +4773,49 @@ function openChallenge(id) {
 
   const gameContainer = document.getElementById("challenge-game-container");
 
-  if (gameContainer) {
+if (gameContainer) {
     gameContainer.innerHTML = "";
-  }
+}
 
 // COW & FISH: START MYSTERY GAME
-  if (id === "where-did-the-fish-go") {
+if (id === "where-did-the-fish-go") {
     startCowFishMystery();
-  }
-   
-// GHOST MUSEUM: PLAY INTRO AFTER NORMAL CHALLENGE PAGE IS READY
-   if (id === "ghost-museum-funny-pose") {
-     startGhostMuseumAd();
-   }   
+}
 
-// FATE UNLOCKED: START AFTER NORMAL CHALLENGE CONTENT
-   if (isStartingPoint) {
-     startStartingPointGame();
-   }
+// GHOST MUSEUM
+if (id === "ghost-museum-funny-pose") {
+    startGhostMuseumAd();
+}
 
-// AMAH: START SPOT THE ODD ONES GAME
-   if (id === "amah-spot-the-odd-ones") {
-     startAmahSpotTheOddOnes();
-   }
-// DON'T BLINK: START GAME
-   if (id === "dont-blink") {
-     startDontBlinkGame();
-   }
-// COLOR PANIC: START GAME
-   if (id === "color-panic") {
-     startColorPanicGame();
-   }
+// FATE UNLOCKED
+if (isStartingPoint) {
+    startStartingPointGame();
+}
+
+// AMAH
+if (id === "amah-spot-the-odd-ones") {
+    startAmahSpotTheOddOnes();
+}
+
+// DON'T BLINK
+if (id === "dont-blink") {
+    startDontBlinkGame();
+}
+
+// COLOR PANIC
+if (id === "color-panic") {
+    startColorPanicGame();
+}
 
 // OPERATION: DISARM
-   if (id === "operation-disarm") {
-     startOperationDisarmGame();
-   }
+if (id === "operation-disarm") {
+    startOperationDisarmGame();
+}
+
+// IMPROV THEATRE
+if (id === "improv-theatre") {
+    startImprovTheatre();
+}
 }
 
 // NYONYA REFRESHMENT INSTRUCTIONS
@@ -9330,3 +9364,306 @@ function startOperationDisarmGame() {
 
   showScreen(intro);
 }
+
+
+// ========================================
+// IMPROV THEATRE
+// ========================================
+
+function startImprovTheatre() {
+
+    const gameContainer = document.getElementById("challenge-game-container");
+    if (!gameContainer) return;
+
+    const lang = document.body.dataset.language || "en";
+
+    // EXPRESSION METHODS
+    const methods = [
+        { en: "😂 HAPPY MODE", zh: "😂 开心模式 — 笑着表达" },
+        { en: "😐 COLD MODE", zh: "😐 冷漠模式 — 面无表情地表达" },
+        { en: "🕺 BODY MODE", zh: "🕺 肢体模式 — 只能用肢体动作表达" },
+        { en: "😭 CRYING MODE", zh: "😭 哭泣模式 — 哭着表达" },
+        { en: "🤐 MOUTH ONLY", zh: "🤐 嘴巴模式 — 只能用嘴巴表达，全身不能动" }
+    ];
+
+    // FOUR FIXED SCRIPTS
+    const scripts = {
+        3: {
+            title: "A. THE MISSING DIAMOND",
+            zh: "A. 失踪的钻石",
+            roles: [
+                {
+                    role: "Detective",
+                    dialogue: [
+                        "Nobody move! A diamond has disappeared! Who was near the table just now? Don't try to lie to me!",
+                        "A MONKEY?! You expect me to believe that a monkey stole a diamond?"
+                    ]
+                },
+                {
+                    role: "Diamond Owner",
+                    dialogue: [
+                        "It was right here! I only turned around for five minutes! That diamond is worth millions!",
+                        "Wait a minute... I found it! It's inside my pocket!"
+                    ]
+                },
+                {
+                    role: "Butler",
+                    dialogue: [
+                        "Sir, I saw something strange near the window. A monkey was holding something shiny!",
+                        "Congratulations, sir! You've successfully stolen your own diamond!"
+                    ]
+                }
+            ]
+        },
+
+        4: {
+            title: "B. THE RUNAWAY BRIDE",
+            zh: "B. 逃跑的新娘",
+            roles: [
+                {
+                    role: "Bride",
+                    dialogue: [
+                        "I can't do this! I want to cancel the wedding!",
+                        "I'm not running away because of him. I just remembered... I forgot to invite my mother!"
+                    ]
+                },
+                {
+                    role: "Groom",
+                    dialogue: [
+                        "What?! But I've already paid for everything! Even the wedding cake!",
+                        "WHAT?! She's standing right behind you!"
+                    ]
+                },
+                {
+                    role: "Best Man",
+                    dialogue: [
+                        "Don't panic! Maybe she's just nervous. Should I bring her some food?"
+                    ]
+                },
+                {
+                    role: "Wedding Planner",
+                    dialogue: [
+                        "Forget the food! The guests are waiting, and the cake is melting!"
+                    ]
+                }
+            ]
+        },
+
+        5: {
+            title: "C. THE GREAT DURIAN DISASTER",
+            zh: "C. 榴莲大灾难",
+            roles: [
+                {
+                    role: "Durian Seller",
+                    dialogue: [
+                        "HELP! My biggest durian is missing! Someone must have stolen it!",
+                        "FREE GIFT?! That's a RM500 durian!"
+                    ]
+                },
+                {
+                    role: "Tourist",
+                    dialogue: [
+                        "I didn't steal anything! I was just taking a selfie with it!"
+                    ]
+                },
+                {
+                    role: "Policeman",
+                    dialogue: [
+                        "Everybody stay calm! Nobody leaves until I find that durian!"
+                    ]
+                },
+                {
+                    role: "Chef",
+                    dialogue: [
+                        "Wait! I saw something rolling towards my kitchen. I thought it was a football!"
+                    ]
+                },
+                {
+                    role: "Old Lady",
+                    dialogue: [
+                        "Stop shouting! I took it home because I thought it was a free gift!"
+                    ]
+                }
+            ]
+        },
+
+        6: {
+            title: "D. THE HAUNTED HOTEL",
+            zh: "D. 闹鬼酒店",
+            roles: [
+                {
+                    role: "Hotel Manager",
+                    dialogue: [
+                        "Why is everyone screaming? This is a five-star hotel!"
+                    ]
+                },
+                {
+                    role: "Tourist",
+                    dialogue: [
+                        "There's a ghost in my room! It was standing beside my bed!"
+                    ]
+                },
+                {
+                    role: "Receptionist",
+                    dialogue: [
+                        "That's impossible! We don't have any ghosts. At least, not according to our records!"
+                    ]
+                },
+                {
+                    role: "Housekeeper",
+                    dialogue: [
+                        "Actually, I heard someone singing in that room last night. It was a very terrible voice!"
+                    ]
+                },
+                {
+                    role: "Ghost",
+                    dialogue: [
+                        "Excuse me! I'm not haunting anyone! I'm just looking for the bathroom!",
+                        "Because I used to work here... 100 years ago!"
+                    ]
+                },
+                {
+                    role: "Security Guard",
+                    dialogue: [
+                        "Wait a minute! Why are you wearing our hotel uniform?!"
+                    ]
+                }
+            ]
+        }
+    };
+
+    // PLAYER SELECTION SCREEN
+    gameContainer.innerHTML = `
+        <div style="max-width:700px;margin:20px auto;padding:20px;text-align:center;">
+
+            <h2 style="font-size:28px;font-weight:900;">
+                IMPROV THEATRE
+            </h2>
+
+            <p>
+                ${lang === "en"
+                    ? "Choose the number of players in your team."
+                    : "请选择参与游戏的人数。"}
+            </p>
+
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:25px 0;">
+
+                ${[3,4,5,6].map(n => `
+                    <button
+                        onclick="loadImprovTheatreScript(${n})"
+                        style="padding:20px;border-radius:12px;border:none;background:#17243d;color:white;font-size:20px;font-weight:bold;cursor:pointer;">
+                        ${n} PLAYERS
+                    </button>
+                `).join("")}
+
+            </div>
+
+            <div style="font-size:13px;opacity:.75;">
+                ${lang === "en"
+                    ? "Choose carefully. Your team will receive a matching script!"
+                    : "系统将根据人数自动匹配对应剧本！"}
+            </div>
+
+        </div>
+    `;
+
+    // SAVE DATA FOR SCRIPT SELECTION
+    window.improvTheatreData = {
+        scripts: scripts,
+        methods: methods,
+        lang: lang
+    };
+}
+
+
+// ========================================
+// LOAD MATCHED SCRIPT
+// ========================================
+
+function loadImprovTheatreScript(playerCount) {
+
+    const data = window.improvTheatreData;
+    if (!data) return;
+
+    const script = data.scripts[playerCount];
+    if (!script) return;
+
+    const gameContainer = document.getElementById("challenge-game-container");
+    if (!gameContainer) return;
+
+    // RANDOMLY ASSIGN EXPRESSION METHODS
+    // Repeated methods are allowed.
+    const players = script.roles.map((player, index) => {
+
+        const methodIndex = Math.floor(
+            Math.random() * data.methods.length
+        );
+
+        return {
+            role: player.role,
+            dialogue: player.dialogue,
+            method: data.methods[methodIndex]
+        };
+    });
+
+    // DISPLAY SCRIPT
+    gameContainer.innerHTML = `
+        <div style="max-width:750px;margin:20px auto;padding:15px;">
+
+            <h2 style="text-align:center;font-size:26px;">
+                ${script.title}
+            </h2>
+
+            <p style="text-align:center;opacity:.7;">
+                ${playerCount} PLAYERS
+            </p>
+
+            <div style="background:#17243d;color:white;padding:15px;border-radius:12px;margin:20px 0;text-align:center;">
+                <strong>
+                    ${data.lang === "en"
+                        ? "YOUR TEAM'S EXPRESSION METHODS"
+                        : "你们的表达方式"}
+                </strong>
+            </div>
+
+            ${players.map((player, index) => `
+                <div style="border:1px solid #8885;border-radius:12px;padding:16px;margin-bottom:15px;">
+
+                    <h3 style="margin-top:0;">
+                        PLAYER ${index + 1} — ${player.role}
+                    </h3>
+
+                    <div style="background:#e8b84b22;padding:12px;border-radius:8px;margin-bottom:12px;">
+                        <strong>
+                            ${player.method[data.lang]}
+                        </strong>
+                    </div>
+
+                    <strong>
+                        ${data.lang === "en" ? "YOUR DIALOGUE:" : "你的对白："}
+                    </strong>
+
+                    ${player.dialogue.map(line => `
+                        <p style="line-height:1.6;">
+                            "${line}"
+                        </p>
+                    `).join("")}
+
+                </div>
+            `).join("")}
+
+            <div style="background:#17243d;color:white;padding:16px;border-radius:12px;margin-top:20px;line-height:1.7;">
+                <strong>
+                    ${data.lang === "en" ? "GM RECORDING" : "GM 录影安排"}
+                </strong>
+                <p>
+                    ${data.lang === "en"
+                        ? "Inform the GM and confirm before starting. The GM will record the entire performance."
+                        : "开始前请通知 GM 并确认录影安排。GM 将录制整个表演过程。"}
+                </p>
+            </div>
+
+        </div>
+    `;
+}
+
