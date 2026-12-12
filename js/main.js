@@ -4606,13 +4606,13 @@ function openChallenge(id) {
       }).join("")}
     </ol>
 
-    ${challenge.image ? `
-      <img
-        src="${challenge.image}"
-        alt="${challenge.en}"
-        style="width:100%; max-width:600px; border-radius:12px; margin:15px auto; display:block;"
-      >
-    ` : ""}
+   ${challenge.image && challenge.id !== "where-did-the-fish-go" ? `
+     <img
+       src="${challenge.image}"
+       alt="${challenge.en}"
+       style="width:100%; max-width:600px; border-radius:12px; margin:15px auto; display:block;"
+     >
+   ` : ""}
 
 
     ${challenge.videos ? `
