@@ -8195,8 +8195,8 @@ function startDontBlinkGame() {
     balls = positions.map((position, index) => ({
       x: position.x,
       y: position.y,
-      vx: random(-3.5, 3.5),
-      vy: random(-3.5, 3.5),
+      vx: random(-5, 5),
+      vy: random(-5, 5),
       isTarget: index === targetIndex
     }));
 
@@ -8409,6 +8409,9 @@ function startColorPanicGame() {
   let answered = false;
   let currentTarget = null;
   let currentOptions = [];
+  let timeLeft = 60;
+  let countdownInterval = null;
+  let gameEnded = false;
 
   gameContainer.innerHTML = `
     <div id="color-panic-game" style="
@@ -8555,10 +8558,19 @@ function startColorPanicGame() {
 
     content.innerHTML = `
       <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
         color:#D1D5DB;
-        font-size:14px;
+        font-size:15px;
+        font-weight:700;
         margin-bottom:18px;
-      ">QUESTION ${currentRound + 1} / ${TOTAL_ROUNDS}</div>
+      ">
+        <span>QUESTION ${currentRound + 1} / ${TOTAL_ROUNDS}</span>
+        <span id="color-panic-timer" style="color:#FACC15;">
+          TIME LEFT: ${timeLeft}s
+        </span>
+      </div>
 
       <div style="
         color:#FACC15;
@@ -8650,29 +8662,67 @@ function startColorPanicGame() {
       correctAnswers++;
       feedback.textContent = "CORRECT!";
       feedback.style.color = "#22C55E";
+   
+      setTimeout(() => {
+        nextQuestion();
+      }, 500);
+   
     } else {
       feedback.textContent = "WRONG! ANSWER: " + currentTarget.name;
       feedback.style.color = "#EF4444";
-    }
-
-    const nextButton = document.getElementById("color-panic-next");
-
-    nextButton.style.display = "block";
-
-    if (currentRound === TOTAL_ROUNDS - 1) {
-      nextButton.textContent = "VIEW RESULTS";
+   
+      setTimeout(() => {
+        nextQuestion();
+      }, 2000);
     }
   }
 
-  function nextQuestion() {
-    currentRound++;
+function startCountdown() {
+  clearInterval(countdownInterval);
 
-    if (currentRound >= TOTAL_ROUNDS) {
-      renderResults();
-    } else {
-      renderQuestion();
+  countdownInterval = setInterval(() => {
+    timeLeft--;
+
+    const timer = document.getElementById("color-panic-timer");
+
+    if (timer) {
+      timer.textContent = "TIME LEFT: " + timeLeft + "s";
+
+      if (timeLeft <= 10) {
+        timer.style.color = "#EF4444";
+      }
     }
-  }
+
+    if (timeLeft <= 0) {
+      endGame();
+    }
+  }, 1000);
+}
+
+function endGame() {
+  if (gameEnded) return;
+
+  gameEnded = true;
+  answered = true;
+
+  clearInterval(countdownInterval);
+  renderResults();
+}
+
+   function nextQuestion() {
+     if (gameEnded) return;
+   
+     currentRound++;
+   
+     if (currentRound >= TOTAL_ROUNDS) {
+       gameEnded = true;
+       clearInterval(countdownInterval);
+       renderResults();
+     } else {
+       answered = false;
+       renderQuestion();
+     }
+   }
 
   function renderResults() {
     content.innerHTML = `
@@ -8714,11 +8764,18 @@ function startColorPanicGame() {
       });
   }
 
-  function startRounds() {
-    currentRound = 0;
-    correctAnswers = 0;
-    renderQuestion();
-  }
-
+   function startRounds() {
+     clearInterval(countdownInterval);
+   
+     currentRound = 0;
+     correctAnswers = 0;
+     answered = false;
+     timeLeft = 60;
+     gameEnded = false;
+   
+     renderQuestion();
+     startCountdown();
+   }
+   
   renderStartScreen();
 }
