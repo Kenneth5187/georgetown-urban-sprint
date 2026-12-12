@@ -7845,13 +7845,15 @@ function checkCowFishAnswer() {
   `;
 }
 
-
 // ==========================================
 // AMAH SPOT THE ODD
 // ==========================================
 function startAmahSpotTheOddOnes() {
   const gameContainer = document.getElementById("challenge-game-container");
   if (!gameContainer) return;
+
+  const lang = document.body.dataset.language || "en";
+  const zh = lang === "zh";
 
   let timeLeft = 60;
   let foundCount = 0;
@@ -7865,36 +7867,12 @@ function startAmahSpotTheOddOnes() {
     "https://raw.githubusercontent.com/Kenneth5187/georgetown-urban-sprint/main/images/amah-kitchen.png";
 
   const objects = [
-    {
-      id: "tablet",
-      name: "Tablet",
-      x: 18.5, y: 39.5, w: 9, h: 11
-    },
-    {
-      id: "pressure-cooker",
-      name: "Electric Pressure Cooker",
-      x: 51.5, y: 29.5, w: 9, h: 17
-    },
-    {
-      id: "microwave",
-      name: "Microwave",
-      x: 65.5, y: 34, w: 14, h: 16
-    },
-    {
-      id: "electric-toothbrush",
-      name: "Electric Toothbrush",
-      x: 81.5, y: 34, w: 3.5, h: 18
-    },
-    {
-      id: "wireless-earbuds",
-      name: "Wireless Earbuds",
-      x: 20, y: 59, w: 5, h: 9
-    },
-    {
-      id: "water-bottle",
-      name: "Plastic Water Bottle",
-      x: 93.5, y: 33, w: 5, h: 19
-    }
+    { id: "tablet", name: zh ? "平板电脑" : "Tablet", x: 18.5, y: 39.5, w: 9, h: 11 },
+    { id: "pressure-cooker", name: zh ? "电压力锅" : "Electric Pressure Cooker", x: 51.5, y: 29.5, w: 9, h: 17 },
+    { id: "microwave", name: zh ? "微波炉" : "Microwave", x: 65.5, y: 34, w: 14, h: 16 },
+    { id: "electric-toothbrush", name: zh ? "电动牙刷" : "Electric Toothbrush", x: 81.5, y: 34, w: 3.5, h: 18 },
+    { id: "wireless-earbuds", name: zh ? "无线耳机" : "Wireless Earbuds", x: 20, y: 59, w: 5, h: 9 },
+    { id: "water-bottle", name: zh ? "塑料水瓶" : "Plastic Water Bottle", x: 93.5, y: 33, w: 5, h: 19 }
   ];
 
   gameContainer.innerHTML = `
@@ -7902,22 +7880,26 @@ function startAmahSpotTheOddOnes() {
       style="width:100%;max-width:900px;margin:0 auto;color:#fff;text-align:center;">
 
       <h2 style="font-size:28px;margin:0 0 8px;">
-        SPOT THE ODD ONES!
+        ${zh ? "找出不寻常的物品！" : "SPOT THE ODD ONES!"}
       </h2>
 
       <p style="margin-bottom:18px;">
-        Find all 6 objects that look out of place!
+        ${zh
+          ? "找出所有6件摆放不合理的物品！"
+          : "Find all 6 objects that look out of place!"}
       </p>
 
       <div style="display:flex;justify-content:space-between;
         align-items:center;margin-bottom:12px;gap:10px;">
 
         <div style="font-size:18px;">
-          FOUND: <span id="amah-found">0</span>/6
+          ${zh ? "已找到：" : "FOUND:"}
+          <span id="amah-found">0</span>/6
         </div>
 
         <div style="font-size:22px;font-weight:bold;">
-          TIME: <span id="amah-time">60</span>s
+          ${zh ? "时间：" : "TIME:"}
+          <span id="amah-time">60</span>s
         </div>
       </div>
 
@@ -7926,7 +7908,7 @@ function startAmahSpotTheOddOnes() {
         border-radius:12px;line-height:0;">
 
         <img src="${kitchenImage}"
-          alt="A traditional kitchen scene"
+          alt="${zh ? "传统厨房场景" : "A traditional kitchen scene"}"
           draggable="false"
           style="display:block;width:100%;height:auto;
           user-select:none;-webkit-user-drag:none;">
@@ -7945,19 +7927,20 @@ function startAmahSpotTheOddOnes() {
         background:#222;border-radius:12px;">
 
         <h2 style="font-size:28px;margin:0 0 10px;">
-          GET READY?
+          ${zh ? "准备好了吗？" : "GET READY?"}
         </h2>
 
         <p style="margin:0 0 18px;line-height:1.5;">
-          Gather your team and observe the kitchen carefully.
-          Find all 6 odd objects before time runs out!
+          ${zh
+            ? "集合你的队伍，仔细观察厨房。在时间结束前找出全部6件不寻常的物品！"
+            : "Gather your team and observe the kitchen carefully. Find all 6 odd objects before time runs out!"}
         </p>
 
         <button id="amah-start-button"
           style="padding:14px 30px;border:0;border-radius:8px;
           background:#d4af37;color:#171717;font-size:18px;
           font-weight:900;cursor:pointer;">
-          START CHALLENGE
+          ${zh ? "开始挑战" : "START CHALLENGE"}
         </button>
       </div>
 
@@ -8009,12 +7992,16 @@ function startAmahSpotTheOddOnes() {
     result.style.display = "block";
 
     resultTitle.textContent = won
-      ? "CHALLENGE COMPLETED!"
-      : "TIME'S UP!";
+      ? (zh ? "挑战成功！" : "CHALLENGE COMPLETED!")
+      : (zh ? "时间到！" : "TIME'S UP!");
 
     resultMessage.textContent = won
-      ? "Excellent teamwork! You found all 6 objects."
-      : `You found ${foundCount} out of 6 objects. Better luck next time!`;
+      ? (zh
+          ? "团队合作得非常好！你们成功找出了全部6件物品。"
+          : "Excellent teamwork! You found all 6 objects.")
+      : (zh
+          ? `你们找出了6件物品中的${foundCount}件。下次再接再厉！`
+          : `You found ${foundCount} out of 6 objects. Better luck next time!`);
   }
 
   function wrongAnswer() {
@@ -8023,7 +8010,10 @@ function startAmahSpotTheOddOnes() {
     timeLeft = Math.max(0, timeLeft - 5);
     timeDisplay.textContent = timeLeft;
 
-    showFeedback("WRONG! -5 SECONDS", "#ff4444");
+    showFeedback(
+      zh ? "答错了！扣除5秒！" : "WRONG! -5 SECONDS",
+      "#ff4444"
+    );
 
     if (timeLeft <= 0) {
       endGame(false);
@@ -8078,7 +8068,10 @@ function startAmahSpotTheOddOnes() {
 
       foundDisplay.textContent = foundCount;
 
-      showFeedback("CORRECT! ✓", "#2ecc71");
+      showFeedback(
+        zh ? "答对了！✓" : "CORRECT! ✓",
+        "#2ecc71"
+      );
 
       if (foundCount === 6) {
         endGame(true);
@@ -8114,7 +8107,7 @@ function startAmahSpotTheOddOnes() {
       } else {
         clearInterval(countdownInterval);
 
-        feedback.textContent = "GO!";
+        feedback.textContent = zh ? "开始！" : "GO!";
         scene.style.pointerEvents = "auto";
         gameStarted = true;
 
@@ -8142,13 +8135,15 @@ function startAmahSpotTheOddOnes() {
 // ========================================
 // DON'T BLINK! GAME
 // ========================================
-
 function startDontBlinkGame() {
   const gameContainer = document.getElementById("challenge-game-container");
   if (!gameContainer) return;
 
   // Clear previous game
   gameContainer.innerHTML = "";
+
+  const lang = document.body.dataset.language || "en";
+  const t = (en, zh) => lang === "en" ? en : zh;
 
   const BALL_COUNT = 10;
   const MEMORY_TIME = 3000;
@@ -8171,11 +8166,12 @@ function startDontBlinkGame() {
       color:white;
       font-family:Montserrat,sans-serif;
     ">
+
       <div id="dont-blink-status" style="
         font-size:20px;
         font-weight:bold;
         margin-bottom:12px;
-      ">MEMORIZE THE GREEN BALL!</div>
+      ">${t("MEMORIZE THE GREEN BALL!", "记住绿色的球！")}</div>
 
       <div id="dont-blink-timer" style="
         font-size:16px;
@@ -8195,7 +8191,7 @@ function startDontBlinkGame() {
         min-height:45px;
         margin-top:15px;
         font-size:16px;
-      ">Watch carefully!</div>
+      ">${t("Watch carefully!", "仔细观察！")}</div>
 
       <button id="dont-blink-restart" style="
         display:block;
@@ -8207,8 +8203,9 @@ function startDontBlinkGame() {
         color:#111;
         font-weight:bold;
         cursor:pointer;
-      ">START GAME</button>
-          </div>
+      ">${t("START GAME", "开始游戏")}</button>
+
+    </div>
   `;
 
   const canvas = document.getElementById("dont-blink-canvas");
@@ -8269,11 +8266,13 @@ function startDontBlinkGame() {
     balls.forEach(ball => {
       ctx.beginPath();
       ctx.arc(ball.x, ball.y, BALL_RADIUS, 0, Math.PI * 2);
+
       ctx.fillStyle =
         (gamePhase === "memorize" && ball.isTarget) ||
         (ball.isTarget && ball.isRevealed)
           ? "#20d66b"
           : "#e53935";
+
       ctx.fill();
 
       ctx.lineWidth = 2;
@@ -8289,12 +8288,18 @@ function startDontBlinkGame() {
 
       if (ball.x - BALL_RADIUS < 0 || ball.x + BALL_RADIUS > WIDTH) {
         ball.vx *= -1;
-        ball.x = Math.max(BALL_RADIUS, Math.min(WIDTH - BALL_RADIUS, ball.x));
+        ball.x = Math.max(
+          BALL_RADIUS,
+          Math.min(WIDTH - BALL_RADIUS, ball.x)
+        );
       }
 
       if (ball.y - BALL_RADIUS < 0 || ball.y + BALL_RADIUS > HEIGHT) {
         ball.vy *= -1;
-        ball.y = Math.max(BALL_RADIUS, Math.min(HEIGHT - BALL_RADIUS, ball.y));
+        ball.y = Math.max(
+          BALL_RADIUS,
+          Math.min(HEIGHT - BALL_RADIUS, ball.y)
+        );
       }
     });
 
@@ -8326,6 +8331,7 @@ function startDontBlinkGame() {
           }
 
           const overlap = minDistance - distance;
+
           a.x -= nx * overlap / 2;
           a.y -= ny * overlap / 2;
           b.x += nx * overlap / 2;
@@ -8335,33 +8341,41 @@ function startDontBlinkGame() {
     }
   }
 
-   function animate() {
-  if (gamePhase !== "moving") return;
+  function animate() {
+    if (gamePhase !== "moving") return;
 
-  const elapsed = Date.now() - startTime;
-  const remaining = Math.max(0, SHUFFLE_TIME - elapsed);
+    const elapsed = Date.now() - startTime;
+    const remaining = Math.max(0, SHUFFLE_TIME - elapsed);
 
-  timerDisplay.textContent =
-    `MOVING: ${(remaining / 1000).toFixed(1)}s`;
+    timerDisplay.textContent =
+      `${t("MOVING", "移动中")}: ${(remaining / 1000).toFixed(1)}s`;
 
-  moveBalls();
-  drawBalls();
+    moveBalls();
+    drawBalls();
 
-  if (elapsed >= SHUFFLE_TIME) {
-    stopGame();
-    return;
+    if (elapsed >= SHUFFLE_TIME) {
+      stopGame();
+      return;
+    }
+
+    animationFrame = requestAnimationFrame(animate);
   }
-
-  animationFrame = requestAnimationFrame(animate);
-}
 
   function stopGame() {
     gamePhase = "select";
     cancelAnimationFrame(animationFrame);
 
-    status.textContent = "CHOOSE THE ORIGINAL GREEN BALL!";
-    timerDisplay.textContent = "SELECT NOW";
-    message.textContent = "Which ball was originally green?";
+    status.textContent = t(
+      "CHOOSE THE ORIGINAL GREEN BALL!",
+      "选出原本的绿色球！"
+    );
+
+    timerDisplay.textContent = t("SELECT NOW", "现在选择");
+
+    message.textContent = t(
+      "Which ball was originally green?",
+      "哪一个球原本是绿色的？"
+    );
   }
 
   function handleSelection(event) {
@@ -8382,20 +8396,26 @@ function startDontBlinkGame() {
 
     gamePhase = "finished";
 
-   // Reveal the original green ball
-   targetBall.isRevealed = true;
-   
-   if (selectedBall.isTarget) {
-     status.textContent = "CORRECT!";
-     message.textContent = "Excellent memory!";
-   } else {
-     status.textContent = "WRONG!";
-     message.textContent = "The green ball is highlighted for you.";
-   }
-   
-   drawBalls();
-   restartButton.textContent = "PLAY AGAIN";
+    // Reveal the original green ball
+    targetBall.isRevealed = true;
 
+    if (selectedBall.isTarget) {
+      status.textContent = t("CORRECT!", "答对了！");
+      message.textContent = t(
+        "Excellent memory!",
+        "记忆力真棒！"
+      );
+    } else {
+      status.textContent = t("WRONG!", "答错了！");
+      message.textContent = t(
+        "The green ball is highlighted for you.",
+        "原本的绿色球已经为你标示出来了。"
+      );
+    }
+
+    drawBalls();
+
+    restartButton.textContent = t("PLAY AGAIN", "再玩一次");
     restartButton.style.display = "block";
   }
 
@@ -8404,11 +8424,20 @@ function startDontBlinkGame() {
     clearInterval(gameTimer);
 
     gamePhase = "memorize";
+
     createBalls();
     drawBalls();
 
-    status.textContent = "MEMORIZE THE GREEN BALL!";
-    message.textContent = "Watch carefully!";
+    status.textContent = t(
+      "MEMORIZE THE GREEN BALL!",
+      "记住绿色的球！"
+    );
+
+    message.textContent = t(
+      "Watch carefully!",
+      "仔细观察！"
+    );
+
     restartButton.style.display = "none";
 
     let remaining = 3;
@@ -8423,8 +8452,16 @@ function startDontBlinkGame() {
         clearInterval(gameTimer);
 
         gamePhase = "moving";
-        status.textContent = "DON'T BLINK!";
-        message.textContent = "Track the original green ball!";
+
+        status.textContent = t(
+          "DON'T BLINK!",
+          "别眨眼！"
+        );
+
+        message.textContent = t(
+          "Track the original green ball!",
+          "追踪原本的绿色球！"
+        );
 
         // All balls now appear red
         drawBalls();
@@ -8438,28 +8475,35 @@ function startDontBlinkGame() {
   canvas.addEventListener("pointerdown", handleSelection);
   restartButton.addEventListener("click", beginGame);
 
-  status.textContent = "READY?";
-timerDisplay.textContent = "3";
-message.textContent = "Remember the green ball. Press START GAME when ready.";
-restartButton.textContent = "START GAME";
-restartButton.style.display = "block";
+  status.textContent = t("READY?", "准备好了吗？");
+  timerDisplay.textContent = "3";
+
+  message.textContent = t(
+    "Remember the green ball. Press START GAME when ready.",
+    "记住绿色的球。准备好后，按下开始游戏。"
+  );
+
+  restartButton.textContent = t("START GAME", "开始游戏");
+  restartButton.style.display = "block";
 }
 
 // ========================================
 // COLOR PANIC! GAME
 // ========================================
-
 function startColorPanicGame() {
   const gameContainer = document.getElementById("challenge-game-container");
   if (!gameContainer) return;
 
+  const lang = document.body.dataset.language || "en";
+  const t = (en, zh) => lang === "en" ? en : zh;
+
   const COLORS = [
-    { name: "RED", hex: "#EF4444" },
-    { name: "BLUE", hex: "#3B82F6" },
-    { name: "GREEN", hex: "#22C55E" },
-    { name: "YELLOW", hex: "#FACC15" },
-    { name: "PURPLE", hex: "#9333EA" },
-    { name: "ORANGE", hex: "#F97316" }
+    { name: "RED", zh: "红色", hex: "#EF4444" },
+    { name: "BLUE", zh: "蓝色", hex: "#3B82F6" },
+    { name: "GREEN", zh: "绿色", hex: "#22C55E" },
+    { name: "YELLOW", zh: "黄色", hex: "#FACC15" },
+    { name: "PURPLE", zh: "紫色", hex: "#9333EA" },
+    { name: "ORANGE", zh: "橙色", hex: "#F97316" }
   ];
 
   const TOTAL_ROUNDS = 10;
@@ -8472,6 +8516,11 @@ function startColorPanicGame() {
   let timeLeft = 60;
   let countdownInterval = null;
   let gameEnded = false;
+
+  function colorName(name) {
+    const color = COLORS.find(c => c.name === name);
+    return color ? t(color.name, color.zh) : name;
+  }
 
   gameContainer.innerHTML = `
     <div id="color-panic-game" style="
@@ -8522,7 +8571,7 @@ function startColorPanicGame() {
         font-weight:800;
         color:#FACC15;
         margin-bottom:18px;
-      ">HOW TO PLAY</div>
+      ">${t("HOW TO PLAY", "游戏说明")}</div>
 
       <div style="
         font-size:16px;
@@ -8530,10 +8579,16 @@ function startColorPanicGame() {
         margin-bottom:25px;
         color:#E5E7EB;
       ">
-        Look at the color shown in the box.<br>
-        Choose the option with the matching color word.<br><br>
+        ${t(
+          "Look at the color shown in the box.<br>Choose the option with the matching color word.",
+          "观察方块显示的颜色。<br>选择与方块颜色相符的正确选项。"
+        )}
+        <br><br>
         <strong style="color:#FACC15;">
-          IGNORE THE BACKGROUND AND FONT COLORS!
+          ${t(
+            "IGNORE THE BACKGROUND AND FONT COLORS!",
+            "不要被背景颜色和字体颜色误导！"
+          )}
         </strong>
       </div>
 
@@ -8546,7 +8601,7 @@ function startColorPanicGame() {
         font-size:16px;
         font-weight:800;
         cursor:pointer;
-      ">START GAME</button>
+      ">${t("START GAME", "开始游戏")}</button>
     `;
 
     document.getElementById("color-panic-start")
@@ -8606,7 +8661,7 @@ function startColorPanicGame() {
             cursor:pointer;
             overflow-wrap:anywhere;
           "
-        >${option.word}</button>
+        >${colorName(option.word)}</button>
 
         <div style="
           margin-top:7px;
@@ -8625,10 +8680,15 @@ function startColorPanicGame() {
         font-size:15px;
         font-weight:700;
         margin-bottom:18px;
+        gap:8px;
       ">
-        <span>CORRECT ANSWERS: ${correctAnswers} / ${TOTAL_ROUNDS}</span>
+        <span>
+          ${t("CORRECT ANSWERS", "答对题数")}:
+          ${correctAnswers} / ${TOTAL_ROUNDS}
+        </span>
+
         <span id="color-panic-timer" style="color:#FACC15;">
-          TIME LEFT: ${timeLeft}s
+          ${t("TIME LEFT", "剩余时间")}: ${timeLeft}s
         </span>
       </div>
 
@@ -8637,7 +8697,7 @@ function startColorPanicGame() {
         font-size:clamp(22px,5vw,30px);
         font-weight:800;
         margin-bottom:22px;
-      ">WHAT COLOR IS THIS?</div>
+      ">${t("WHAT COLOR IS THIS?", "这是什么颜色？")}</div>
 
       <div style="
         display:flex;
@@ -8678,7 +8738,7 @@ function startColorPanicGame() {
         color:#111;
         font-weight:800;
         cursor:pointer;
-      ">NEXT QUESTION</button>
+      ">${t("NEXT QUESTION", "下一题")}</button>
     `;
 
     content.querySelectorAll(".color-panic-option").forEach(button => {
@@ -8692,11 +8752,12 @@ function startColorPanicGame() {
   }
 
   function handleAnswer(index) {
-    if (answered) return;
+    if (answered || gameEnded) return;
 
     answered = true;
 
     const selected = currentOptions[index];
+
     const correctIndex = currentOptions.findIndex(
       option => option.isCorrect
     );
@@ -8720,69 +8781,75 @@ function startColorPanicGame() {
 
     if (selected.isCorrect) {
       correctAnswers++;
-      feedback.textContent = "CORRECT!";
+
+      feedback.textContent = t("CORRECT!", "答对了！");
       feedback.style.color = "#22C55E";
-   
+
       setTimeout(() => {
         nextQuestion();
       }, 500);
-   
+
     } else {
-      feedback.textContent = "WRONG! ANSWER: " + currentTarget.name;
+      feedback.textContent =
+        t("WRONG! ANSWER: ", "答错了！正确答案：") +
+        colorName(currentTarget.name);
+
       feedback.style.color = "#EF4444";
-   
+
       setTimeout(() => {
         nextQuestion();
       }, 2000);
     }
   }
 
-function startCountdown() {
-  clearInterval(countdownInterval);
+  function startCountdown() {
+    clearInterval(countdownInterval);
 
-  countdownInterval = setInterval(() => {
-    timeLeft--;
+    countdownInterval = setInterval(() => {
+      timeLeft--;
 
-    const timer = document.getElementById("color-panic-timer");
+      const timer = document.getElementById("color-panic-timer");
 
-    if (timer) {
-      timer.textContent = "TIME LEFT: " + timeLeft + "s";
+      if (timer) {
+        timer.textContent =
+          `${t("TIME LEFT", "剩余时间")}: ${timeLeft}s`;
 
-      if (timeLeft <= 10) {
-        timer.style.color = "#EF4444";
+        if (timeLeft <= 10) {
+          timer.style.color = "#EF4444";
+        }
       }
+
+      if (timeLeft <= 0) {
+        endGame();
+      }
+    }, 1000);
+  }
+
+  function endGame() {
+    if (gameEnded) return;
+
+    gameEnded = true;
+    answered = true;
+
+    clearInterval(countdownInterval);
+
+    renderResults();
+  }
+
+  function nextQuestion() {
+    if (gameEnded) return;
+
+    currentRound++;
+
+    if (correctAnswers >= TOTAL_ROUNDS) {
+      gameEnded = true;
+      clearInterval(countdownInterval);
+      renderResults();
+    } else {
+      answered = false;
+      renderQuestion();
     }
-
-    if (timeLeft <= 0) {
-      endGame();
-    }
-  }, 1000);
-}
-
-function endGame() {
-  if (gameEnded) return;
-
-  gameEnded = true;
-  answered = true;
-
-  clearInterval(countdownInterval);
-  renderResults();
-}
-
-   function nextQuestion() {
-     if (gameEnded) return;
-   
-     currentRound++;
-   
-     if (correctAnswers >= TOTAL_ROUNDS) {
-       gameEnded = true;
-       clearInterval(countdownInterval);
-       renderResults();
-     } else {
-       answered = false;
-       renderQuestion();
-     }
-   }
+  }
 
   function renderResults() {
     content.innerHTML = `
@@ -8791,19 +8858,25 @@ function endGame() {
         font-weight:800;
         color:#FACC15;
         margin-bottom:20px;
-      ">GAME COMPLETED!</div>
+      ">${t("GAME COMPLETED!", "挑战结束！")}</div>
 
       <div style="
         font-size:18px;
         margin-bottom:12px;
-      ">You completed all ${TOTAL_ROUNDS} questions.</div>
+      ">${t(
+        `You completed all ${TOTAL_ROUNDS} questions.`,
+        `你完成了全部${TOTAL_ROUNDS}道题目。`
+      )}</div>
 
       <div style="
         font-size:30px;
         font-weight:800;
         color:#22C55E;
         margin-bottom:25px;
-      ">${correctAnswers} / ${TOTAL_ROUNDS} CORRECT</div>
+      ">
+        ${correctAnswers} / ${TOTAL_ROUNDS}
+        ${t("CORRECT", "题答对")}
+      </div>
 
       <button id="color-panic-restart" style="
         padding:14px 30px;
@@ -8813,7 +8886,7 @@ function endGame() {
         color:#111;
         font-weight:800;
         cursor:pointer;
-      ">PLAY AGAIN</button>
+      ">${t("PLAY AGAIN", "再玩一次")}</button>
     `;
 
     document.getElementById("color-panic-restart")
@@ -8824,87 +8897,101 @@ function endGame() {
       });
   }
 
-   function startRounds() {
-     clearInterval(countdownInterval);
-   
-     currentRound = 0;
-     correctAnswers = 0;
-     answered = false;
-     timeLeft = 60;
-     gameEnded = false;
-   
-     renderQuestion();
-     startCountdown();
-   }
-   
+  function startRounds() {
+    clearInterval(countdownInterval);
+
+    currentRound = 0;
+    correctAnswers = 0;
+    answered = false;
+    timeLeft = 60;
+    gameEnded = false;
+
+    renderQuestion();
+    startCountdown();
+  }
+
   renderStartScreen();
 }
 
-
+// ========================================
+// OPERATION DISARM
+// ========================================
 function startOperationDisarmGame() {
 
   const gameContainer = document.getElementById("challenge-game-container");
   if (!gameContainer) return;
 
+  const lang = document.body.dataset.language || "en";
+  const t = (en, zh) => lang === "en" ? en : zh;
+
   const puzzles = [
     {
       clues: [
-        "RED must appear before GREEN.",
-        "YELLOW must appear immediately after RED.",
-        "GREEN must appear immediately before PURPLE.",
-        "ORANGE must appear immediately after PURPLE.",
-        "BLUE must be in the last position.",
-        "ORANGE must appear before BLUE."
+        ["RED must appear before GREEN.", "红色必须排在绿色之前。"],
+        ["YELLOW must appear immediately after RED.", "黄色必须紧接在红色之后。"],
+        ["GREEN must appear immediately before PURPLE.", "绿色必须紧接在紫色之前。"],
+        ["ORANGE must appear immediately after PURPLE.", "橙色必须紧接在紫色之后。"],
+        ["BLUE must be in the last position.", "蓝色必须排在最后一个位置。"],
+        ["ORANGE must appear before BLUE.", "橙色必须排在蓝色之前。"]
       ],
       answer: ["RED", "YELLOW", "GREEN", "PURPLE", "ORANGE", "BLUE"]
     },
     {
       clues: [
-        "ORANGE must appear immediately after BLUE.",
-        "PURPLE must appear immediately after RED.",
-        "GREEN must appear immediately after YELLOW.",
-        "ORANGE must appear before RED.",
-        "PURPLE must appear before YELLOW.",
-        "BLUE must be in the first position."
+        ["ORANGE must appear immediately after BLUE.", "橙色必须紧接在蓝色之后。"],
+        ["PURPLE must appear immediately after RED.", "紫色必须紧接在红色之后。"],
+        ["GREEN must appear immediately after YELLOW.", "绿色必须紧接在黄色之后。"],
+        ["ORANGE must appear before RED.", "橙色必须排在红色之前。"],
+        ["PURPLE must appear before YELLOW.", "紫色必须排在黄色之前。"],
+        ["BLUE must be in the first position.", "蓝色必须排在第一个位置。"]
       ],
       answer: ["BLUE", "ORANGE", "RED", "PURPLE", "YELLOW", "GREEN"]
     },
     {
       clues: [
-        "PURPLE must appear immediately after GREEN.",
-        "YELLOW must appear immediately after BLUE.",
-        "RED must appear immediately after ORANGE.",
-        "PURPLE must appear before BLUE.",
-        "YELLOW must appear before ORANGE.",
-        "GREEN must be in the first position."
+        ["PURPLE must appear immediately after GREEN.", "紫色必须紧接在绿色之后。"],
+        ["YELLOW must appear immediately after BLUE.", "黄色必须紧接在蓝色之后。"],
+        ["RED must appear immediately after ORANGE.", "红色必须紧接在橙色之后。"],
+        ["PURPLE must appear before BLUE.", "紫色必须排在蓝色之前。"],
+        ["YELLOW must appear before ORANGE.", "黄色必须排在橙色之前。"],
+        ["GREEN must be in the first position.", "绿色必须排在第一个位置。"]
       ],
       answer: ["GREEN", "PURPLE", "BLUE", "YELLOW", "ORANGE", "RED"]
     },
     {
       clues: [
-        "ORANGE must appear immediately after YELLOW.",
-        "RED must appear immediately after GREEN.",
-        "PURPLE must appear immediately after BLUE.",
-        "ORANGE must appear before GREEN.",
-        "RED must appear before BLUE.",
-        "YELLOW must be in the first position."
+        ["ORANGE must appear immediately after YELLOW.", "橙色必须紧接在黄色之后。"],
+        ["RED must appear immediately after GREEN.", "红色必须紧接在绿色之后。"],
+        ["PURPLE must appear immediately after BLUE.", "紫色必须紧接在蓝色之后。"],
+        ["ORANGE must appear before GREEN.", "橙色必须排在绿色之前。"],
+        ["RED must appear before BLUE.", "红色必须排在蓝色之前。"],
+        ["YELLOW must be in the first position.", "黄色必须排在第一个位置。"]
       ],
       answer: ["YELLOW", "ORANGE", "GREEN", "RED", "BLUE", "PURPLE"]
     },
     {
       clues: [
-        "BLUE must appear immediately after PURPLE.",
-        "ORANGE must appear immediately after YELLOW.",
-        "GREEN must appear immediately after RED.",
-        "BLUE must appear before YELLOW.",
-        "ORANGE must appear before RED.",
-        "PURPLE must be in the first position."
+        ["BLUE must appear immediately after PURPLE.", "蓝色必须紧接在紫色之后。"],
+        ["ORANGE must appear immediately after YELLOW.", "橙色必须紧接在黄色之后。"],
+        ["GREEN must appear immediately after RED.", "绿色必须紧接在红色之后。"],
+        ["BLUE must appear before YELLOW.", "蓝色必须排在黄色之前。"],
+        ["ORANGE must appear before RED.", "橙色必须排在红色之前。"],
+        ["PURPLE must be in the first position.", "紫色必须排在第一个位置。"]
       ],
       answer: ["PURPLE", "BLUE", "YELLOW", "ORANGE", "RED", "GREEN"]
     }
   ];
 
   const colors = ["RED", "BLUE", "GREEN", "YELLOW", "PURPLE", "ORANGE"];
+
+  const colorNames = {
+    RED: ["RED", "红色"],
+    BLUE: ["BLUE", "蓝色"],
+    GREEN: ["GREEN", "绿色"],
+    YELLOW: ["YELLOW", "黄色"],
+    PURPLE: ["PURPLE", "紫色"],
+    ORANGE: ["ORANGE", "橙色"]
+  };
 
   const colorHex = {
     RED: "#a92732",
@@ -8914,6 +9001,8 @@ function startOperationDisarmGame() {
     PURPLE: "#70449f",
     ORANGE: "#c96525"
   };
+
+  const colorName = color => colorNames[color][lang === "en" ? 0 : 1];
 
   let selected = [];
   let currentPuzzle = null;
@@ -9105,50 +9194,53 @@ function startOperationDisarmGame() {
 
     <div class="disarm-app">
       <div class="disarm-title">OPERATION: DISARM</div>
-      <div class="disarm-sub">THINK TOGETHER. ACT AS ONE.</div>
+      <div class="disarm-sub">${t("THINK TOGETHER. ACT AS ONE.", "团队思考，协力行动。")}</div>
       <div class="disarm-rule"></div>
 
       <div id="disarm-intro">
         <p class="disarm-intro">
-          Study the six clues, discuss the logic as a team,
-          and enter the correct six-colour sequence before
-          the countdown ends.
+          ${t(
+            "Study the six clues, discuss the logic as a team, and enter the correct six-colour sequence before the countdown ends.",
+            "仔细研究六条线索，与队友一起推理，并在倒计时结束前输入正确的六色顺序。"
+          )}
         </p>
 
         <div class="disarm-stats">
-          <span class="disarm-pill">TEAM SIZE <b class="disarm-gold">3–6</b></span>
-          <span class="disarm-pill">TIME LIMIT <b class="disarm-gold">120 SECONDS</b></span>
-          <span class="disarm-pill">6 COLOURS</span>
-          <span class="disarm-pill">5 LOGIC SETS</span>
+          <span class="disarm-pill">${t("TEAM SIZE", "团队人数")} <b class="disarm-gold">3–6</b></span>
+          <span class="disarm-pill">${t("TIME LIMIT", "限时")} <b class="disarm-gold">120 ${t("SECONDS", "秒")}</b></span>
+          <span class="disarm-pill">${t("6 COLOURS", "6种颜色")}</span>
+          <span class="disarm-pill">${t("5 LOGIC SETS", "5组逻辑题")}</span>
         </div>
 
         <button class="disarm-primary" id="disarm-start">
-          START OPERATION
+          ${t("START OPERATION", "开始任务")}
         </button>
 
         <p class="disarm-note">
-          All team members can discuss the clues together.
-          Incorrect answers can be retried.
+          ${t(
+            "All team members can discuss the clues together. Incorrect answers can be retried.",
+            "所有队员都可以一起讨论线索。答错后仍可重新尝试。"
+          )}
         </p>
       </div>
 
       <div id="disarm-game" class="disarm-hidden">
         <div class="disarm-topbar">
-          <div>DISARM PROTOCOL</div>
+          <div>${t("DISARM PROTOCOL", "拆弹程序")}</div>
           <div class="disarm-timer" id="disarm-timer">02:00</div>
         </div>
 
         <div class="disarm-meta">
-          ONE LOGIC SET • UNLIMITED RETRIES
+          ${t("ONE LOGIC SET • UNLIMITED RETRIES", "一组逻辑题 • 无限次尝试")}
         </div>
 
         <div class="disarm-section-title">
-          MISSION INTEL — SIX LOGIC CLUES
+          ${t("MISSION INTEL — SIX LOGIC CLUES", "任务情报 — 六条逻辑线索")}
         </div>
         <div class="disarm-clues" id="disarm-clues"></div>
 
         <div class="disarm-section-title">
-          ENTER THE SEQUENCE — SELECT COLOURS IN ORDER
+          ${t("ENTER THE SEQUENCE — SELECT COLOURS IN ORDER", "输入颜色顺序 — 按正确次序选择")}
         </div>
         <div class="disarm-sequence" id="disarm-sequence"></div>
 
@@ -9164,12 +9256,14 @@ function startOperationDisarmGame() {
         <div class="disarm-feedback" id="disarm-feedback"></div>
 
         <button class="disarm-secondary" id="disarm-reset">
-          CLEAR SEQUENCE
+          ${t("CLEAR SEQUENCE", "清除顺序")}
         </button>
 
         <p class="disarm-note">
-          Incorrect answers will not change the clues.
-          The timer continues running.
+          ${t(
+            "Incorrect answers will not change the clues. The timer continues running.",
+            "答错不会更换线索，倒计时仍会继续。"
+          )}
         </p>
       </div>
 
@@ -9177,7 +9271,7 @@ function startOperationDisarmGame() {
         <h2 id="disarm-result-title"></h2>
         <p id="disarm-result-text"></p>
         <button class="disarm-primary" id="disarm-again">
-          PLAY AGAIN
+          ${t("PLAY AGAIN", "再玩一次")}
         </button>
       </div>
     </div>
@@ -9193,6 +9287,10 @@ function startOperationDisarmGame() {
   const sequenceHost = get("disarm-sequence");
   const feedback = get("disarm-feedback");
   const colorButtons = [...gameContainer.querySelectorAll(".disarm-color")];
+
+  colorButtons.forEach(button => {
+    button.textContent = colorName(button.dataset.color);
+  });
 
   function showScreen(screen) {
     intro.classList.add("disarm-hidden");
@@ -9215,7 +9313,7 @@ function startOperationDisarmGame() {
     slots.forEach((slot, index) => {
       const value = selected[index];
 
-      slot.textContent = value || String(index + 1).padStart(2, "0");
+      slot.textContent = value ? colorName(value) : String(index + 1).padStart(2, "0");
       slot.style.background = value ? colorHex[value] : "transparent";
       slot.style.borderStyle = value ? "solid" : "dashed";
       slot.style.borderColor = value ? "transparent" : "#64748b";
@@ -9235,7 +9333,7 @@ function startOperationDisarmGame() {
     currentPuzzle.clues.forEach((clue, index) => {
       const item = document.createElement("div");
       item.className = "disarm-clue";
-      item.textContent = `${String(index + 1).padStart(2, "0")}. ${clue}`;
+      item.textContent = `${String(index + 1).padStart(2, "0")}. ${clue[lang === "en" ? 0 : 1]}`;
       cluesHost.appendChild(item);
     });
 
@@ -9259,13 +9357,17 @@ function startOperationDisarmGame() {
     clearInterval(timerInterval);
 
     if (success) {
-      get("disarm-result-title").textContent = "CHALLENGE COMPLETED!";
-      get("disarm-result-text").textContent =
-        `Protocol accepted. Your team disarmed the bomb in ${attempts} attempt(s).`;
+      get("disarm-result-title").textContent = t("CHALLENGE COMPLETED!", "挑战完成！");
+      get("disarm-result-text").textContent = t(
+        `Protocol accepted. Your team disarmed the bomb in ${attempts} attempt(s).`,
+        `程序确认通过！你们的团队成功拆弹，共尝试了 ${attempts} 次。`
+      );
     } else {
-      get("disarm-result-title").textContent = "TIME'S UP!";
-      get("disarm-result-text").textContent =
-        "Your team ran out of time. The operation was unsuccessful.";
+      get("disarm-result-title").textContent = t("TIME'S UP!", "时间到！");
+      get("disarm-result-text").textContent = t(
+        "Your team ran out of time. The operation was unsuccessful.",
+        "你们的团队未能在时限内完成任务。行动失败。"
+      );
     }
 
     showScreen(result);
@@ -9319,17 +9421,19 @@ function startOperationDisarmGame() {
       return;
     }
 
-    feedback.textContent = "INCORRECT — TRY AGAIN!";
+    feedback.textContent = t("INCORRECT — TRY AGAIN!", "答案错误 — 请再试一次！");
     feedback.style.color = "#ff8585";
 
-    // Same puzzle remains. Only clear the selected sequence.
     colorButtons.forEach(button => button.disabled = true);
 
     setTimeout(() => {
       if (finished) return;
 
       selected = [];
-      feedback.textContent = "THE LOGIC SET REMAINS THE SAME. TRY AGAIN!";
+      feedback.textContent = t(
+        "THE LOGIC SET REMAINS THE SAME. TRY AGAIN!",
+        "线索保持不变，请重新尝试！"
+      );
       feedback.style.color = "#f4d98b";
 
       updateSequence();
@@ -9369,217 +9473,6 @@ function startOperationDisarmGame() {
 // ========================================
 // IMPROV THEATRE
 // ========================================
-
-function startImprovTheatre() {
-
-    const gameContainer = document.getElementById("challenge-game-container");
-    if (!gameContainer) return;
-
-    const lang = document.body.dataset.language || "en";
-
-    // EXPRESSION METHODS
-    const methods = [
-        { en: "😂 HAPPY MODE", zh: "😂 开心模式 — 笑着表达" },
-        { en: "😐 COLD MODE", zh: "😐 冷漠模式 — 面无表情地表达" },
-        { en: "🕺 BODY MODE", zh: "🕺 肢体模式 — 只能用肢体动作表达" },
-        { en: "😭 CRYING MODE", zh: "😭 哭泣模式 — 哭着表达" },
-        { en: "🤐 MOUTH ONLY", zh: "🤐 嘴巴模式 — 只能用嘴巴表达，全身不能动" }
-    ];
-
-    // FOUR FIXED SCRIPTS
-    const scripts = {
-        3: {
-            title: "A. THE MISSING DIAMOND",
-            zh: "A. 失踪的钻石",
-            roles: [
-                {
-                    role: "Detective",
-                    dialogue: [
-                        "Nobody move! A diamond has disappeared! Who was near the table just now? Don't try to lie to me!",
-                        "A MONKEY?! You expect me to believe that a monkey stole a diamond?"
-                    ]
-                },
-                {
-                    role: "Diamond Owner",
-                    dialogue: [
-                        "It was right here! I only turned around for five minutes! That diamond is worth millions!",
-                        "Wait a minute... I found it! It's inside my pocket!"
-                    ]
-                },
-                {
-                    role: "Butler",
-                    dialogue: [
-                        "Sir, I saw something strange near the window. A monkey was holding something shiny!",
-                        "Congratulations, sir! You've successfully stolen your own diamond!"
-                    ]
-                }
-            ]
-        },
-
-        4: {
-            title: "B. THE RUNAWAY BRIDE",
-            zh: "B. 逃跑的新娘",
-            roles: [
-                {
-                    role: "Bride",
-                    dialogue: [
-                        "I can't do this! I want to cancel the wedding!",
-                        "I'm not running away because of him. I just remembered... I forgot to invite my mother!"
-                    ]
-                },
-                {
-                    role: "Groom",
-                    dialogue: [
-                        "What?! But I've already paid for everything! Even the wedding cake!",
-                        "WHAT?! She's standing right behind you!"
-                    ]
-                },
-                {
-                    role: "Best Man",
-                    dialogue: [
-                        "Don't panic! Maybe she's just nervous. Should I bring her some food?"
-                    ]
-                },
-                {
-                    role: "Wedding Planner",
-                    dialogue: [
-                        "Forget the food! The guests are waiting, and the cake is melting!"
-                    ]
-                }
-            ]
-        },
-
-        5: {
-            title: "C. THE GREAT DURIAN DISASTER",
-            zh: "C. 榴莲大灾难",
-            roles: [
-                {
-                    role: "Durian Seller",
-                    dialogue: [
-                        "HELP! My biggest durian is missing! Someone must have stolen it!",
-                        "FREE GIFT?! That's a RM500 durian!"
-                    ]
-                },
-                {
-                    role: "Tourist",
-                    dialogue: [
-                        "I didn't steal anything! I was just taking a selfie with it!"
-                    ]
-                },
-                {
-                    role: "Policeman",
-                    dialogue: [
-                        "Everybody stay calm! Nobody leaves until I find that durian!"
-                    ]
-                },
-                {
-                    role: "Chef",
-                    dialogue: [
-                        "Wait! I saw something rolling towards my kitchen. I thought it was a football!"
-                    ]
-                },
-                {
-                    role: "Old Lady",
-                    dialogue: [
-                        "Stop shouting! I took it home because I thought it was a free gift!"
-                    ]
-                }
-            ]
-        },
-
-        6: {
-            title: "D. THE HAUNTED HOTEL",
-            zh: "D. 闹鬼酒店",
-            roles: [
-                {
-                    role: "Hotel Manager",
-                    dialogue: [
-                        "Why is everyone screaming? This is a five-star hotel!"
-                    ]
-                },
-                {
-                    role: "Tourist",
-                    dialogue: [
-                        "There's a ghost in my room! It was standing beside my bed!"
-                    ]
-                },
-                {
-                    role: "Receptionist",
-                    dialogue: [
-                        "That's impossible! We don't have any ghosts. At least, not according to our records!"
-                    ]
-                },
-                {
-                    role: "Housekeeper",
-                    dialogue: [
-                        "Actually, I heard someone singing in that room last night. It was a very terrible voice!"
-                    ]
-                },
-                {
-                    role: "Ghost",
-                    dialogue: [
-                        "Excuse me! I'm not haunting anyone! I'm just looking for the bathroom!",
-                        "Because I used to work here... 100 years ago!"
-                    ]
-                },
-                {
-                    role: "Security Guard",
-                    dialogue: [
-                        "Wait a minute! Why are you wearing our hotel uniform?!"
-                    ]
-                }
-            ]
-        }
-    };
-
-    // PLAYER SELECTION SCREEN
-    gameContainer.innerHTML = `
-        <div style="max-width:700px;margin:20px auto;padding:20px;text-align:center;">
-
-            <h2 style="font-size:28px;font-weight:900;">
-                IMPROV THEATRE
-            </h2>
-
-            <p>
-                ${lang === "en"
-                    ? "Choose the number of players in your team."
-                    : "请选择参与游戏的人数。"}
-            </p>
-
-            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:25px 0;">
-
-                ${[3,4,5,6].map(n => `
-                    <button
-                        onclick="loadImprovTheatreScript(${n})"
-                        style="padding:20px;border-radius:12px;border:none;background:#17243d;color:white;font-size:20px;font-weight:bold;cursor:pointer;">
-                        ${n} PLAYERS
-                    </button>
-                `).join("")}
-
-            </div>
-
-            <div style="font-size:13px;opacity:.75;">
-                ${lang === "en"
-                    ? "Choose carefully. Your team will receive a matching script!"
-                    : "系统将根据人数自动匹配对应剧本！"}
-            </div>
-
-        </div>
-    `;
-
-    // SAVE DATA FOR SCRIPT SELECTION
-    window.improvTheatreData = {
-        scripts: scripts,
-        methods: methods,
-        lang: lang
-    };
-}
-
-
-// ========================================
-// LOAD MATCHED SCRIPT
-// ========================================
-
 function loadImprovTheatreScript(playerCount) {
 
     const data = window.improvTheatreData;
@@ -9591,79 +9484,391 @@ function loadImprovTheatreScript(playerCount) {
     const gameContainer = document.getElementById("challenge-game-container");
     if (!gameContainer) return;
 
-    // RANDOMLY ASSIGN EXPRESSION METHODS
-    // Repeated methods are allowed.
-    const players = script.roles.map((player, index) => {
+    const isEN = data.lang === "en";
+    const t = (en, zh) => isEN ? en : zh;
+
+    // Each player draws independently.
+    // Duplicate expression methods are allowed.
+    const players = script.roles.map(player => ({
+        role: player.role,
+        zhRole: player.zhRole,
+        dialogue: player.dialogue,
+        zhDialogue: player.zhDialogue,
+        method: null
+    }));
+
+    let currentPlayerIndex = 0;
+
+    // STEP 1: Individual draw screen
+    function showDrawScreen() {
+
+        if (currentPlayerIndex >= players.length) {
+            showDrawResults();
+            return;
+        }
+
+        const player = players[currentPlayerIndex];
+
+        gameContainer.innerHTML = `
+            <div style="max-width:700px;margin:20px auto;padding:20px;
+                text-align:center;color:white;">
+
+                <h2 style="font-size:26px;">
+                    ${t("DRAW YOUR EXPRESSION!", "抽出你的表达方式！")}
+                </h2>
+
+                <p style="opacity:.8;">
+                    ${t(
+                        "Each player must draw their own expression.",
+                        "每位玩家必须亲自抽出自己的表达方式。"
+                    )}
+                </p>
+
+                <div style="background:#17243d;padding:25px;
+                    border-radius:14px;margin:25px 0;">
+
+                    <div style="font-size:18px;color:#d4af37;font-weight:bold;">
+                        ${t("PLAYER", "玩家")} ${currentPlayerIndex + 1} / ${playerCount}
+                    </div>
+
+                    <h2 style="font-size:24px;margin:15px 0;">
+                        ${isEN ? player.role : player.zhRole}
+                    </h2>
+
+                    <div id="improv-draw-result"
+                        style="min-height:90px;display:flex;
+                        align-items:center;justify-content:center;
+                        font-size:22px;font-weight:900;
+                        color:#d4af37;padding:15px;">
+
+                        ${t("READY TO DRAW?", "准备好抽签了吗？")}
+                    </div>
+
+                    <button id="improv-draw-button"
+                        style="padding:15px 35px;border:0;
+                        border-radius:10px;background:#d4af37;
+                        color:#111;font-size:18px;
+                        font-weight:900;cursor:pointer;">
+
+                        ${t("DRAW NOW!", "立即抽签！")}
+                    </button>
+
+                </div>
+
+                <div style="opacity:.7;font-size:14px;">
+                    ${t(
+                        "Pass the turn to the next player after drawing.",
+                        "抽签完成后，请把机会交给下一位玩家。"
+                    )}
+                </div>
+
+            </div>
+        `;
+
+        document.getElementById("improv-draw-button")
+            .addEventListener("click", drawMethod);
+    }
+
+    // STEP 2: Draw one expression
+    function drawMethod() {
+
+        const button = document.getElementById("improv-draw-button");
+        const result = document.getElementById("improv-draw-result");
+
+        if (!button || !result) return;
+
+        button.disabled = true;
 
         const methodIndex = Math.floor(
             Math.random() * data.methods.length
         );
 
-        return {
-            role: player.role,
-            dialogue: player.dialogue,
-            method: data.methods[methodIndex]
-        };
-    });
+        players[currentPlayerIndex].method =
+            data.methods[methodIndex];
 
-    // DISPLAY SCRIPT
-    gameContainer.innerHTML = `
-        <div style="max-width:750px;margin:20px auto;padding:15px;">
-
-            <h2 style="text-align:center;font-size:26px;">
-                ${script.title}
-            </h2>
-
-            <p style="text-align:center;opacity:.7;">
-                ${playerCount} PLAYERS
-            </p>
-
-            <div style="background:#17243d;color:white;padding:15px;border-radius:12px;margin:20px 0;text-align:center;">
-                <strong>
-                    ${data.lang === "en"
-                        ? "YOUR TEAM'S EXPRESSION METHODS"
-                        : "你们的表达方式"}
-                </strong>
+        result.innerHTML = `
+            <div style="font-size:26px;color:#d4af37;">
+                ${players[currentPlayerIndex].method[data.lang]}
             </div>
+        `;
 
-            ${players.map((player, index) => `
-                <div style="border:1px solid #8885;border-radius:12px;padding:16px;margin-bottom:15px;">
+        button.textContent = t("NEXT PLAYER", "下一位玩家");
 
-                    <h3 style="margin-top:0;">
-                        PLAYER ${index + 1} — ${player.role}
+        button.disabled = false;
+
+        button.onclick = () => {
+            currentPlayerIndex++;
+            showDrawScreen();
+        };
+    }
+
+    // STEP 3: Show results and allow mutual exchanges
+    function showDrawResults() {
+
+        const playerOptions = players.map((player, index) => `
+            <option value="${index}">
+                ${t("Player", "玩家")} ${index + 1}
+                - ${isEN ? player.role : player.zhRole}
+            </option>
+        `).join("");
+
+        gameContainer.innerHTML = `
+            <div style="max-width:750px;margin:20px auto;
+                padding:15px;color:white;">
+
+                <h2 style="text-align:center;font-size:26px;">
+                    ${t("YOUR TEAM'S EXPRESSIONS", "全队抽签结果")}
+                </h2>
+
+                <p style="text-align:center;opacity:.75;">
+                    ${t(
+                        "Everyone has completed their draw!",
+                        "所有玩家都已经完成抽签！"
+                    )}
+                </p>
+
+                <div style="background:#17243d;padding:18px;
+                    border-radius:12px;margin:20px 0;">
+
+                    <h3 style="color:#d4af37;margin-top:0;">
+                        ${t("ORIGINAL DRAW RESULTS", "原始抽签结果")}
                     </h3>
 
-                    <div style="background:#e8b84b22;padding:12px;border-radius:8px;margin-bottom:12px;">
-                        <strong>
-                            ${player.method[data.lang]}
-                        </strong>
+                    <div id="improv-player-results">
+                        ${renderPlayerResults()}
                     </div>
 
-                    <strong>
-                        ${data.lang === "en" ? "YOUR DIALOGUE:" : "你的对白："}
-                    </strong>
+                </div>
 
-                    ${player.dialogue.map(line => `
-                        <p style="line-height:1.6;">
-                            "${line}"
-                        </p>
-                    `).join("")}
+                <div style="background:#17243d;padding:20px;
+                    border-radius:12px;margin:20px 0;">
+
+                    <h3 style="color:#d4af37;margin-top:0;">
+                        ${t("EXCHANGE EXPRESSIONS", "交换表达方式")}
+                    </h3>
+
+                    <p style="line-height:1.6;opacity:.85;">
+                        ${t(
+                            "Choose two teammates who both agree to exchange their expressions.",
+                            "选择两位双方都同意交换表达方式的队友。"
+                        )}
+                    </p>
+
+                    <div style="margin:15px 0;">
+                        <label style="display:block;margin-bottom:8px;">
+                            ${t("FIRST PLAYER", "第一位玩家")}
+                        </label>
+
+                        <select id="improv-swap-player-a"
+                            style="width:100%;padding:12px;
+                            border-radius:8px;font-size:16px;">
+                            ${playerOptions}
+                        </select>
+                    </div>
+
+                    <div style="margin:15px 0;">
+                        <label style="display:block;margin-bottom:8px;">
+                            ${t("SECOND PLAYER", "第二位玩家")}
+                        </label>
+
+                        <select id="improv-swap-player-b"
+                            style="width:100%;padding:12px;
+                            border-radius:8px;font-size:16px;">
+
+                            ${playerOptions.replace(
+                                /<option value="0">/,
+                                '<option value="0" disabled>'
+                            ).replace(
+                                /<option value="1">/,
+                                '<option value="1" selected>'
+                            )}
+                        </select>
+                    </div>
+
+                    <button id="improv-swap-button"
+                        style="width:100%;padding:14px;
+                        border:0;border-radius:9px;
+                        background:#d4af37;color:#111;
+                        font-size:17px;font-weight:900;
+                        cursor:pointer;">
+
+                        ${t("EXCHANGE EXPRESSIONS", "确认交换")}
+                    </button>
+
+                    <div id="improv-swap-message"
+                        style="margin-top:12px;text-align:center;
+                        font-weight:bold;min-height:22px;">
+                    </div>
 
                 </div>
-            `).join("")}
 
-            <div style="background:#17243d;color:white;padding:16px;border-radius:12px;margin-top:20px;line-height:1.7;">
-                <strong>
-                    ${data.lang === "en" ? "GM RECORDING" : "GM 录影安排"}
-                </strong>
-                <p>
-                    ${data.lang === "en"
-                        ? "Inform the GM and confirm before starting. The GM will record the entire performance."
-                        : "开始前请通知 GM 并确认录影安排。GM 将录制整个表演过程。"}
-                </p>
+                <div style="text-align:center;opacity:.8;
+                    font-size:14px;line-height:1.7;margin:20px 0;">
+
+                    ${t(
+                        "Your team may discuss and exchange expressions before the performance. Each exchange must be agreed upon by both players. No redraws or choosing new expressions.",
+                        "正式演出前，团队可以讨论并互换表达方式。每次交换必须获得双方同意。不可以重新抽签，也不可以自行选择新的表达方式。"
+                    )}
+
+                </div>
+
+                <div style="text-align:center;margin-top:25px;">
+
+                    <button id="improv-start-script"
+                        style="padding:16px 40px;border:0;
+                        border-radius:10px;background:#d4af37;
+                        color:#111;font-size:19px;
+                        font-weight:900;cursor:pointer;">
+
+                        ${t(
+                            "CONFIRM & START SCRIPT",
+                            "确认并开始剧本"
+                        )}
+                    </button>
+
+                </div>
+
             </div>
+        `;
 
-        </div>
-    `;
+        document.getElementById("improv-swap-button")
+            .addEventListener("click", exchangeExpressions);
+
+        document.getElementById("improv-start-script")
+            .addEventListener("click", showScript);
+    }
+
+    // Render the current expression assignments
+    function renderPlayerResults() {
+
+        return players.map((player, index) => `
+            <div style="padding:15px;margin-bottom:10px;
+                background:#ffffff12;border-radius:10px;">
+
+                <div style="font-size:16px;opacity:.8;margin-bottom:7px;">
+                    ${t("PLAYER", "玩家")} ${index + 1}
+                    — ${isEN ? player.role : player.zhRole}
+                </div>
+
+                <div style="font-size:22px;font-weight:900;color:#d4af37;">
+                    ${player.method[data.lang]}
+                </div>
+
+            </div>
+        `).join("");
+    }
+
+    // STEP 4: Exchange expressions between two players
+    function exchangeExpressions() {
+
+        const playerA = Number(
+            document.getElementById("improv-swap-player-a").value
+        );
+
+        const playerB = Number(
+            document.getElementById("improv-swap-player-b").value
+        );
+
+        const message = document.getElementById("improv-swap-message");
+
+        if (playerA === playerB) {
+            message.style.color = "#ff7777";
+            message.textContent = t(
+                "Please select two different players.",
+                "请选择两位不同的玩家。"
+            );
+            return;
+        }
+
+        // Swap the actual drawn methods.
+        const tempMethod = players[playerA].method;
+
+        players[playerA].method = players[playerB].method;
+        players[playerB].method = tempMethod;
+
+        // Refresh the displayed assignments.
+        document.getElementById("improv-player-results").innerHTML =
+            renderPlayerResults();
+
+        message.style.color = "#7CFC98";
+        message.textContent = t(
+            "Expressions successfully exchanged!",
+            "表达方式交换成功！"
+        );
+    }
+
+    // STEP 5: Display the final script
+    function showScript() {
+
+        gameContainer.innerHTML = `
+            <div style="max-width:750px;margin:20px auto;
+                padding:15px;color:white;">
+
+                <h2 style="text-align:center;font-size:26px;">
+                    ${isEN ? script.title : script.zh}
+                </h2>
+
+                <p style="text-align:center;opacity:.7;">
+                    ${playerCount} ${t("PLAYERS", "人队伍")}
+                </p>
+
+                <div style="background:#17243d;color:white;
+                    padding:15px;border-radius:12px;
+                    margin:20px 0;text-align:center;">
+
+                    <strong>
+                        ${t(
+                            "FINAL EXPRESSION ASSIGNMENTS",
+                            "最终表达方式分配"
+                        )}
+                    </strong>
+
+                    <p style="font-size:14px;opacity:.8;">
+                        ${t(
+                            "GM: Please check the final expressions with the team.",
+                            "GM：请核对团队最终确认的表达方式。"
+                        )}
+                    </p>
+
+                </div>
+
+                ${players.map((player, index) => `
+                    <div style="border:1px solid #8885;
+                        border-radius:12px;padding:16px;
+                        margin-bottom:15px;">
+
+                        <h3 style="margin-top:0;">
+                            ${t("PLAYER", "玩家")} ${index + 1}
+                            — ${isEN ? player.role : player.zhRole}
+                        </h3>
+
+                        <div style="background:#e8b84b22;
+                            padding:12px;border-radius:8px;
+                            margin-bottom:12px;">
+
+                            <strong>
+                                ${player.method[data.lang]}
+                            </strong>
+
+                        </div>
+
+                        <strong>
+                            ${t("YOUR DIALOGUE:", "你的对白：")}
+                        </strong>
+
+                        ${(isEN ? player.dialogue : player.zhDialogue).map(line => `
+                            <p style="line-height:1.6;">
+                                "${line}"
+                            </p>
+                        `).join("")}
+
+                    </div>
+                `).join("")}
+
+            </div>
+        `;
+    }
+
+    // Start the first player's draw
+    showDrawScreen();
 }
-
