@@ -3658,7 +3658,6 @@ const normalChallenges = [
       zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，并录制跳绳挑战过程，以确认队伍完成任务。本挑战涉及体力活动，请量力而为，如感到不适，请停止挑战。"
     }
   },
-
   {
     id: "growing-up-together",
     en: "Growing Up Together",
@@ -3726,7 +3725,6 @@ const normalChallenges = [
       zh: "重要提醒：游戏管理员（GM）将负责拍摄指定团队照片，以确认队伍完成任务。"
     }
   },
-
   {
     id: "sole-mates",
     en: "Sole Mates",
@@ -3745,7 +3743,6 @@ const normalChallenges = [
     },
     image: "https://drive.google.com/thumbnail?id=1Y38syR9HryEBGqj_Qnh_Pse4TxtUvvTb&sz=w1000"
   },
-
   {
     id: "reel-to-real",
     en: "Reel to Real",
@@ -3769,7 +3766,6 @@ const normalChallenges = [
       zh: "重要提醒：游戏管理员（GM）将录制团队表演，以确认任务完成。队伍可以自由选择任何热门舞蹈，发挥创意，尽情享受表演的乐趣！请根据自身身体状况参与，如感到不适，请停止挑战。"
     }
   },
-
   {
     id: "mingle-around",
     en: "Mingle Around",
@@ -3791,7 +3787,6 @@ const normalChallenges = [
       zh: "重要提醒：游戏管理员（GM）将录制团队挑战过程，作为完成任务的确认依据。此录像属于活动的正式流程。"
     }
   },
-
   {
     id: "five-foot-way-shuffle",
     en: "The Five-Foot Way Shuffle",
@@ -3813,7 +3808,6 @@ const normalChallenges = [
       zh: "重要提醒：队伍可以自由选择曳步舞动作组合。初学者可以使用简化版步法。游戏管理员（GM）将录制表演视频，以确认任务完成。请根据自身身体状况参与，如感到不适，请停止挑战。"
     }
   },
-
   {
     id: "resting-tiger",
     en: "Tiger's Pounce",
@@ -3833,7 +3827,6 @@ const normalChallenges = [
       zh: "重要提醒：游戏管理员（GM）将录制团队完成5次同步深蹲跳的过程，以确认任务完成。本挑战涉及体力活动，请量力而为，如感到不适，请立即停止。"
     }
   },
-
   {
     id: "penang-history-gallery",
     en: "Penang History Gallery",
@@ -3867,7 +3860,6 @@ const normalChallenges = [
       zh: "重要提醒：三个关键词必须全部放置正确，才能解锁博物馆介绍。游戏管理员（GM）将录制视频，作为队伍成功完成挑战的证明。"
     }
   },
-
   {
     id: "memory-relay",
     en: "The Memory Relay",
@@ -4383,47 +4375,68 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
          }
       },
       {
-        id: "starting-point-3",
-        en: "Fate Unlock (MOTAC Starting Point)",
-        zh: "命运的开启(马来西亚旅游、艺术及文化部起始点)",
-        instructions: {
-          en: ["Unlock your fate and complete the mystery missions."],
-          zh: ["开启你的命运，完成神秘任务。"]
-        },
-        important: {
-          en: "IMPORTANT: All team members must work together to complete the mystery missions.",
-          zh: "重要提醒：所有队员必须齐心协力，完成神秘任务。"
-        }
-    },
-    {
-      id: "animal-sound-challenge",
-      en: "Animal Sound Challenge",
-      zh: "动物声音大挑战",
-      instructions: {
-        en: [
-          "Select one team member to be the Sound Performer.",
-          "The Sound Performer will randomly draw an animal and imitate its sound.",
-          "The rest of the team must work together to guess the animal.",
-          "Only animal sounds are allowed. Gestures, body movements, speaking and verbal hints are strictly prohibited.",
-          "Your team may skip an animal and draw the next one. Skipped animals will not appear again.",
-          "Each correct answer earns 1 point.",
-          "Correctly identify 8 animals to complete the challenge."
-        ],
-        zh: [
-          "选出一名队员担任声音模仿者。",
-          "声音模仿者将随机抽取一种动物，并模仿该动物的声音。",
-          "其他队员必须一起合作，猜出正确的动物。",
-          "只能模仿动物声音，严禁使用手势、身体动作、说话或口头提示。",
-          "队伍可以选择跳过当前动物，继续抽取下一种。跳过的动物不会再次出现。",
-          "每答对一种动物，即可获得 1 分。",
-          "成功答对 8 种动物即可完成挑战。"
-        ]
-      },
-      important: {
-        en: "IMPORTANT: Only the Sound Performer may view the animal name. Keep the answer hidden from the rest of the team.",
-        zh: "重要提醒：只有声音模仿者可以查看动物名称，必须确保其他队员看不到答案。"
-      }
+     id: "dont-blink",
+     en: "DON'T BLINK!",
+     zh: "别眨眼！",
+     instructions: {
+       en: [
+         "Watch the green ball carefully. You have only 3 seconds to memorize its position.",
+         "The green ball will turn red, and all 10 balls will move and bounce around for 10 seconds.",
+         "When they stop, select the ball that was originally green."
+       ],
+       zh: [
+         "仔细观察绿色圆球，你只有3秒钟记住它的位置。",
+         "绿色圆球将变成红色，全部10个圆球会移动并互相碰撞，持续10秒。",
+         "当所有圆球停止后，选出原本的绿色圆球。"
+       ]
+     },
+     important: {
+       en: "IMPORTANT: Watch carefully! Once the game starts, all balls will look exactly the same.",
+       zh: "重要提醒：请仔细观察！游戏开始后，所有圆球都会变成相同的颜色。"
+     }
    },
+   {
+     id: "starting-point-3",
+     en: "Fate Unlock (MOTAC Starting Point)",
+     zh: "命运的开启(马来西亚旅游、艺术及文化部起始点)",
+     instructions: {
+       en: ["Unlock your fate and complete the mystery missions."],
+       zh: ["开启你的命运，完成神秘任务。"]
+     },
+     important: {
+       en: "IMPORTANT: All team members must work together to complete the mystery missions.",
+       zh: "重要提醒：所有队员必须齐心协力，完成神秘任务。"
+     }
+  },
+  {
+    id: "animal-sound-challenge",
+    en: "Animal Sound Challenge",
+    zh: "动物声音大挑战",
+    instructions: {
+      en: [
+        "Select one team member to be the Sound Performer.",
+        "The Sound Performer will randomly draw an animal and imitate its sound.",
+        "The rest of the team must work together to guess the animal.",
+        "Only animal sounds are allowed. Gestures, body movements, speaking and verbal hints are strictly prohibited.",
+        "Your team may skip an animal and draw the next one. Skipped animals will not appear again.",
+        "Each correct answer earns 1 point.",
+        "Correctly identify 8 animals to complete the challenge."
+      ],
+      zh: [
+        "选出一名队员担任声音模仿者。",
+        "声音模仿者将随机抽取一种动物，并模仿该动物的声音。",
+        "其他队员必须一起合作，猜出正确的动物。",
+        "只能模仿动物声音，严禁使用手势、身体动作、说话或口头提示。",
+        "队伍可以选择跳过当前动物，继续抽取下一种。跳过的动物不会再次出现。",
+        "每答对一种动物，即可获得 1 分。",
+        "成功答对 8 种动物即可完成挑战。"
+      ]
+    },
+    important: {
+      en: "IMPORTANT: Only the Sound Performer may view the animal name. Keep the answer hidden from the rest of the team.",
+      zh: "重要提醒：只有声音模仿者可以查看动物名称，必须确保其他队员看不到答案。"
+    }
+  },
 ];
 
 // RENDER NORMAL CHALLENGES
@@ -4713,6 +4726,10 @@ function openChallenge(id) {
 // AMAH: START SPOT THE ODD ONES GAME
    if (id === "amah-spot-the-odd-ones") {
      startAmahSpotTheOddOnes();
+   }
+// DON'T BLINK: START GAME
+   if (id === "dont-blink") {
+     startDontBlinkGame();
    }
 }
 
@@ -8035,4 +8052,299 @@ function startAmahSpotTheOddOnes() {
       }
     }, 1000);
   });
+}
+
+// ========================================
+// DON'T BLINK! GAME
+// ========================================
+
+function startDontBlinkGame() {
+  const gameContainer = document.getElementById("challenge-game-container");
+  if (!gameContainer) return;
+
+  // Clear previous game
+  gameContainer.innerHTML = "";
+
+  const BALL_COUNT = 10;
+  const MEMORY_TIME = 3000;
+  const SHUFFLE_TIME = 10000;
+  const BALL_RADIUS = 22;
+
+  let balls = [];
+  let targetBall = null;
+  let animationFrame = null;
+  let gameTimer = null;
+  let gamePhase = "ready";
+  let startTime = 0;
+
+  gameContainer.innerHTML = `
+    <div id="dont-blink-game" style="
+      width:100%;
+      max-width:600px;
+      margin:auto;
+      text-align:center;
+      color:white;
+      font-family:Montserrat,sans-serif;
+    ">
+      <div id="dont-blink-status" style="
+        font-size:20px;
+        font-weight:bold;
+        margin-bottom:12px;
+      ">MEMORIZE THE GREEN BALL!</div>
+
+      <div id="dont-blink-timer" style="
+        font-size:16px;
+        margin-bottom:15px;
+      ">3</div>
+
+      <canvas id="dont-blink-canvas" style="
+        width:100%;
+        display:block;
+        background:#101827;
+        border:2px solid #d4af37;
+        border-radius:14px;
+        touch-action:manipulation;
+      "></canvas>
+
+      <div id="dont-blink-message" style="
+        min-height:45px;
+        margin-top:15px;
+        font-size:16px;
+      ">Watch carefully!</div>
+
+      <button id="dont-blink-restart" style="
+        display:none;
+        margin:15px auto;
+        padding:12px 28px;
+        border:0;
+        border-radius:8px;
+        background:#d4af37;
+        color:#111;
+        font-weight:bold;
+        cursor:pointer;
+      ">PLAY AGAIN</button>
+    </div>
+  `;
+
+  const canvas = document.getElementById("dont-blink-canvas");
+  const ctx = canvas.getContext("2d");
+  const status = document.getElementById("dont-blink-status");
+  const timerDisplay = document.getElementById("dont-blink-timer");
+  const message = document.getElementById("dont-blink-message");
+  const restartButton = document.getElementById("dont-blink-restart");
+
+  const WIDTH = 600;
+  const HEIGHT = 360;
+
+  canvas.width = WIDTH;
+  canvas.height = HEIGHT;
+
+  function random(min, max) {
+    return Math.random() * (max - min) + min;
+  }
+
+  function createBalls() {
+    balls = [];
+
+    const positions = [];
+
+    for (let i = 0; i < BALL_COUNT; i++) {
+      let x, y;
+      let attempts = 0;
+
+      do {
+        x = random(BALL_RADIUS + 5, WIDTH - BALL_RADIUS - 5);
+        y = random(BALL_RADIUS + 5, HEIGHT - BALL_RADIUS - 5);
+        attempts++;
+      } while (
+        positions.some(p =>
+          Math.hypot(p.x - x, p.y - y) < BALL_RADIUS * 2.5
+        ) && attempts < 500
+      );
+
+      positions.push({ x, y });
+    }
+
+    const targetIndex = Math.floor(Math.random() * BALL_COUNT);
+
+    balls = positions.map((position, index) => ({
+      x: position.x,
+      y: position.y,
+      vx: random(-2.5, 2.5),
+      vy: random(-2.5, 2.5),
+      isTarget: index === targetIndex
+    }));
+
+    targetBall = balls[targetIndex];
+  }
+
+  function drawBalls() {
+    ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+    balls.forEach(ball => {
+      ctx.beginPath();
+      ctx.arc(ball.x, ball.y, BALL_RADIUS, 0, Math.PI * 2);
+      ctx.fillStyle =
+        gamePhase === "memorize" && ball.isTarget
+          ? "#20d66b"
+          : "#e53935";
+      ctx.fill();
+
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "rgba(255,255,255,0.8)";
+      ctx.stroke();
+    });
+  }
+
+  function moveBalls() {
+    balls.forEach(ball => {
+      ball.x += ball.vx;
+      ball.y += ball.vy;
+
+      if (ball.x - BALL_RADIUS < 0 || ball.x + BALL_RADIUS > WIDTH) {
+        ball.vx *= -1;
+        ball.x = Math.max(BALL_RADIUS, Math.min(WIDTH - BALL_RADIUS, ball.x));
+      }
+
+      if (ball.y - BALL_RADIUS < 0 || ball.y + BALL_RADIUS > HEIGHT) {
+        ball.vy *= -1;
+        ball.y = Math.max(BALL_RADIUS, Math.min(HEIGHT - BALL_RADIUS, ball.y));
+      }
+    });
+
+    // Ball-to-ball collision detection
+    for (let i = 0; i < balls.length; i++) {
+      for (let j = i + 1; j < balls.length; j++) {
+        const a = balls[i];
+        const b = balls[j];
+
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const distance = Math.hypot(dx, dy);
+        const minDistance = BALL_RADIUS * 2;
+
+        if (distance < minDistance && distance > 0) {
+          const nx = dx / distance;
+          const ny = dy / distance;
+
+          const relativeVelocity =
+            (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+
+          if (relativeVelocity < 0) {
+            const impulse = relativeVelocity;
+
+            a.vx += impulse * nx;
+            a.vy += impulse * ny;
+            b.vx -= impulse * nx;
+            b.vy -= impulse * ny;
+          }
+
+          const overlap = minDistance - distance;
+          a.x -= nx * overlap / 2;
+          a.y -= ny * overlap / 2;
+          b.x += nx * overlap / 2;
+          b.y += ny * overlap / 2;
+        }
+      }
+    }
+  }
+
+  function animate() {
+    if (gamePhase !== "moving") return;
+
+    moveBalls();
+    drawBalls();
+
+    const elapsed = Date.now() - startTime;
+    const remaining = Math.max(0, SHUFFLE_TIME - elapsed);
+
+    timerDisplay.textContent =
+      `MOVING: ${(remaining / 1000).toFixed(1)}s`;
+
+    if (remaining <= 0) {
+      stopGame();
+      return;
+    }
+
+    animationFrame = requestAnimationFrame(animate);
+  }
+
+  function stopGame() {
+    gamePhase = "select";
+    cancelAnimationFrame(animationFrame);
+
+    status.textContent = "CHOOSE THE ORIGINAL GREEN BALL!";
+    timerDisplay.textContent = "SELECT NOW";
+    message.textContent = "Which ball was originally green?";
+  }
+
+  function handleSelection(event) {
+    if (gamePhase !== "select") return;
+
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = WIDTH / rect.width;
+    const scaleY = HEIGHT / rect.height;
+
+    const x = (event.clientX - rect.left) * scaleX;
+    const y = (event.clientY - rect.top) * scaleY;
+
+    const selectedBall = balls.find(ball =>
+      Math.hypot(ball.x - x, ball.y - y) <= BALL_RADIUS + 8
+    );
+
+    if (!selectedBall) return;
+
+    gamePhase = "finished";
+
+    if (selectedBall.isTarget) {
+      status.textContent = "CORRECT!";
+      message.textContent = "Excellent memory!";
+    } else {
+      status.textContent = "WRONG!";
+      message.textContent = "The original green ball was somewhere else.";
+    }
+
+    restartButton.style.display = "block";
+  }
+
+  function beginGame() {
+    cancelAnimationFrame(animationFrame);
+    clearTimeout(gameTimer);
+
+    gamePhase = "memorize";
+    createBalls();
+    drawBalls();
+
+    status.textContent = "MEMORIZE THE GREEN BALL!";
+    message.textContent = "Watch carefully!";
+    restartButton.style.display = "none";
+
+    let remaining = 3;
+    timerDisplay.textContent = remaining;
+
+    gameTimer = setInterval(() => {
+      remaining--;
+
+      if (remaining > 0) {
+        timerDisplay.textContent = remaining;
+      } else {
+        clearInterval(gameTimer);
+
+        gamePhase = "moving";
+        status.textContent = "DON'T BLINK!";
+        message.textContent = "Track the original green ball!";
+
+        // All balls now appear red
+        drawBalls();
+
+        startTime = Date.now();
+        animate();
+      }
+    }, 1000);
+  }
+
+  canvas.addEventListener("pointerdown", handleSelection);
+  restartButton.addEventListener("click", beginGame);
+
+  beginGame();
 }
