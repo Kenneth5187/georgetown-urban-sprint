@@ -4284,12 +4284,12 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
         instructions: {
           en: [
             "Study the Cow & Fish sculpture and observe your surroundings.",
-            "Decode the hidden numerical message using the clue provided (A = 1, B = 2, ... Z = 26)",
+            "Decode the hidden numerical message using the clue provided.",
             "Enter the complete decoded sentence to unlock the historical secret behind this location."
           ],
           zh: [
             "仔细观察 Cow & Fish 雕塑及周围环境。",
-            "根据提示破解数字密码（A = 1，B = 2，……Z = 26）。",
+            "根据提示破解数字密码。",
             "输入完整的解密句子，揭开这个地点背后的历史秘密。"
           ]
         },
