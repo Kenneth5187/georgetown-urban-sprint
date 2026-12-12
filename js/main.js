@@ -4478,34 +4478,47 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
       en: "IMPORTANT: Only the Sound Performer may view the animal name. Keep the answer hidden from the rest of the team.",
       zh: "重要提醒：只有声音模仿者可以查看动物名称，必须确保其他队员看不到答案。"
     }
-  },
-  {
+   },
+   {
        id: "improv-theatre",
-       en: "IMPROV THEATRE",
+       en: "Improv Theatre",
        zh: "即兴话剧",
    
        instructions: {
            en: [
                "Choose your team size to receive your assigned theatre script.",
-               "Each player will receive a character and their dialogue.",
-               "Draw a random expression method and perform your dialogue accordingly.",
-               "Work together to complete the entire comedy performance.",
+               "Each player will receive a character, dialogue and a randomly assigned expression method.",
+               "You must follow your assigned expression method throughout the ENTIRE performance:",
+               "HAPPY MODE: You must keep smiling and act happily throughout the entire performance.",
+               "COLD MODE: You must maintain a cool, cold and emotionless attitude throughout the entire performance.",
+               "BODY MODE: No speaking allowed! You must communicate entirely through body language, gestures and physical movements.",
+               "CRYING MODE: You must act as if you are crying throughout the entire performance, including speaking with a crying voice.",
+               "MOUTH ONLY: Keep your entire body completely still. You may only move your mouth to deliver your dialogue. No gestures, head movements or other body movements.",
+               "Players may exchange their assigned expression methods with another player only if both players agree.",
+               "Perform your dialogue one player at a time and follow the on-screen turn order.",
                "Inform the Game Master (GM) before starting. The GM will record your performance."
            ],
+   
            zh: [
                "选择参与人数，系统将自动分配对应的话剧剧本。",
-               "每位玩家将获得一个角色和对应的对白。",
-               "随机抽取一种表达方式，并按照抽到的方式演绎对白。",
-               "全队合作完成整场即兴话剧表演。",
+               "每位玩家将获得一个角色、对应对白，以及随机分配的表达方式。",
+               "每位玩家必须在整场表演过程中，始终遵守自己抽到的表达方式：",
+               "HAPPY MODE（开心模式）：全程必须保持笑容，并以开心、兴奋的方式演绎。",
+               "COLD MODE（高冷模式）：全程必须保持高冷、冷漠、面无表情的状态演绎。",
+               "BODY MODE（肢体模式）：全程禁止说话，只能通过肢体语言、手势和身体动作表达。",
+               "CRYING MODE（哭泣模式）：全程必须保持哭泣状态，并以哭腔演绎所有对白。",
+               "MOUTH ONLY（嘴巴模式）：全身必须保持完全静止，只能通过嘴巴说话。禁止手势、头部动作及任何其他身体动作。",
+               "玩家可以与其他玩家协商交换表达方式，但双方必须同意。",
+               "按照屏幕显示的顺序，逐位玩家轮流演绎自己的对白。",
                "开始前必须通知 GM，由 GM 负责录制整个表演过程。"
            ]
        },
    
        important: {
-           en: "IMPORTANT: Every player must follow their assigned expression method throughout the performance. Inform the GM before starting the recording.",
-           zh: "重要提醒：每位玩家必须在整场表演中遵守自己抽到的表达方式。开始前必须先通知 GM 确认录影安排。"
+           en: "IMPORTANT: Your assigned expression method must be maintained throughout the ENTIRE performance, not just when delivering your dialogue. No exceptions! Inform the GM before starting the recording.",
+           zh: "重要提醒：抽到的表达方式必须贯穿整场表演，而不只是说对白时才执行。整场演出都必须遵守，不得中途违反！开始前必须先通知 GM 确认录影安排。"
        }
-  },
+   },
 ];
 
 // RENDER NORMAL CHALLENGES
