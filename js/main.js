@@ -10004,68 +10004,6 @@ if (invalidTurn) {
 
                 </div>
 
-                <div style="background:#17243d;padding:20px;
-                    border-radius:12px;margin:20px 0;">
-
-                    <h3 style="color:#d4af37;margin-top:0;">
-                        ${t("EXCHANGE EXPRESSIONS", "交换表达方式")}
-                    </h3>
-
-                    <p style="line-height:1.6;opacity:.85;">
-                        ${t(
-                            "Choose two teammates who both agree to exchange their expressions.",
-                            "选择两位双方都同意交换表达方式的队友。"
-                        )}
-                    </p>
-
-                    <div style="margin:15px 0;">
-                        <label style="display:block;margin-bottom:8px;">
-                            ${t("FIRST PLAYER", "第一位玩家")}
-                        </label>
-
-                        <select id="improv-swap-player-a"
-                            style="width:100%;padding:12px;
-                            border-radius:8px;font-size:16px;">
-                            ${playerOptions}
-                        </select>
-                    </div>
-
-                    <div style="margin:15px 0;">
-                        <label style="display:block;margin-bottom:8px;">
-                            ${t("SECOND PLAYER", "第二位玩家")}
-                        </label>
-
-                        <select id="improv-swap-player-b"
-                            style="width:100%;padding:12px;
-                            border-radius:8px;font-size:16px;">
-
-                            ${playerOptions.replace(
-                                /<option value="0">/,
-                                '<option value="0" disabled>'
-                            ).replace(
-                                /<option value="1">/,
-                                '<option value="1" selected>'
-                            )}
-                        </select>
-                    </div>
-
-                    <button id="improv-swap-button"
-                        style="width:100%;padding:14px;
-                        border:0;border-radius:9px;
-                        background:#d4af37;color:#111;
-                        font-size:17px;font-weight:900;
-                        cursor:pointer;">
-
-                        ${t("EXCHANGE EXPRESSIONS", "确认交换")}
-                    </button>
-
-                    <div id="improv-swap-message"
-                        style="margin-top:12px;text-align:center;
-                        font-weight:bold;min-height:22px;">
-                    </div>
-
-                </div>
-
                 <div style="text-align:center;opacity:.8;
                     font-size:14px;line-height:1.7;margin:20px 0;">
 
@@ -10095,9 +10033,6 @@ if (invalidTurn) {
             </div>
         `;
 
-        document.getElementById("improv-swap-button")
-            .addEventListener("click", exchangeExpressions);
-
         document.getElementById("improv-start-script")
             .addEventListener("click", showScript);
     }
@@ -10122,47 +10057,7 @@ if (invalidTurn) {
         `).join("");
     }
 
-    // STEP 4: Exchange expressions between two players
-    function exchangeExpressions() {
-
-        const playerA = Number(
-            document.getElementById("improv-swap-player-a").value
-        );
-
-        const playerB = Number(
-            document.getElementById("improv-swap-player-b").value
-        );
-
-        const message = document.getElementById("improv-swap-message");
-
-        if (playerA === playerB) {
-            message.style.color = "#ff7777";
-            message.textContent = t(
-                "Please select two different players.",
-                "请选择两位不同的玩家。"
-            );
-            return;
-        }
-
-        // Swap the actual drawn methods.
-        const tempMethod = players[playerA].method;
-
-        players[playerA].method = players[playerB].method;
-        players[playerB].method = tempMethod;
-
-        // Refresh the displayed assignments.
-        document.getElementById("improv-player-results").innerHTML =
-            renderPlayerResults();
-
-        message.style.color = "#7CFC98";
-        message.textContent = t(
-            "Expressions successfully exchanged!",
-            "表达方式交换成功！"
-        );
-    }
-
-
-    // STEP 5: DISPLAY SCRIPT - TRUE TURN-BY-TURN DIALOGUE
+    // STEP 4: DISPLAY SCRIPT - TRUE TURN-BY-TURN DIALOGUE
 
     function showScript() {
 
