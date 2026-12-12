@@ -8566,7 +8566,7 @@ function startColorPanicGame() {
         font-weight:700;
         margin-bottom:18px;
       ">
-        <span>QUESTION ${currentRound + 1} / ${TOTAL_ROUNDS}</span>
+        <span>CORRECT ANSWERS: ${correctAnswers} / ${TOTAL_ROUNDS}</span>
         <span id="color-panic-timer" style="color:#FACC15;">
           TIME LEFT: ${timeLeft}s
         </span>
