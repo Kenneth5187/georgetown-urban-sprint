@@ -4694,11 +4694,11 @@ function openChallenge(id) {
 
   content.innerHTML = `
     <h3>${lang === "en" ? "INSTRUCTIONS" : "游戏说明"}</h3>
-    <ol>
-      ${challenge.instructions[lang].map(function(item) {
-        return `<li>${item}</li>`;
-      }).join("")}
-    </ol>
+      <ol style="list-style:none; padding-left:0;">
+        ${challenge.instructions[lang].map(function(item, index) {
+          return `<li style="margin-bottom:18px;">${index + 1}. ${item}</li>`;
+        }).join("")}
+      </ol>
 
    ${challenge.image && challenge.id !== "where-did-the-fish-go" ? `
      <img
