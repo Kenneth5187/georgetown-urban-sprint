@@ -4396,6 +4396,27 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
      }
    },
    {
+     id: "color-panic",
+     en: "COLOR PANIC!",
+     zh: "颜色危机！",
+     instructions: {
+       en: [
+         "Look at the color shown in the box.",
+         "Choose the option that contains the matching COLOR WORD.",
+         "Ignore the background and the font color. They are distractions!"
+       ],
+       zh: [
+         "仔细观察题目显示的颜色方块。",
+         "选择写着正确颜色名称的选项。",
+         "不要被背景颜色和字体颜色误导！"
+       ]
+     },
+     important: {
+       en: "IMPORTANT: Choose the correct color word, NOT the background or font color!",
+       zh: "重要提醒：根据文字所代表的颜色作答，不要被背景颜色或字体颜色误导！"
+     }
+   },
+   {
      id: "starting-point-3",
      en: "Fate Unlock (MOTAC Starting Point)",
      zh: "命运的开启(马来西亚旅游、艺术及文化部起始点)",
@@ -4730,6 +4751,10 @@ function openChallenge(id) {
 // DON'T BLINK: START GAME
    if (id === "dont-blink") {
      startDontBlinkGame();
+   }
+// COLOR PANIC: START GAME
+   if (id === "color-panic") {
+     startColorPanicGame();
    }
 }
 
@@ -8358,4 +8383,342 @@ timerDisplay.textContent = "3";
 message.textContent = "Remember the green ball. Press START GAME when ready.";
 restartButton.textContent = "START GAME";
 restartButton.style.display = "block";
+}
+
+// ========================================
+// COLOR PANIC! GAME
+// ========================================
+
+function startColorPanicGame() {
+  const gameContainer = document.getElementById("challenge-game-container");
+  if (!gameContainer) return;
+
+  const COLORS = [
+    { name: "RED", hex: "#EF4444" },
+    { name: "BLUE", hex: "#3B82F6" },
+    { name: "GREEN", hex: "#22C55E" },
+    { name: "YELLOW", hex: "#FACC15" },
+    { name: "PURPLE", hex: "#9333EA" },
+    { name: "ORANGE", hex: "#F97316" }
+  ];
+
+  const TOTAL_ROUNDS = 10;
+
+  let currentRound = 0;
+  let correctAnswers = 0;
+  let answered = false;
+  let currentTarget = null;
+  let currentOptions = [];
+
+  gameContainer.innerHTML = `
+    <div id="color-panic-game" style="
+      width:100%;
+      max-width:600px;
+      margin:auto;
+      padding:20px;
+      box-sizing:border-box;
+      background:#171923;
+      border-radius:16px;
+      color:white;
+      text-align:center;
+      font-family:Montserrat,sans-serif;
+    ">
+
+      <div style="
+        font-size:22px;
+        font-weight:800;
+        margin-bottom:24px;
+      ">COLOR PANIC!</div>
+
+      <div id="color-panic-content"></div>
+
+    </div>
+  `;
+
+  const content = document.getElementById("color-panic-content");
+
+  function randomItem(array) {
+    return array[Math.floor(Math.random() * array.length)];
+  }
+
+  function shuffle(array) {
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+
+    return result;
+  }
+
+  function renderStartScreen() {
+    content.innerHTML = `
+      <div style="
+        font-size:24px;
+        font-weight:800;
+        color:#FACC15;
+        margin-bottom:18px;
+      ">HOW TO PLAY</div>
+
+      <div style="
+        font-size:16px;
+        line-height:1.8;
+        margin-bottom:25px;
+        color:#E5E7EB;
+      ">
+        Look at the color shown in the box.<br>
+        Choose the option with the matching color word.<br><br>
+        <strong style="color:#FACC15;">
+          IGNORE THE BACKGROUND AND FONT COLORS!
+        </strong>
+      </div>
+
+      <button id="color-panic-start" style="
+        padding:14px 35px;
+        border:0;
+        border-radius:8px;
+        background:#D4AF37;
+        color:#111;
+        font-size:16px;
+        font-weight:800;
+        cursor:pointer;
+      ">START GAME</button>
+    `;
+
+    document.getElementById("color-panic-start")
+      .addEventListener("click", startRounds);
+  }
+
+  function createQuestion() {
+    currentTarget = randomItem(COLORS);
+
+    const wrongWords = COLORS.filter(
+      color => color.name !== currentTarget.name
+    );
+
+    const wrongWord = randomItem(wrongWords);
+
+    currentOptions = shuffle([
+      {
+        word: currentTarget.name,
+        isCorrect: true
+      },
+      {
+        word: wrongWord.name,
+        isCorrect: false
+      }
+    ]);
+
+    currentOptions = currentOptions.map(option => ({
+      ...option,
+      background: randomItem(COLORS).hex,
+      fontColor: randomItem([
+        "#000000",
+        "#FFFFFF"
+      ])
+    }));
+
+    answered = false;
+  }
+
+  function renderQuestion() {
+    createQuestion();
+
+    const optionHTML = currentOptions.map((option, index) => `
+      <div style="min-width:0;">
+        <button
+          class="color-panic-option"
+          data-index="${index}"
+          style="
+            width:100%;
+            min-height:125px;
+            padding:15px 8px;
+            border:3px solid transparent;
+            border-radius:14px;
+            background:${option.background};
+            color:${option.fontColor};
+            font-size:clamp(18px,4vw,24px);
+            font-weight:800;
+            cursor:pointer;
+            overflow-wrap:anywhere;
+          "
+        >${option.word}</button>
+
+        <div style="
+          margin-top:7px;
+          font-size:16px;
+          color:white;
+        ">${index === 0 ? "A" : "B"}</div>
+      </div>
+    `).join("");
+
+    content.innerHTML = `
+      <div style="
+        color:#D1D5DB;
+        font-size:14px;
+        margin-bottom:18px;
+      ">QUESTION ${currentRound + 1} / ${TOTAL_ROUNDS}</div>
+
+      <div style="
+        color:#FACC15;
+        font-size:clamp(22px,5vw,30px);
+        font-weight:800;
+        margin-bottom:22px;
+      ">WHAT COLOR IS THIS?</div>
+
+      <div style="
+        display:flex;
+        justify-content:center;
+        margin-bottom:22px;
+      ">
+        <div style="
+          width:75px;
+          height:75px;
+          border-radius:10px;
+          background:${currentTarget.hex};
+          border:2px solid rgba(255,255,255,0.35);
+        "></div>
+      </div>
+
+      <div style="
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:14px;
+      ">
+        ${optionHTML}
+      </div>
+
+      <div id="color-panic-feedback" style="
+        min-height:35px;
+        margin-top:20px;
+        font-size:17px;
+        font-weight:800;
+      "></div>
+
+      <button id="color-panic-next" style="
+        display:none;
+        margin:12px auto 0;
+        padding:12px 28px;
+        border:0;
+        border-radius:8px;
+        background:#D4AF37;
+        color:#111;
+        font-weight:800;
+        cursor:pointer;
+      ">NEXT QUESTION</button>
+    `;
+
+    content.querySelectorAll(".color-panic-option").forEach(button => {
+      button.addEventListener("click", () => {
+        handleAnswer(Number(button.dataset.index));
+      });
+    });
+
+    document.getElementById("color-panic-next")
+      .addEventListener("click", nextQuestion);
+  }
+
+  function handleAnswer(index) {
+    if (answered) return;
+
+    answered = true;
+
+    const selected = currentOptions[index];
+    const correctIndex = currentOptions.findIndex(
+      option => option.isCorrect
+    );
+
+    const buttons = content.querySelectorAll(".color-panic-option");
+
+    buttons.forEach((button, i) => {
+      button.disabled = true;
+      button.style.cursor = "default";
+
+      if (i === correctIndex) {
+        button.style.border = "3px solid #22C55E";
+      }
+
+      if (i === index && !selected.isCorrect) {
+        button.style.border = "3px solid #EF4444";
+      }
+    });
+
+    const feedback = document.getElementById("color-panic-feedback");
+
+    if (selected.isCorrect) {
+      correctAnswers++;
+      feedback.textContent = "CORRECT!";
+      feedback.style.color = "#22C55E";
+    } else {
+      feedback.textContent = "WRONG! ANSWER: " + currentTarget.name;
+      feedback.style.color = "#EF4444";
+    }
+
+    const nextButton = document.getElementById("color-panic-next");
+
+    nextButton.style.display = "block";
+
+    if (currentRound === TOTAL_ROUNDS - 1) {
+      nextButton.textContent = "VIEW RESULTS";
+    }
+  }
+
+  function nextQuestion() {
+    currentRound++;
+
+    if (currentRound >= TOTAL_ROUNDS) {
+      renderResults();
+    } else {
+      renderQuestion();
+    }
+  }
+
+  function renderResults() {
+    content.innerHTML = `
+      <div style="
+        font-size:28px;
+        font-weight:800;
+        color:#FACC15;
+        margin-bottom:20px;
+      ">GAME COMPLETED!</div>
+
+      <div style="
+        font-size:18px;
+        margin-bottom:12px;
+      ">You completed all ${TOTAL_ROUNDS} questions.</div>
+
+      <div style="
+        font-size:30px;
+        font-weight:800;
+        color:#22C55E;
+        margin-bottom:25px;
+      ">${correctAnswers} / ${TOTAL_ROUNDS} CORRECT</div>
+
+      <button id="color-panic-restart" style="
+        padding:14px 30px;
+        border:0;
+        border-radius:8px;
+        background:#D4AF37;
+        color:#111;
+        font-weight:800;
+        cursor:pointer;
+      ">PLAY AGAIN</button>
+    `;
+
+    document.getElementById("color-panic-restart")
+      .addEventListener("click", () => {
+        currentRound = 0;
+        correctAnswers = 0;
+        startRounds();
+      });
+  }
+
+  function startRounds() {
+    currentRound = 0;
+    correctAnswers = 0;
+    renderQuestion();
+  }
+
+  renderStartScreen();
 }
