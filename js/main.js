@@ -8714,7 +8714,7 @@ function endGame() {
    
      currentRound++;
    
-     if (currentRound >= TOTAL_ROUNDS) {
+     if (correctAnswers >= TOTAL_ROUNDS) {
        gameEnded = true;
        clearInterval(countdownInterval);
        renderResults();
