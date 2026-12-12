@@ -8123,6 +8123,8 @@ function startDontBlinkGame() {
         font-weight:bold;
         cursor:pointer;
       ">START GAME</button>
+          </div>
+  `;
 
   const canvas = document.getElementById("dont-blink-canvas");
   const ctx = canvas.getContext("2d");
@@ -8169,7 +8171,7 @@ function startDontBlinkGame() {
       x: position.x,
       y: position.y,
       vx: random(-3.5, 3.5),
-      vy: random(-3.5, 3.5)
+      vy: random(-3.5, 3.5),
       isTarget: index === targetIndex
     }));
 
@@ -8248,25 +8250,25 @@ function startDontBlinkGame() {
     }
   }
 
-  function animate() {
-    if (gamePhase !== "moving") return;
+   function animate() {
+  if (gamePhase !== "moving") return;
 
-    moveBalls();
-    drawBalls();
+  const elapsed = Date.now() - startTime;
+  const remaining = Math.max(0, SHUFFLE_TIME - elapsed);
 
-    const elapsed = Date.now() - startTime;
-    const remaining = Math.max(0, SHUFFLE_TIME - elapsed);
+  timerDisplay.textContent =
+    `MOVING: ${(remaining / 1000).toFixed(1)}s`;
 
-    timerDisplay.textContent =
-      `MOVING: ${(remaining / 1000).toFixed(1)}s`;
+  moveBalls();
+  drawBalls();
 
-    if (remaining <= 0) {
-      stopGame();
-      return;
-    }
-
-    animationFrame = requestAnimationFrame(animate);
+  if (elapsed >= SHUFFLE_TIME) {
+    stopGame();
+    return;
   }
+
+  animationFrame = requestAnimationFrame(animate);
+}
 
   function stopGame() {
     gamePhase = "select";
@@ -8314,7 +8316,7 @@ function startDontBlinkGame() {
 
   function beginGame() {
     cancelAnimationFrame(animationFrame);
-    clearTimeout(gameTimer);
+    clearInterval(gameTimer);
 
     gamePhase = "memorize";
     createBalls();
