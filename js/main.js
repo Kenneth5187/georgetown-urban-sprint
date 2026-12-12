@@ -7568,7 +7568,7 @@ function startCowFishMystery() {
 
   if (!gameContainer) return;
 
-  const photoURL = "https://drive.google.com/uc?export=view&id=16PLMEhLHmC_0ILslBb85FI-nuXM4LrO";
+  const photoURL = "https://drive.google.com/thumbnail?id=16PLMEhLHmC_0ILslBb85FI-nuXM4LrO&sz=w1600";
 
   gameContainer.insertAdjacentHTML("beforeend", `
     <div id="cow-fish-game" style="
@@ -7583,11 +7583,6 @@ function startCowFishMystery() {
       <h2 style="color:#d8b76a;text-align:center;">
         ${isEN ? "WHERE DID THE FISH GO?" : "鱼儿去哪儿了？"}
       </h2>
-
-      <img src="${photoURL}"
-        alt="Cow and Fish sculpture"
-        style="width:100%;max-height:380px;object-fit:contain;border-radius:10px;margin:15px 0;"
-      >
 
       <div style="background:#1b2a40;padding:14px;border-radius:8px;margin:18px 0;">
         <strong style="color:#d8b76a;">
