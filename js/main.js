@@ -172,11 +172,6 @@ document.querySelectorAll("[data-page]").forEach(function(button) {
   });
 });
 
-
-// 6. INITIAL SETTINGS
-setLanguage("en");
-showPage("home-page");
-
 /* =====================================
    TRAVELOOP
    PART 2: LANDMARK DETAIL
@@ -4525,6 +4520,10 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
    },
 ];
 
+// INITIAL SETTINGS
+setLanguage("en");
+showPage("home-page");
+
 // RENDER NORMAL CHALLENGES
 function renderChallenges() {
   const list = document.getElementById("challenge-list");
@@ -4552,7 +4551,6 @@ function renderChallenges() {
 
 
 // INITIAL RENDER
-renderChallenges();
 
 
 // OPEN CHALLENGE
