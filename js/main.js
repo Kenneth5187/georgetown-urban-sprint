@@ -4222,24 +4222,27 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
    
      instructions: {
        en: [
-         "Divide the team into two groups of three. One group starts at each end of the agility ladder.",
-         "Players take turns crawling through the agility ladder using either the Bear Crawl or Spider Crawl position.",
-         "Hands and feet must remain within the ladder squares. Do not touch the horizontal rungs.",
-         "Both groups must successfully switch positions to complete the challenge."
+         "The agility ladder is suspended horizontally between two supports, creating a series of open squares.",
+         "All team members start on the left side of the ladder.",
+         "Each player must pass both hands and feet through the ladder squares to reach the opposite side, while keeping their body on the starting side of the ladder.",
+         "Players must not touch any part of the ladder, including the ropes, sides or horizontal rungs.",
+         "The challenge is completed when all team members successfully reach the right side."
        ],
    
        zh: [
-         "全队分成两组，每组三人，分别站在敏捷梯的两端。",
-         "队员依次使用 Bear Crawl（熊爬式）或 Spider Crawl（蜘蛛爬式）姿势穿过敏捷梯。",
-         "双手和双脚必须保持在敏捷梯格子范围内，不可以碰到横向梯杆。",
-         "两组队员必须成功互换位置，才算完成挑战。"
+         "敏捷梯水平悬挂在两个支撑物之间，形成一排空格。",
+         "全队队员从梯子的左侧出发。",
+         "每位队员必须将双手和双脚穿过梯子的空格，伸到另一侧，身体则保持在梯子原本的一侧。",
+         "过程中不得触碰梯子的任何部分，包括绳子、边框及横向梯杆。",
+         "当全队队员全部成功抵达右侧，即完成挑战。"
        ]
      },
    
      important: {
-       en: "IMPORTANT: The Game Master's decision is final.",
-       zh: "重要提醒：游戏管理员（Game Master）的决定为最终决定。"
-     }
+       en: "IMPORTANT: Any contact with the agility ladder counts as a fault. The Game Master's decision is final.",
+       zh: "重要提醒：任何身体部位触碰敏捷梯均算违规。游戏管理员（Game Master）的决定为最终决定。"
+     },
+      image: "https://drive.google.com/thumbnail?id=13REpopzkN1CHGj4fy1Irfb7w_osMQnZj&sz=w1000"
    },
    {
      id: "many-people-fewer-legs",
