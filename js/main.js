@@ -7570,7 +7570,12 @@ function startCowFishMystery() {
   );
 
   if (!challenge) return;
-
+     console.error("Cow & Fish challenge not found!");
+        return;
+      }
+      
+      console.log("Cow & Fish image:", challenge.image);
+   
   const isEN = document.body.dataset.language !== "zh";
   const gameContainer = document.getElementById("challenge-game-container");
 
