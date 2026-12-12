@@ -7730,6 +7730,7 @@ function checkCowFishAnswer() {
   `;
 }
 
+
 // ==========================================
 // AMAH SPOT THE ODD
 // ==========================================
@@ -7741,12 +7742,13 @@ function startAmahSpotTheOddOnes() {
   let foundCount = 0;
   let timerInterval = null;
   let feedbackTimeout = null;
+  let countdownInterval = null;
+  let gameStarted = false;
   let gameEnded = false;
 
   const kitchenImage =
     "https://raw.githubusercontent.com/Kenneth5187/georgetown-urban-sprint/main/images/amah-kitchen.png";
 
-  // Click zones are based on the original 1000 x 563 image.
   const objects = [
     {
       id: "tablet",
@@ -7794,9 +7796,11 @@ function startAmahSpotTheOddOnes() {
 
       <div style="display:flex;justify-content:space-between;
         align-items:center;margin-bottom:12px;gap:10px;">
+
         <div style="font-size:18px;">
           FOUND: <span id="amah-found">0</span>/6
         </div>
+
         <div style="font-size:22px;font-weight:bold;">
           TIME: <span id="amah-time">60</span>s
         </div>
@@ -7821,6 +7825,27 @@ function startAmahSpotTheOddOnes() {
         </div>
       </div>
 
+      <div id="amah-ready"
+        style="margin-top:18px;padding:22px 14px;
+        background:#222;border-radius:12px;">
+
+        <h2 style="font-size:28px;margin:0 0 10px;">
+          GET READY?
+        </h2>
+
+        <p style="margin:0 0 18px;line-height:1.5;">
+          Gather your team and observe the kitchen carefully.
+          Find all 6 odd objects before time runs out!
+        </p>
+
+        <button id="amah-start-button"
+          style="padding:14px 30px;border:0;border-radius:8px;
+          background:#d4af37;color:#171717;font-size:18px;
+          font-weight:900;cursor:pointer;">
+          START CHALLENGE
+        </button>
+      </div>
+
       <div id="amah-result"
         style="display:none;padding:24px 12px;margin-top:16px;
         border-radius:12px;background:#222;line-height:1.5;">
@@ -7835,9 +7860,14 @@ function startAmahSpotTheOddOnes() {
   const timeDisplay = document.getElementById("amah-time");
   const foundDisplay = document.getElementById("amah-found");
   const feedback = document.getElementById("amah-feedback");
+  const readyPanel = document.getElementById("amah-ready");
+  const startButton = document.getElementById("amah-start-button");
   const result = document.getElementById("amah-result");
   const resultTitle = document.getElementById("amah-result-title");
   const resultMessage = document.getElementById("amah-result-message");
+
+  // Game cannot be clicked before starting.
+  scene.style.pointerEvents = "none";
 
   function showFeedback(message, color) {
     clearTimeout(feedbackTimeout);
@@ -7854,7 +7884,10 @@ function startAmahSpotTheOddOnes() {
     if (gameEnded) return;
 
     gameEnded = true;
+    gameStarted = false;
+
     clearInterval(timerInterval);
+    clearInterval(countdownInterval);
     clearTimeout(feedbackTimeout);
 
     scene.style.pointerEvents = "none";
@@ -7870,7 +7903,7 @@ function startAmahSpotTheOddOnes() {
   }
 
   function wrongAnswer() {
-    if (gameEnded) return;
+    if (!gameStarted || gameEnded) return;
 
     timeLeft = Math.max(0, timeLeft - 5);
     timeDisplay.textContent = timeLeft;
@@ -7882,7 +7915,7 @@ function startAmahSpotTheOddOnes() {
     }
   }
 
-  // Create the six invisible click zones.
+  // Create the six clickable object zones.
   objects.forEach(object => {
     const target = document.createElement("button");
 
@@ -7910,7 +7943,7 @@ function startAmahSpotTheOddOnes() {
     target.addEventListener("click", event => {
       event.stopPropagation();
 
-      if (gameEnded || found) return;
+      if (!gameStarted || gameEnded || found) return;
 
       found = true;
       foundCount++;
@@ -7940,20 +7973,53 @@ function startAmahSpotTheOddOnes() {
     scene.appendChild(target);
   });
 
-  // Clicking anywhere outside the six objects is incorrect.
+  // Clicking outside the objects is incorrect.
   scene.addEventListener("click", () => {
     wrongAnswer();
   });
 
-  // Countdown.
-  timerInterval = setInterval(() => {
-    if (gameEnded) return;
+  // Start only when the player presses the button.
+  startButton.addEventListener("click", () => {
+    if (gameStarted || gameEnded) return;
 
-    timeLeft = Math.max(0, timeLeft - 1);
-    timeDisplay.textContent = timeLeft;
+    startButton.disabled = true;
+    readyPanel.style.display = "none";
 
-    if (timeLeft <= 0) {
-      endGame(false);
-    }
-  }, 1000);
+    let count = 3;
+
+    feedback.textContent = count;
+    feedback.style.color = "#d4af37";
+    feedback.style.fontSize = "clamp(50px,12vw,90px)";
+
+    countdownInterval = setInterval(() => {
+      count--;
+
+      if (count > 0) {
+        feedback.textContent = count;
+      } else {
+        clearInterval(countdownInterval);
+
+        feedback.textContent = "GO!";
+        scene.style.pointerEvents = "auto";
+        gameStarted = true;
+
+        feedbackTimeout = setTimeout(() => {
+          feedback.textContent = "";
+          feedback.style.fontSize = "clamp(20px,4vw,34px)";
+        }, 700);
+
+        // The 60-second timer starts only after GO!
+        timerInterval = setInterval(() => {
+          if (gameEnded) return;
+
+          timeLeft = Math.max(0, timeLeft - 1);
+          timeDisplay.textContent = timeLeft;
+
+          if (timeLeft <= 0) {
+            endGame(false);
+          }
+        }, 1000);
+      }
+    }, 1000);
+  });
 }
