@@ -8506,7 +8506,7 @@ function startColorPanicGame() {
     { name: "ORANGE", zh: "橙色", hex: "#F97316" }
   ];
 
-  const TOTAL_ROUNDS = 10;
+  const TOTAL_ROUNDS = 20;
 
   let currentRound = 0;
   let correctAnswers = 0;
@@ -8608,37 +8608,38 @@ function startColorPanicGame() {
       .addEventListener("click", startRounds);
   }
 
-  function createQuestion() {
-    currentTarget = randomItem(COLORS);
 
-    const wrongWords = COLORS.filter(
-      color => color.name !== currentTarget.name
-    );
+   function createQuestion() {
+     currentTarget = randomItem(COLORS);
+   
+     const wrongWords = COLORS.filter(
+       color => color.name !== currentTarget.name
+     );
+   
+     const wrongWord = randomItem(wrongWords);
+   
+     const wrongOption = {
+       word: wrongWord.name,
+       isCorrect: false,
+       background: currentTarget.hex,
+       fontColor: "#000000"
+     };
+   
+     const correctOption = {
+       word: currentTarget.name,
+       isCorrect: true,
+       background: wrongWord.hex,
+       fontColor: "#000000"
+     };
+   
+     currentOptions = shuffle([
+       wrongOption,
+       correctOption
+     ]);
+   
+     answered = false;
+   }
 
-    const wrongWord = randomItem(wrongWords);
-
-    currentOptions = shuffle([
-      {
-        word: currentTarget.name,
-        isCorrect: true
-      },
-      {
-        word: wrongWord.name,
-        isCorrect: false
-      }
-    ]);
-
-    currentOptions = currentOptions.map(option => ({
-      ...option,
-      background: randomItem(COLORS).hex,
-      fontColor: randomItem([
-        "#000000",
-        "#FFFFFF"
-      ])
-    }));
-
-    answered = false;
-  }
 
   function renderQuestion() {
     createQuestion();
