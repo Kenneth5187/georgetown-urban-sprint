@@ -4202,20 +4202,20 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
      instructions: {
        en: [
          "All team members must take turns kicking the ball.",
-         "Every team member must successfully kick the ball into the basket.",
-         "The challenge is completed when the whole team has successfully scored."
+         "Work together to score 6 successful goals within 5 minutes.",
+         "The challenge is completed once the team scores 6 goals OR when the 5-minute countdown ends, whichever comes first."
        ],
    
        zh: [
          "全队队员必须轮流踢球。",
-         "每位队员都必须亲自成功将球踢进指定的篮子。",
-         "当全队队员都成功进球后，即完成挑战。"
+         "全队齐心协力，在5分钟内累计成功将球踢进指定的篮子6次。",
+         "只要累计成功进球6次，或5分钟倒计时结束，即视为挑战通关，以先达到的条件为准。"
        ]
      },
    
      important: {
-       en: "Each team member must kick the ball personally. Teammates cannot score on behalf of others. Players may retry until they succeed.",
-       zh: "每位队员必须亲自踢球，不能由队友代替。每人可以重复尝试，直到成功为止。"
+       en: "Every team member must participate. Players may retry as many times as needed. There is no penalty if the team fails to score 6 goals before time runs out.",
+       zh: "每位队员都必须参与，可以不限次数重复尝试。如果5分钟内无法累计进球6次，也不会受到处罚，倒计时结束后自动通关。"
      }
    },
    {
@@ -4808,6 +4808,11 @@ if (id === "operation-disarm") {
 // IMPROV THEATRE
 if (id === "improv-theatre") {
     startImprovTheatre();
+}
+   
+// GOAL
+if (id === "goal") {
+    startGoalCountdown();
 }
 }
 
@@ -10251,4 +10256,158 @@ if (invalidTurn) {
 
     // Start the first player's draw
     showDrawScreen();
+}
+
+
+// ========================================
+// GOAL - COUNTDOWN CHALLENGE
+// ========================================
+function startGoalCountdown() {
+
+  const gameContainer = document.getElementById("challenge-game-container");
+  if (!gameContainer) return;
+
+  const lang = document.body.dataset.language || "en";
+  const t = (en, zh) => lang === "en" ? en : zh;
+
+  let timeLeft = 300;
+  let timerInterval = null;
+  let finished = false;
+
+  gameContainer.innerHTML = `
+    <div style="
+      max-width:700px;
+      margin:20px auto;
+      padding:25px;
+      text-align:center;
+      color:white;
+      background:linear-gradient(145deg,#112135,#050e1a);
+      border:1px solid #d6b15e77;
+      border-radius:16px;
+      font-family:Arial,sans-serif;
+    ">
+
+      <h1 style="color:#f4d98b;font-size:36px;">
+        GOAL!
+      </h1>
+
+      <div style="height:1px;background:#d6b15e;margin:20px 0;"></div>
+
+      <div id="goal-intro">
+
+        <p style="font-size:17px;line-height:1.8;">
+          ${t(
+            "Work together and score as many goals as possible!",
+            "全队齐心协力，尽可能成功进球！"
+          )}
+        </p>
+
+        <p style="color:#f4d98b;font-weight:bold;">
+          ${t("TIME LIMIT: 5 MINUTES", "挑战时间：5分钟")}
+        </p>
+
+        <button id="goal-start" style="
+          margin:25px auto;
+          padding:16px 45px;
+          border:0;
+          border-radius:9px;
+          background:linear-gradient(135deg,#f0d58c,#b88a36);
+          color:#111;
+          font-size:19px;
+          font-weight:900;
+          cursor:pointer;
+        ">
+          ${t("START", "开始挑战")}
+        </button>
+
+      </div>
+
+      <div id="goal-game" style="display:none;">
+
+        <p style="font-size:13px;letter-spacing:2px;color:#aab6c6;">
+          ${t("TIME REMAINING", "剩余时间")}
+        </p>
+
+        <div id="goal-timer" style="
+          font-size:65px;
+          font-weight:900;
+          color:#f4d98b;
+          font-variant-numeric:tabular-nums;
+          margin:20px 0;
+        ">05:00</div>
+
+        <p style="font-size:15px;opacity:.8;">
+          ${t(
+            "Keep trying until the countdown ends!",
+            "继续尝试，直到倒计时结束！"
+          )}
+        </p>
+
+      </div>
+
+      <div id="goal-result" style="display:none;padding:25px 0;">
+
+        <div style="font-size:55px;">🏆</div>
+
+        <h2 style="color:#f4d98b;font-size:28px;">
+          ${t("CHALLENGE COMPLETED!", "挑战完成！")}
+        </h2>
+
+        <p style="font-size:17px;line-height:1.8;">
+          ${t(
+            "Well done! Your team has completed the GOAL challenge!",
+            "做得好！你们已经完成 GOAL 挑战！"
+          )}
+        </p>
+
+      </div>
+
+    </div>
+  `;
+
+  const intro = gameContainer.querySelector("#goal-intro");
+  const game = gameContainer.querySelector("#goal-game");
+  const result = gameContainer.querySelector("#goal-result");
+  const timerDisplay = gameContainer.querySelector("#goal-timer");
+
+  function finishGoal() {
+    if (finished) return;
+
+    finished = true;
+    clearInterval(timerInterval);
+
+    game.style.display = "none";
+    intro.style.display = "none";
+    result.style.display = "block";
+
+    // TODO: Connect to the existing challenge completion system.
+  }
+
+  function startTimer() {
+    if (finished || timerInterval) return;
+
+    intro.style.display = "none";
+    game.style.display = "block";
+
+    timerInterval = setInterval(() => {
+
+      timeLeft--;
+
+      const minutes = Math.floor(timeLeft / 60)
+        .toString().padStart(2, "0");
+
+      const seconds = (timeLeft % 60)
+        .toString().padStart(2, "0");
+
+      timerDisplay.textContent = `${minutes}:${seconds}`;
+
+      if (timeLeft <= 0) {
+        finishGoal();
+      }
+
+    }, 1000);
+  }
+
+  gameContainer.querySelector("#goal-start")
+    .addEventListener("click", startTimer);
 }
