@@ -8147,7 +8147,7 @@ function startDontBlinkGame() {
   const t = (en, zh) => lang === "en" ? en : zh;
 
   const BALL_COUNT = 12;
-  const TARGET_COUNT = 2;
+  const TARGET_COUNT = 1;
   const MEMORY_TIME = 3000;
   const SHUFFLE_TIME = 20000;
   const BALL_RADIUS = 22;
@@ -8273,8 +8273,8 @@ function startDontBlinkGame() {
     balls = positions.map((position, index) => ({
       x: position.x,
       y: position.y,
-      vx: random(-10, 10),
-      vy: random(-10, 10),
+      vx: random(-7, 7),
+      vy: random(-7, 7),
       isTarget: targetIndexes.includes(index),
       isRevealed: false,
       isSelectedCorrect: false
@@ -8283,8 +8283,8 @@ function startDontBlinkGame() {
     // Prevent balls from starting almost stationary
     balls.forEach(ball => {
       if (Math.hypot(ball.vx, ball.vy) < 3) {
-        ball.vx = random(-10, 10);
-        ball.vy = random(-10, 10);
+        ball.vx = random(-7, 7);
+        ball.vy = random(-7, 7);
       }
     });
   }
