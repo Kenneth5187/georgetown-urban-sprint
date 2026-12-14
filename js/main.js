@@ -1482,63 +1482,65 @@ function startAcheenQuiz() {
 
   const isZH = document.body.getAttribute("data-language") === "zh";
 
-  const questions = [
-    {
-      question: "In which year did Francis Light establish George Town?",
-      questionZH: "Francis Light 是在哪一年建立乔治市的？",
-      options: ["1786", "1791", "1808", "1810"],
-      optionsZH: ["1786年", "1791年", "1808年", "1810年"],
-      answer: 0,
-      explanation: "Francis Light established George Town in 1786.",
-      explanationZH: "Francis Light 于 1786 年建立乔治市。"
-    },
-    {
-      question: "Who was the Arab merchant associated with the early settlement of Acheen Street?",
-      questionZH: "哪位阿拉伯商人与亚齐街早期的发展有关？",
-      options: ["Francis Light", "Tengku Syed Hussain", "Captain Francis", "James Scott"],
-      optionsZH: ["Francis Light", "Tengku Syed Hussain", "Captain Francis", "James Scott"],
-      answer: 1,
-      explanation: "Tengku Syed Hussain was an Arab merchant who settled in Penang around 1791–1792.",
-      explanationZH: "Tengku Syed Hussain 是一位阿拉伯商人，约于 1791 至 1792 年定居槟城。"
-    },
-    {
-      question: "In which year was Acheen Street Mosque built?",
-      questionZH: "亚齐街清真寺建于哪一年？",
-      options: ["1786", "1792", "1808", "1820"],
-      optionsZH: ["1786年", "1792年", "1808年", "1820年"],
-      answer: 2,
-      explanation: "Acheen Street Mosque was built in 1808.",
-      explanationZH: "亚齐街清真寺建于 1808 年。"
-    },
-    {
-      question: "What is the distinctive architectural style of the mosque's minaret?",
-      questionZH: "这座清真寺的宣礼塔有什么独特的建筑风格？",
-      options: ["Chinese-style", "Egyptian-style", "Japanese-style", "European-style"],
-      optionsZH: ["中国风格", "埃及风格", "日本风格", "欧洲风格"],
-      answer: 1,
-      explanation: "The mosque is known for its distinctive Egyptian-style minaret.",
-      explanationZH: "这座清真寺以其独特的埃及式宣礼塔而闻名。"
-    },
-    {
-      question: "Why was the area around Acheen Street known as the 'Second Mecca'?",
-      questionZH: "为什么亚齐街一带被称为「第二麦加」？",
-      options: [
-        "It was a famous trading port.",
-        "It had the largest market in Penang.",
-        "Pilgrims gathered there before travelling to Mecca.",
-        "It was the capital of Penang."
-      ],
-      optionsZH: [
-        "因为这里是著名的贸易港口。",
-        "因为这里拥有槟城最大的市场。",
-        "朝圣者会在这里集合，再启程前往麦加。",
-        "因为这里曾是槟城的首都。"
-      ],
-      answer: 2,
-      explanation: "Muslim pilgrims gathered in this area before travelling by sea to Jeddah and continuing their journey to Mecca.",
-      explanationZH: "过去，穆斯林朝圣者会在这里集合，乘船前往吉达，再继续前往麦加朝圣。"
-    }
-  ];
+
+const questions = [
+  {
+    question: "In which year did Francis Light establish George Town?",
+    questionZH: "Francis Light 是在哪一年建立乔治市的？",
+    options: ["1786", "1791", "1808", "1810"],
+    optionsZH: ["1786年", "1791年", "1808年", "1810年"],
+    answer: 0,
+    explanation: "Francis Light established George Town in 1786.",
+    explanationZH: "Francis Light 于 1786 年建立乔治市。"
+  },
+  {
+    question: "Who was the wealthy merchant prince from Aceh associated with the early Malay Muslim settlement in George Town?",
+    questionZH: "哪位来自亚齐的富商王子与乔治市早期马来穆斯林聚落的发展有关？",
+    options: ["Francis Light", "Tunku Syed Hussain", "Captain Francis", "James Scott"],
+    optionsZH: ["Francis Light", "Tunku Syed Hussain", "Captain Francis", "James Scott"],
+    answer: 1,
+    explanation: "Tunku Syed Hussain was a wealthy merchant prince from Aceh who arrived in Penang in 1791.",
+    explanationZH: "Tunku Syed Hussain 是来自亚齐的富商王子，于 1791 年抵达槟城。"
+  },
+  {
+    question: "In which year was Acheen Street Mosque built?",
+    questionZH: "亚齐街清真寺建于哪一年？",
+    options: ["1786", "1792", "1808", "1820"],
+    optionsZH: ["1786年", "1792年", "1808年", "1820年"],
+    answer: 2,
+    explanation: "Acheen Street Mosque was built in 1808.",
+    explanationZH: "亚齐街清真寺建于 1808 年。"
+  },
+  {
+    question: "What is the distinctive architectural style of the mosque's minaret?",
+    questionZH: "这座清真寺的宣礼塔有什么独特的建筑风格？",
+    options: ["Chinese-style", "Egyptian-style", "Japanese-style", "European-style"],
+    optionsZH: ["中国风格", "埃及风格", "日本风格", "欧洲风格"],
+    answer: 1,
+    explanation: "The mosque is known for its distinctive Egyptian-style minaret.",
+    explanationZH: "这座清真寺以其独特的埃及式宣礼塔而闻名。"
+  },
+  {
+    question: "Why was the area around Acheen Street famously known as 'Second Jeddah'?",
+    questionZH: "为什么亚齐街一带曾被称为「第二吉达」？",
+    options: [
+      "It was a famous trading port.",
+      "It had the largest market in Penang.",
+      "Muslim pilgrims gathered there before travelling by sea to Jeddah.",
+      "It was the capital of Penang."
+    ],
+    optionsZH: [
+      "因为这里是著名的贸易港口。",
+      "因为这里拥有槟城最大的市场。",
+      "穆斯林朝圣者会在这里集合，然后乘船前往吉达。",
+      "因为这里曾是槟城的首都。"
+    ],
+    answer: 2,
+    explanation: "Muslim pilgrims gathered in this area before travelling by sea to Jeddah and continuing their journey to Mecca for Hajj.",
+    explanationZH: "过去，穆斯林朝圣者会在这里集合，乘船前往吉达，再继续前往麦加履行朝觐。"
+  }
+];
+
 
   // Randomly select one question
   const selected = questions[
