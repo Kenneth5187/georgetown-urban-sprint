@@ -8132,6 +8132,7 @@ function startAmahSpotTheOddOnes() {
   });
 }
 
+
 // ========================================
 // DON'T BLINK! GAME
 // ========================================
@@ -8145,22 +8146,29 @@ function startDontBlinkGame() {
   const lang = document.body.dataset.language || "en";
   const t = (en, zh) => lang === "en" ? en : zh;
 
-  const BALL_COUNT = 10;
+  const BALL_COUNT = 12;
+  const TARGET_COUNT = 2;
   const MEMORY_TIME = 3000;
-  const SHUFFLE_TIME = 10000;
+  const SHUFFLE_TIME = 20000;
   const BALL_RADIUS = 22;
 
+  const WIDTH = 440;
+  const HEIGHT = 440;
+  const CENTER_X = WIDTH / 2;
+  const CENTER_Y = HEIGHT / 2;
+  const ARENA_RADIUS = WIDTH / 2 - BALL_RADIUS - 5;
+
   let balls = [];
-  let targetBall = null;
   let animationFrame = null;
   let gameTimer = null;
   let gamePhase = "ready";
   let startTime = 0;
+  let correctSelections = 0;
 
   gameContainer.innerHTML = `
     <div id="dont-blink-game" style="
       width:100%;
-      max-width:600px;
+      max-width:460px;
       margin:auto;
       text-align:center;
       color:white;
@@ -8171,7 +8179,7 @@ function startDontBlinkGame() {
         font-size:20px;
         font-weight:bold;
         margin-bottom:12px;
-      ">${t("MEMORIZE THE GREEN BALL!", "记住绿色的球！")}</div>
+      ">${t("MEMORIZE THE GREEN BALLS!", "记住绿色的球！")}</div>
 
       <div id="dont-blink-timer" style="
         font-size:16px;
@@ -8180,10 +8188,13 @@ function startDontBlinkGame() {
 
       <canvas id="dont-blink-canvas" style="
         width:100%;
+        max-width:440px;
+        aspect-ratio:1/1;
         display:block;
+        margin:auto;
         background:#101827;
-        border:2px solid #d4af37;
-        border-radius:14px;
+        border:3px solid #d4af37;
+        border-radius:50%;
         touch-action:manipulation;
       "></canvas>
 
@@ -8215,9 +8226,6 @@ function startDontBlinkGame() {
   const message = document.getElementById("dont-blink-message");
   const restartButton = document.getElementById("dont-blink-restart");
 
-  const WIDTH = 600;
-  const HEIGHT = 360;
-
   canvas.width = WIDTH;
   canvas.height = HEIGHT;
 
@@ -8235,72 +8243,112 @@ function startDontBlinkGame() {
       let attempts = 0;
 
       do {
-        x = random(BALL_RADIUS + 5, WIDTH - BALL_RADIUS - 5);
-        y = random(BALL_RADIUS + 5, HEIGHT - BALL_RADIUS - 5);
+        const angle = random(0, Math.PI * 2);
+        const distance = Math.sqrt(Math.random()) * ARENA_RADIUS;
+
+        x = CENTER_X + Math.cos(angle) * distance;
+        y = CENTER_Y + Math.sin(angle) * distance;
+
         attempts++;
       } while (
         positions.some(p =>
           Math.hypot(p.x - x, p.y - y) < BALL_RADIUS * 2.5
-        ) && attempts < 500
+        ) && attempts < 5000
       );
 
       positions.push({ x, y });
     }
 
-    const targetIndex = Math.floor(Math.random() * BALL_COUNT);
+    // Choose two different target balls
+    const targetIndexes = [];
+
+    while (targetIndexes.length < TARGET_COUNT) {
+      const index = Math.floor(Math.random() * BALL_COUNT);
+
+      if (!targetIndexes.includes(index)) {
+        targetIndexes.push(index);
+      }
+    }
 
     balls = positions.map((position, index) => ({
       x: position.x,
       y: position.y,
-      vx: random(-5, 5),
-      vy: random(-5, 5),
-      isTarget: index === targetIndex
+      vx: random(-10, 10),
+      vy: random(-10, 10),
+      isTarget: targetIndexes.includes(index),
+      isRevealed: false,
+      isSelectedCorrect: false
     }));
 
-    targetBall = balls[targetIndex];
+    // Prevent balls from starting almost stationary
+    balls.forEach(ball => {
+      if (Math.hypot(ball.vx, ball.vy) < 3) {
+        ball.vx = random(-10, 10);
+        ball.vy = random(-10, 10);
+      }
+    });
   }
 
   function drawBalls() {
     ctx.clearRect(0, 0, WIDTH, HEIGHT);
 
     balls.forEach(ball => {
+      const showGreen =
+        (gamePhase === "memorize" && ball.isTarget) ||
+        (gamePhase === "finished" && ball.isTarget);
+
+      // Draw ball
       ctx.beginPath();
       ctx.arc(ball.x, ball.y, BALL_RADIUS, 0, Math.PI * 2);
 
-      ctx.fillStyle =
-        (gamePhase === "memorize" && ball.isTarget) ||
-        (ball.isTarget && ball.isRevealed)
-          ? "#20d66b"
-          : "#e53935";
-
+      ctx.fillStyle = showGreen ? "#20d66b" : "#e53935";
       ctx.fill();
 
       ctx.lineWidth = 2;
       ctx.strokeStyle = "rgba(255,255,255,0.8)";
       ctx.stroke();
+
+      // Gold ring for correctly selected balls
+      if (ball.isSelectedCorrect && gamePhase !== "memorize") {
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, BALL_RADIUS + 5, 0, Math.PI * 2);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#d4af37";
+        ctx.stroke();
+      }
     });
   }
 
+  function keepBallInsideCircle(ball) {
+    const dx = ball.x - CENTER_X;
+    const dy = ball.y - CENTER_Y;
+    const distance = Math.hypot(dx, dy);
+
+    if (distance >= ARENA_RADIUS && distance > 0) {
+      const nx = dx / distance;
+      const ny = dy / distance;
+
+      // Reflect only if the ball is moving outwards
+      const outwardVelocity = ball.vx * nx + ball.vy * ny;
+
+      if (outwardVelocity > 0) {
+        ball.vx -= 2 * outwardVelocity * nx;
+        ball.vy -= 2 * outwardVelocity * ny;
+      }
+
+      // Keep the ball within the circular boundary
+      ball.x = CENTER_X + nx * ARENA_RADIUS;
+      ball.y = CENTER_Y + ny * ARENA_RADIUS;
+    }
+  }
+
   function moveBalls() {
+    // Move all balls
     balls.forEach(ball => {
       ball.x += ball.vx;
       ball.y += ball.vy;
 
-      if (ball.x - BALL_RADIUS < 0 || ball.x + BALL_RADIUS > WIDTH) {
-        ball.vx *= -1;
-        ball.x = Math.max(
-          BALL_RADIUS,
-          Math.min(WIDTH - BALL_RADIUS, ball.x)
-        );
-      }
-
-      if (ball.y - BALL_RADIUS < 0 || ball.y + BALL_RADIUS > HEIGHT) {
-        ball.vy *= -1;
-        ball.y = Math.max(
-          BALL_RADIUS,
-          Math.min(HEIGHT - BALL_RADIUS, ball.y)
-        );
-      }
+      keepBallInsideCircle(ball);
     });
 
     // Ball-to-ball collision detection
@@ -8326,16 +8374,22 @@ function startDontBlinkGame() {
 
             a.vx += impulse * nx;
             a.vy += impulse * ny;
+
             b.vx -= impulse * nx;
             b.vy -= impulse * ny;
           }
 
+          // Separate overlapping balls
           const overlap = minDistance - distance;
 
           a.x -= nx * overlap / 2;
           a.y -= ny * overlap / 2;
+
           b.x += nx * overlap / 2;
           b.y += ny * overlap / 2;
+
+          keepBallInsideCircle(a);
+          keepBallInsideCircle(b);
         }
       }
     }
@@ -8363,25 +8417,29 @@ function startDontBlinkGame() {
 
   function stopGame() {
     gamePhase = "select";
+
     cancelAnimationFrame(animationFrame);
 
     status.textContent = t(
-      "CHOOSE THE ORIGINAL GREEN BALL!",
-      "选出原本的绿色球！"
+      "FIND THE TWO ORIGINAL GREEN BALLS!",
+      "找出原本的两个绿色球！"
     );
 
     timerDisplay.textContent = t("SELECT NOW", "现在选择");
 
     message.textContent = t(
-      "Which ball was originally green?",
-      "哪一个球原本是绿色的？"
+      "Choose both balls that were originally green!",
+      "选出原本的两个绿色球！"
     );
+
+    drawBalls();
   }
 
   function handleSelection(event) {
     if (gamePhase !== "select") return;
 
     const rect = canvas.getBoundingClientRect();
+
     const scaleX = WIDTH / rect.width;
     const scaleY = HEIGHT / rect.height;
 
@@ -8392,31 +8450,58 @@ function startDontBlinkGame() {
       Math.hypot(ball.x - x, ball.y - y) <= BALL_RADIUS + 8
     );
 
-    if (!selectedBall) return;
+    if (!selectedBall || selectedBall.isSelectedCorrect) return;
 
-    gamePhase = "finished";
+    // Wrong selection ends the game
+    if (!selectedBall.isTarget) {
+      gamePhase = "finished";
 
-    // Reveal the original green ball
-    targetBall.isRevealed = true;
-
-    if (selectedBall.isTarget) {
-      status.textContent = t("CORRECT!", "答对了！");
-      message.textContent = t(
-        "Excellent memory!",
-        "记忆力真棒！"
-      );
-    } else {
       status.textContent = t("WRONG!", "答错了！");
+
       message.textContent = t(
-        "The green ball is highlighted for you.",
-        "原本的绿色球已经为你标示出来了。"
+        "The two original green balls are highlighted.",
+        "原本的两个绿色球已经为你标示出来了。"
       );
+
+      drawBalls();
+
+      restartButton.textContent = t("PLAY AGAIN", "再玩一次");
+      restartButton.style.display = "block";
+
+      return;
     }
 
-    drawBalls();
+    // Correct selection
+    selectedBall.isSelectedCorrect = true;
+    correctSelections++;
 
-    restartButton.textContent = t("PLAY AGAIN", "再玩一次");
-    restartButton.style.display = "block";
+    if (correctSelections === TARGET_COUNT) {
+      gamePhase = "finished";
+
+      status.textContent = t("PERFECT! YOU FOUND BOTH!", "完美！两个都找到了！");
+
+      message.textContent = t(
+        "Excellent memory and concentration!",
+        "记忆力和专注力都非常出色！"
+      );
+
+      drawBalls();
+
+      restartButton.textContent = t("PLAY AGAIN", "再玩一次");
+      restartButton.style.display = "block";
+
+      return;
+    }
+
+    // First correct selection: continue searching
+    status.textContent = t("ONE FOUND! FIND THE SECOND!", "找到一个了！继续找第二个！");
+
+    message.textContent = t(
+      "1 of 2 found. Keep going!",
+      "已经找到 1 个，还剩 1 个！"
+    );
+
+    drawBalls();
   }
 
   function beginGame() {
@@ -8424,13 +8509,14 @@ function startDontBlinkGame() {
     clearInterval(gameTimer);
 
     gamePhase = "memorize";
+    correctSelections = 0;
 
     createBalls();
     drawBalls();
 
     status.textContent = t(
-      "MEMORIZE THE GREEN BALL!",
-      "记住绿色的球！"
+      "MEMORIZE THE TWO GREEN BALLS!",
+      "记住两个绿色的球！"
     );
 
     message.textContent = t(
@@ -8440,7 +8526,7 @@ function startDontBlinkGame() {
 
     restartButton.style.display = "none";
 
-    let remaining = 3;
+    let remaining = Math.ceil(MEMORY_TIME / 1000);
     timerDisplay.textContent = remaining;
 
     gameTimer = setInterval(() => {
@@ -8459,8 +8545,8 @@ function startDontBlinkGame() {
         );
 
         message.textContent = t(
-          "Track the original green ball!",
-          "追踪原本的绿色球！"
+          "Track both original green balls!",
+          "追踪原本的两个绿色球！"
         );
 
         // All balls now appear red
@@ -8479,8 +8565,8 @@ function startDontBlinkGame() {
   timerDisplay.textContent = "3";
 
   message.textContent = t(
-    "Remember the green ball. Press START GAME when ready.",
-    "记住绿色的球。准备好后，按下开始游戏。"
+    "Remember the two green balls. Press START GAME when ready.",
+    "记住两个绿色的球。准备好后，按下开始游戏。"
   );
 
   restartButton.textContent = t("START GAME", "开始游戏");
