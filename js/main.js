@@ -9939,70 +9939,64 @@ if (invalidTurn) {
 
     // STEP 1: Individual draw screen
     function showDrawScreen() {
-
+    
         if (currentPlayerIndex >= players.length) {
             showDrawResults();
             return;
         }
-
-        const player = players[currentPlayerIndex];
-
+    
         gameContainer.innerHTML = `
             <div style="max-width:700px;margin:20px auto;padding:20px;
                 text-align:center;color:white;">
-
+    
                 <h2 style="font-size:26px;">
                     ${t("DRAW YOUR EXPRESSION!", "抽出你的表达方式！")}
                 </h2>
-
+    
                 <p style="opacity:.8;">
                     ${t(
-                        "Each player must draw their own expression.",
-                        "每位玩家必须亲自抽出自己的表达方式。"
+                        "Each player takes a turn to draw. Your character will remain a mystery until everyone has finished!",
+                        "每位玩家轮流抽签。所有人完成抽签之前，角色身份将暂时保密！"
                     )}
                 </p>
-
+    
                 <div style="background:#17243d;padding:25px;
                     border-radius:14px;margin:25px 0;">
-
+     
                     <div style="font-size:18px;color:#d4af37;font-weight:bold;">
                         ${t("PLAYER", "玩家")} ${currentPlayerIndex + 1} / ${playerCount}
                     </div>
-
-                    <h2 style="font-size:24px;margin:15px 0;">
-                        ${isEN ? player.role : player.zhRole}
-                    </h2>
-
+    
                     <div id="improv-draw-result"
                         style="min-height:90px;display:flex;
                         align-items:center;justify-content:center;
                         font-size:22px;font-weight:900;
                         color:#d4af37;padding:15px;">
-
+    
                         ${t("READY TO DRAW?", "准备好抽签了吗？")}
                     </div>
-
+    
                     <button id="improv-draw-button"
                         style="padding:15px 35px;border:0;
                         border-radius:10px;background:#d4af37;
                         color:#111;font-size:18px;
                         font-weight:900;cursor:pointer;">
-
+    
                         ${t("DRAW NOW!", "立即抽签！")}
                     </button>
-
+    
                 </div>
-
+    
                 <div style="opacity:.7;font-size:14px;">
                     ${t(
-                        "Pass the turn to the next player after drawing.",
-                        "抽签完成后，请把机会交给下一位玩家。"
+                        "Keep your expression secret until everyone has drawn!",
+                        "在所有人完成抽签之前，请保守你的表演方式！"
                     )}
                 </div>
-
+    
             </div>
         `;
-
+    
         document.getElementById("improv-draw-button")
             .addEventListener("click", drawMethod);
     }
