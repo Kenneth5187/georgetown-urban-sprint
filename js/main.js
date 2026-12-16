@@ -4314,13 +4314,13 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
         zh: "娘惹清凉饮品",
         instructions: {
           en: [
-            "Purchase at least 1 Lemon Grass Drink from Nyonya Sifu.",
+            "Purchase at least 1 Lemon Grass Drink from Sifu Nyonya Cuisine.",
             "Every team member must taste the drink.",
             "After completing the refreshment task, proceed to the jigsaw puzzle challenge.",
             "All team members must work together to complete the 60-piece puzzle using one mobile phone."
           ],
           zh: [
-            "至少向 Nyonya Sifu 购买一杯柠檬草饮料。",
+            "至少向惜福娘惹私房菜购买一杯柠檬草饮料。",
             "每位队员都必须品尝饮料。",
             "完成饮品任务后，进入拼图挑战。",
             "全队队员必须围绕同一部手机，共同完成 60 片拼图。"
