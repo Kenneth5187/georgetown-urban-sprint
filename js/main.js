@@ -4316,12 +4316,14 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
           en: [
             "Purchase at least 1 Lemon Grass Drink from Sifu Nyonya Cuisine.",
             "Every team member must taste the drink.",
+            "Take a group photo with all team members together in front of the Sifu Nyonya Cuisine signboard as proof of completion.",
             "After completing the refreshment task, proceed to the jigsaw puzzle challenge.",
             "All team members must work together to complete the 60-piece puzzle using one mobile phone."
           ],
           zh: [
             "至少向惜福娘惹私房菜购买一杯柠檬草饮料。",
             "每位队员都必须品尝饮料。",
+            "全体队员必须在惜福娘惹私房菜招牌前合照，作为任务完成证明。",
             "完成饮品任务后，进入拼图挑战。",
             "全队队员必须围绕同一部手机，共同完成 60 片拼图。"
           ]
@@ -4329,8 +4331,9 @@ Ahmad 提议晚上去峇都丁宜看火焰表演。
         important: {
           en: "IMPORTANT: Please assess the crowd and waiting time before proceeding. If the venue is too crowded or the waiting time is too long, your team may skip this station and continue with other challenges.",
           zh: "重要提醒：请先评估店铺人潮及等待时间。如果店铺过于拥挤或等待时间过长，队伍可以跳过此站，继续其他挑战。"
-        }
-      },   
+        },
+        image: "https://drive.google.com/thumbnail?id=1SBxIn1W8pBkJtp03YMceOv5Z-HU9S0Ln&sz=w1000"
+      },
       {
         id: "amah-spot-the-odd-ones",
         en: "Spot the Odd Ones!",
